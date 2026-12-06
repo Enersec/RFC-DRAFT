@@ -1,0 +1,94 @@
+name: RFC JCP/JCPS Validation & I-D Compilation CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install jsonschema cryptography dilithium-py xml2rfc
+
+      - name: Install Ruby dependencies (kramdown-rfc2629 & CDDL) and idnits
+        run: |
+          gem install --no-document kramdown-rfc2629 cddl cddlc
+          sudo apt-get update -qq && sudo apt-get install -y -qq gawk curl
+          sudo curl -fsSL https://raw.githubusercontent.com/ietf-tools/idnits/v2/idnits -o /usr/local/bin/idnits
+          sudo chmod +x /usr/local/bin/idnits
+
+      - name: Validate Schemas, JCS, Signatures (ES384 + ML-DSA-87), and Adversarial Tests
+        run: |
+          python tests/validate_jcs_and_signatures.py
+
+      - name: Validate CDDL Grammar & All JSON Vectors Against RFC 8610 CDDL
+        run: |
+          cddlc schemas/jcp-jcps.cddl > /dev/null
+          for f in examples/*.jcps*.json; do
+            cddl schemas/jcp-jcps.cddl validate "$f"
+            echo "OK (cddl validate): $f"
+          done
+
+      - name: Compile Internet-Draft XML (v3), TXT, and HTML & Run IETF idnits
+        run: |
+          kramdown-rfc draft-plevy-lamps-rfc3647-json-00.md > draft-plevy-lamps-rfc3647-json-00.raw.xml
+          xml2rfc --v2v3 draft-plevy-lamps-rfc3647-json-00.raw.xml -o draft-plevy-lamps-rfc3647-json-00.xml
+          rm -f draft-plevy-lamps-rfc3647-json-00.raw.xml
+          head -n 25 draft-plevy-lamps-rfc3647-json-00.xml
+          grep -q 'version="3"' draft-plevy-lamps-rfc3647-json-00.xml
+          grep -q 'submissionType="IETF"' draft-plevy-lamps-rfc3647-json-00.xml
+          grep -q 'docName="draft-plevy-lamps-rfc3647-json-00"' draft-plevy-lamps-rfc3647-json-00.xml
+          xml2rfc --v3 --text --html draft-plevy-lamps-rfc3647-json-00.xml 2>&1 | tee xml2rfc.log
+          if grep -E "Warning:|Error:" xml2rfc.log; then
+            echo "ERROR: xml2rfc emitted warnings or errors" >&2
+            exit 1
+          fi
+          grep -q '<CODE BEGINS> file "jcp-jcps.cddl"' draft-plevy-lamps-rfc3647-json-00.txt
+          grep -q '<CODE ENDS>' draft-plevy-lamps-rfc3647-json-00.txt
+          python -c '
+          import sys
+          lines = open("draft-plevy-lamps-rfc3647-json-00.txt", "r", encoding="utf-8").read().splitlines()
+          long_lines = [(i + 1, len(l), l) for i, l in enumerate(lines) if len(l) > 72]
+          if long_lines:
+              for ln, n, txt in long_lines:
+                  print(f"LINE > 72 (L{ln}, {n} cols): {txt}", file=sys.stderr)
+              sys.exit(1)
+          print(f"OK (line width): all {len(lines)} lines <= 72 chars")
+          '
+          idnits --submitcheck --verbose draft-plevy-lamps-rfc3647-json-00.txt | tee idnits.log
+          if grep -E "Summary: [1-9][0-9]* error|[1-9][0-9]* flaw" idnits.log; then
+            echo "ERROR: idnits reported submission errors or flaws" >&2
+            exit 1
+          fi
+          ls -lh draft-plevy-lamps-rfc3647-json-00.*
+
+      - name: Upload Compiled Internet-Draft Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: draft-plevy-lamps-rfc3647-json-00-build
+          path: |
+            draft-plevy-lamps-rfc3647-json-00.xml
+            draft-plevy-lamps-rfc3647-json-00.txt
+            draft-plevy-lamps-rfc3647-json-00.html
+          if-no-files-found: error

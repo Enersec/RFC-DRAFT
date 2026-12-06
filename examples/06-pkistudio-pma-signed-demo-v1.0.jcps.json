@@ -1,0 +1,570 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Enersec/RFC-DRAFT/main/schemas/jcp-jcps.schema.json",
+  "schema_version": "1.0.0",
+  "media_type": "application/pkix-cpcps+json",
+  "document_id": "cps-d4e3257f77bd",
+  "document_type": "COMBINED_CP_CPS",
+  "governance_mode": "UNIFIED_UMBRELLA",
+  "title": "PKI Studio Policy Management Authority \u2014 Combined CP/CPS",
+  "version": "1.0",
+  "effective_date": "2026-10-30",
+  "state_digest_sha256": "c2ed19ed9ce3043661b75376833798800ec3fd98b868077e3da0c9b17c544959",
+  "issuer_organization": {
+    "legal_name": "PKI Studio Policy Management Authority",
+    "common_name": "PKI Studio Policy Management Authority",
+    "organizational_unit": "PKI Trust Operations",
+    "country": "US",
+    "pma_contact_email": "pma@pki.example.com",
+    "problem_reporting_uri": "https://pki.example.com/security/report"
+  },
+  "policy_oids": [
+    "1.3.6.1.4.1.32473.1.1.1",
+    "2.23.140.1.2.1"
+  ],
+  "parent_cp_oids": [],
+  "delegated_cps_refs": [],
+  "repository_endpoints": {
+    "cp_cps_repository_uri": "https://pki.example.com/repository",
+    "well_known_jcp_uri": "https://pki.example.com/.well-known/pkix-cpcps.json",
+    "crl_distribution_points": [
+      "http://crl.pki.example.com/root-g1.crl"
+    ],
+    "ocsp_responder_uris": [
+      "http://ocsp.pki.example.com"
+    ],
+    "ca_issuers_aia_uris": [
+      "http://aia.pki.example.com/issuing-g1.cer"
+    ]
+  },
+  "has_explicit_hierarchy": true,
+  "ca_hierarchy": [
+    {
+      "ca_name": "PKI Studio Demo Root CA G1",
+      "tier": "Root",
+      "issuer_ca_name": "PKI Studio Demo Root CA G1",
+      "subject_dn": "CN=PKI Studio Demo Root CA G1, O=PKI Studio Policy Management Authority, C=US",
+      "common_name": "PKI Studio Demo Root CA G1",
+      "organization": "PKI Studio Policy Management Authority",
+      "organizational_unit": "PKI Trust Operations",
+      "country": "US",
+      "key_algorithm": "ECDSA P-384",
+      "signature_hash": "SHA-384",
+      "max_validity_days": 7300,
+      "hsm_assurance": "FIPS 140-3 Level 3 (Offline)",
+      "is_offline": true,
+      "is_pqc_ready": false,
+      "policy_oid": "1.3.6.1.4.1.32473.1.1.1"
+    },
+    {
+      "ca_name": "PKI Studio Demo TLS Issuing CA G1",
+      "tier": "Issuing",
+      "issuer_ca_name": "PKI Studio Demo Root CA G1",
+      "subject_dn": "CN=PKI Studio Demo TLS Issuing CA G1, O=PKI Studio Policy Management Authority, C=US",
+      "common_name": "PKI Studio Demo TLS Issuing CA G1",
+      "organization": "PKI Studio Policy Management Authority",
+      "organizational_unit": "PKI Trust Operations",
+      "country": "US",
+      "key_algorithm": "ECDSA P-384",
+      "signature_hash": "SHA-384",
+      "max_validity_days": 1825,
+      "hsm_assurance": "FIPS 140-3 Level 3",
+      "is_offline": false,
+      "is_pqc_ready": false,
+      "policy_oid": "1.3.6.1.4.1.32473.1.1.1"
+    }
+  ],
+  "certificate_profiles": [],
+  "sections": {
+    "1": {
+      "section_number": 1,
+      "title": "INTRODUCTION",
+      "rfc3647_reference": "RFC 3647 \u00a74.1",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {},
+      "subsections": [
+        {
+          "number": "1.1",
+          "title": "Overview",
+          "normative_status": "STATED",
+          "narrative_markdown": "This Combined Certificate Policy and Certification Practice Statement (CP/CPS) is authored and published by the PKI Studio Policy Management Authority (PMA), PKI Studio Inc., US, to govern the PKI Studio Demo Certification Authority hierarchy used for IETF RFC 3647 JSON (JCP/JCPS) interoperability validation."
+        },
+        {
+          "number": "1.2",
+          "title": "Document Name and Identification",
+          "normative_status": "STATED",
+          "narrative_markdown": "This document is identified by Policy OID 1.3.6.1.4.1.32473.1.1.1 (documentation enterprise number, RFC 5612) and conforms to the CA/Browser Forum TLS Baseline Requirements OID 2.23.140.1.2.1."
+        },
+        {
+          "number": "1.3",
+          "title": "PKI Participants",
+          "normative_status": "STATED",
+          "narrative_markdown": "The PKI Studio Policy Management Authority (PMA) operates the offline Root CA (\"PKI Studio Demo Root CA G1\") and online Issuing CA (\"PKI Studio Demo TLS Issuing CA G1\")."
+        },
+        {
+          "number": "1.4",
+          "title": "Certificate Usage",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificates issued under this CP/CPS are intended for TLS server authentication and JWS policy document signing."
+        },
+        {
+          "number": "1.5",
+          "title": "Policy Administration",
+          "normative_status": "STATED",
+          "narrative_markdown": "Policy administration is performed by the PKI Studio Policy Management Authority (`pma@pki.example.com`). Problem reports may be submitted to `https://pki.example.com/security/report`."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": [
+        "Air-Gapped Operation"
+      ]
+    },
+    "2": {
+      "section_number": 2,
+      "title": "PUBLICATION AND REPOSITORY RESPONSIBILITIES",
+      "rfc3647_reference": "RFC 3647 \u00a74.2",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {},
+      "subsections": [
+        {
+          "number": "2.1",
+          "title": "Repositories",
+          "normative_status": "STATED",
+          "narrative_markdown": "PKI Studio publishes this CP/CPS, CA certificates, and CRLs in its online repository at `https://repo.pki.example.com/` and at `https://pki.example.com/.well-known/pkix-cpcps.json`."
+        },
+        {
+          "number": "2.2",
+          "title": "Publication of Certification Information",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificate Revocation Lists are published at `http://crl.pki.example.com/root-g1.crl` and OCSP responses are served at `http://ocsp.pki.example.com`. Issuing CA certificates are published at `http://aia.pki.example.com/issuing-g1.cer`."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "3": {
+      "section_number": 3,
+      "title": "IDENTIFICATION AND AUTHENTICATION",
+      "rfc3647_reference": "RFC 3647 \u00a74.3",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "cabf_dcv_methods": [
+          "3.2.2.4.19",
+          "3.2.2.4.7"
+        ]
+      },
+      "control_provenance": {
+        "cabf_dcv_methods": [
+          {
+            "subsection": "3.2",
+            "source_text": "Baseline Requirements Section 3.2.2.4 using ACME HTTP-01 (`3.2.2.4.19`) or ACME DNS-01 (`3.2.2.4.7`). Validation data may be reused for no more than"
+          },
+          {
+            "subsection": "3.2",
+            "source_text": "3.2.2.4 using ACME HTTP-01 (`3.2.2.4.19`) or ACME DNS-01 (`3.2.2.4.7`). Validation data may be reused for no more than 398 days."
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "3.1",
+          "title": "Naming",
+          "normative_status": "STATED",
+          "narrative_markdown": "All subscriber certificates include a non-empty Subject Distinguished Name and Subject Alternative Name extension."
+        },
+        {
+          "number": "3.2",
+          "title": "Initial Identity Validation",
+          "normative_status": "STATED",
+          "narrative_markdown": "Domain control validation is performed in accordance with CA/Browser Forum Baseline Requirements Section 3.2.2.4 using ACME HTTP-01 (`3.2.2.4.19`) or ACME DNS-01 (`3.2.2.4.7`). Validation data may be reused for no more than 398 days."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "4": {
+      "section_number": 4,
+      "title": "CERTIFICATE LIFE-CYCLE OPERATIONAL REQUIREMENTS",
+      "rfc3647_reference": "RFC 3647 \u00a74.4",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "caa_identifying_domains": [
+          "pki.example.com"
+        ],
+        "revocation_sla_hours": 24,
+        "certificate_suspension_allowed": false
+      },
+      "control_provenance": {
+        "caa_identifying_domains": [
+          {
+            "subsection": "4.1",
+            "source_text": "E endpoints. CAA records are checked for the issuer domain `pki.example.com` within 8 hours prior to issuance. ## 4.9 Certificate Revocation and Suspension"
+          }
+        ],
+        "revocation_sla_hours": [
+          {
+            "subsection": "4.9",
+            "source_text": "PKI Studio revokes subscriber certificates within 24 hours of a confirmed key compromise and within 5 days (120 hours) for other revocation reasons."
+          }
+        ],
+        "certificate_suspension_allowed": [
+          {
+            "subsection": "4.9",
+            "source_text": "days (120 hours) for other revocation reasons. Certificate suspension is not permitted. CRLs are issued at least every 24 hours with a nextUpdate not exceeding 7 days"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "4.1",
+          "title": "Certificate Application",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificate signing requests are submitted via RFC 8555 ACME endpoints. CAA records are checked for the issuer domain `pki.example.com` within 8 hours prior to issuance."
+        },
+        {
+          "number": "4.9",
+          "title": "Certificate Revocation and Suspension",
+          "normative_status": "STATED",
+          "narrative_markdown": "PKI Studio revokes subscriber certificates within 24 hours of a confirmed key compromise and within 5 days (120 hours) for other revocation reasons. Certificate suspension is not permitted. CRLs are issued at least every 24 hours with a nextUpdate not exceeding 7 days (168 hours). OCSP responses have a maximum validity of 4 days (96 hours)."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "5": {
+      "section_number": 5,
+      "title": "FACILITY, MANAGEMENT, AND OPERATIONAL CONTROLS",
+      "rfc3647_reference": "RFC 3647 \u00a74.5",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "trusted_role_quorum": {
+          "m": 3,
+          "n": 5
+        }
+      },
+      "control_provenance": {
+        "trusted_role_quorum": [
+          {
+            "subsection": "5.2",
+            "source_text": "ies and sensitive CA operations require a minimum quorum of 3-of-5 trusted role personnel."
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "5.1",
+          "title": "Physical Controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "Root CA systems are operated in a physically secure, air-gapped offline facility requiring multi-person access controls."
+        },
+        {
+          "number": "5.2",
+          "title": "Procedural Controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "Cryptographic key ceremonies and sensitive CA operations require a minimum quorum of 3-of-5 trusted role personnel."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": [
+        "M-of-N Quorum",
+        "Air-Gapped Operation"
+      ]
+    },
+    "6": {
+      "section_number": 6,
+      "title": "TECHNICAL SECURITY CONTROLS",
+      "rfc3647_reference": "RFC 3647 \u00a74.6",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "fips_140_level": {
+          "standard": "FIPS 140-3",
+          "level": 3
+        },
+        "allowed_algorithms": [
+          "RSA-4096",
+          "RSA-3072",
+          "ECDSA-P384",
+          "ML-DSA-87"
+        ],
+        "supported_key_types": [
+          "RSA",
+          "ECDSA",
+          "ML-DSA"
+        ],
+        "pqc_algorithms": [
+          "ML-DSA-87"
+        ],
+        "private_key_escrow_allowed": false
+      },
+      "control_provenance": {
+        "fips_140_level": [
+          {
+            "subsection": "6.1",
+            "source_text": "ed and stored within hardware security modules validated to FIPS 140-3 Level 3. PKI Studio does not support key escrow of CA or subscriber private keys. Suppo"
+          }
+        ],
+        "allowed_algorithms": [
+          {
+            "subsection": "6.1",
+            "source_text": "CA private keys are generated and stored within hardware security modules validated to FIPS 140-3 Level 3. PKI Studio does not support key escrow of CA or subscriber private keys. Supported algorithms include ECDSA P-384, RSA-3072, RSA-4096"
+          }
+        ],
+        "supported_key_types": [
+          {
+            "subsection": "6.1",
+            "source_text": "CA private keys are generated and stored within hardware security modules validated to FIPS 140-3 Level 3. PKI Studio does not support key escrow of CA or subscriber private keys. Supported algorithms include ECDSA P-384, RSA-3072, RSA-4096"
+          }
+        ],
+        "pqc_algorithms": [
+          {
+            "subsection": "6.1",
+            "source_text": "CA private keys are generated and stored within hardware security modules validated to FIPS 140-3 Level 3. PKI Studio does not support key escrow of CA or subscriber private keys. Supported algorithms include ECDSA P-384, RSA-3072, RSA-4096"
+          }
+        ],
+        "private_key_escrow_allowed": [
+          {
+            "subsection": "6.1",
+            "source_text": "n hardware security modules validated to FIPS 140-3 Level 3. PKI Studio does not support key escrow of CA or subscriber private keys. Supported algorithms include ECDSA P-384, RSA-3072, RSA-4096, and ML-DSA-87. ##"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "6.1",
+          "title": "Key Pair Generation and Installation",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA private keys are generated and stored within hardware security modules validated to FIPS 140-3 Level 3. PKI Studio does not support key escrow of CA or subscriber private keys. Supported algorithms include ECDSA P-384, RSA-3072, RSA-4096, and ML-DSA-87."
+        },
+        {
+          "number": "6.3",
+          "title": "Other Aspects of Key Pair Management",
+          "normative_status": "STATED",
+          "narrative_markdown": "Root CA certificates have a maximum validity period of 7300 days (20 years). Subordinate Issuing CA certificates have a maximum validity period of 1825 days (5 years). Subscriber TLS server certificates have a maximum validity period of 200 days."
+        }
+      ],
+      "extracted_algorithms": [
+        "RSA-4096",
+        "RSA-3072",
+        "ECDSA-P384",
+        "ML-DSA-87"
+      ],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [
+        "FIPS 140-3 Level 3"
+      ],
+      "extracted_extensions": [],
+      "compliance_badges": [
+        "PQC Ready",
+        "High Assurance HSM"
+      ]
+    },
+    "7": {
+      "section_number": 7,
+      "title": "CERTIFICATE, CRL, AND OCSP PROFILES",
+      "rfc3647_reference": "RFC 3647 \u00a74.7",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "root_ca_max_validity_days": 7300,
+        "subordinate_ca_max_validity_days": 1825,
+        "subscriber_max_validity_days": 200
+      },
+      "control_provenance": {
+        "root_ca_max_validity_days": [
+          {
+            "subsection": "6",
+            "source_text": "Aspects of Key Pair Management Root CA certificates have a maximum validity period of 7300 days (20 years). Subordinate Issuing CA certificates have a maximum validity period"
+          }
+        ],
+        "subordinate_ca_max_validity_days": [
+          {
+            "subsection": "6",
+            "source_text": "days (20 years). Subordinate Issuing CA certificates have a maximum validity period of 1825 days (5 years). Subscriber TLS server certificates have a maximum validity period of"
+          }
+        ],
+        "subscriber_max_validity_days": [
+          {
+            "subsection": "6",
+            "source_text": "5 days (5 years). Subscriber TLS server certificates have a maximum validity period of 200 days. ## 7.1 Certificate Profile Certificates conform to RFC 5280 and include SHA-38"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "7.1",
+          "title": "Certificate Profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificates conform to RFC 5280 and include SHA-384 with ECDSA P-384 signatures, Authority Key Identifier, Subject Key Identifier, Key Usage, Extended Key Usage, and Certificate Policies extensions."
+        },
+        {
+          "number": "7.2",
+          "title": "CRL Profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "Version 2 CRLs are issued in accordance with RFC 5280."
+        },
+        {
+          "number": "7.3",
+          "title": "OCSP Profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "Version 1 OCSP responses are issued in accordance with RFC 6960."
+        }
+      ],
+      "extracted_algorithms": [
+        "ECDSA-P384"
+      ],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "8": {
+      "section_number": 8,
+      "title": "COMPLIANCE AUDIT AND OTHER ASSESSMENTS",
+      "rfc3647_reference": "RFC 3647 \u00a74.8",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "audit_schemes": [
+          "WebTrust SSL Baseline with Network Security",
+          "WebTrust for CAs"
+        ],
+        "audit_frequency": "annual",
+        "self_audit_sample_percent": 3
+      },
+      "control_provenance": {
+        "audit_schemes": [
+          {
+            "subsection": "8.1",
+            "source_text": "bTrust for Certification Authorities and WebTrust for CAs - SSL Baseline with Network Security audits are conducted by an independent qualified auditor. Quarterly self-audits"
+          },
+          {
+            "subsection": "8",
+            "source_text": "## 8.1 Frequency or Circumstances of Assessment Annual WebTrust for Certification Authorities and WebTrust for CAs - SSL Baseline with Network Security audits are conducted"
+          }
+        ],
+        "audit_frequency": [
+          {
+            "subsection": "8.1",
+            "source_text": "Annual WebTrust for Certification Authorities and WebTrust for CAs - SSL Baseline with"
+          }
+        ],
+        "self_audit_sample_percent": [
+          {
+            "subsection": "8.1",
+            "source_text": "re conducted by an independent qualified auditor. Quarterly self-audits sample at least 3 percent of issued certificates."
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "8.1",
+          "title": "Frequency or Circumstances of Assessment",
+          "normative_status": "STATED",
+          "narrative_markdown": "Annual WebTrust for Certification Authorities and WebTrust for CAs - SSL Baseline with Network Security audits are conducted by an independent qualified auditor. Quarterly self-audits sample at least 3 percent of issued certificates."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "9": {
+      "section_number": 9,
+      "title": "OTHER BUSINESS AND LEGAL MATTERS",
+      "rfc3647_reference": "RFC 3647 \u00a74.9",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {},
+      "subsections": [
+        {
+          "number": "9.1",
+          "title": "Fees",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.2",
+          "title": "Financial Responsibility",
+          "normative_status": "STATED",
+          "narrative_markdown": "PKI Studio maintains commercial general liability and professional liability insurance coverage."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    }
+  },
+  "pma_signature": {
+    "canonicalization": "RFC8785-JCS",
+    "signed_digest_sha256": "c2ed19ed9ce3043661b75376833798800ec3fd98b868077e3da0c9b17c544959",
+    "signatures": [
+      {
+        "protected": "eyJhbGciOiJFUzM4NCIsImtpZCI6InBtYS1lczM4NC1rZXktMSIsInR5cCI6InBraXgtY3BjcHMrandzIiwieDVjIjpbIk1JSUNzekNDQWppZ0F3SUJBZ0lRZCtOcEhIclFNckVZOGpqQTllV2RUakFLQmdncWhrak9QUVFEQXpDQmhERUxNQWtHQTFVRUJoTUNWVk14RXpBUkJnTlZCQW9NQ2xCTFNTQlRkSFZrYVc4eEp6QWxCZ05WQkFzTUhsSkdReUF6TmpRM0lFcERVQzlLUTFCVElGUnlkWE4wSUVGdVkyaHZjakUzTURVR0ExVUVBd3d1VUV0SklGTjBkV1JwYnlCUWIyeHBZM2tnVFdGdVlXZGxiV1Z1ZENCQmRYUm9iM0pwZEhrZ1VtOXZkQ0JEUVRBZUZ3MHlOakF4TURFd01EQXdNREJhRncwek1UQXhNREV3TURBd01EQmFNSG94Q3pBSkJnTlZCQVlUQWxWVE1STXdFUVlEVlFRS0RBcFFTMGtnVTNSMVpHbHZNUjR3SEFZRFZRUUxEQlZTUmtNZ016WTBOeUJLUTFBdlNrTlFVeUJRVFVFeE5qQTBCZ05WQkFNTUxWQkxTU0JUZEhWa2FXOGdVRzlzYVdONUlFMWhibUZuWlcxbGJuUWdRWFYwYUc5eWFYUjVJRk5wWjI1bGNqQjJNQkFHQnlxR1NNNDlBZ0VHQlN1QkJBQWlBMklBQk9UY21lYjlOcnExV3JMTTAwN3h4ZmFGZzlteCtwOHJmY3BXR0g3L1p1cXBCazY0VFdxWkJtNkY4ekFmSjJJcldNd014aUJPWEJlN0RmYTJzTURLRitDRk5nbEZQU2tTb0IzZGNvc1o3Q1NuaFFPQ0FMUjEyZEM0a0FWNS9KSjhuYU40TUhZd0RBWURWUjBUQVFIL0JBSXdBREFPQmdOVkhROEJBZjhFQkFNQ0JzQXdGZ1lEVlIwbEJBOHdEUVlMS3dZQkJBR0IvVmtCQXdFd0hRWURWUjBPQkJZRUZQemwrWHZKMldsYTZybUIvZE1YUXN6SkpzMEZNQjhHQTFVZEl3UVlNQmFBRk1LTFdBWlFqako0L3A3bmpvNXlDOHJkU1hodk1Bb0dDQ3FHU000OUJBTURBMmtBTUdZQ01RRGZUZm9iZjYvN0ZLdnpkQXFoQ0MxUXhtcnE2R3REaTBYZ0wwYkIxL1ZRQm8vOGkvOWxHNm9vTk5qKzVlMm81SEVDTVFEQXEybmxMYXVVbVFQSHhZMnZ0bUU0UVZVSHpzMHRJTVJybGlxN3ZPNzJuZ00wc1gyb1pPSjV3UEZCaXBEOEZlMD0iLCJNSUlDckRDQ0FqR2dBd0lCQWdJUWZvWDNTS1cycW5rZTFWZzlJSnlEeVRBS0JnZ3Foa2pPUFFRREF6Q0JoREVMTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFvTUNsQkxTU0JUZEhWa2FXOHhKekFsQmdOVkJBc01IbEpHUXlBek5qUTNJRXBEVUM5S1ExQlRJRlJ5ZFhOMElFRnVZMmh2Y2pFM01EVUdBMVVFQXd3dVVFdEpJRk4wZFdScGJ5QlFiMnhwWTNrZ1RXRnVZV2RsYldWdWRDQkJkWFJvYjNKcGRIa2dVbTl2ZENCRFFUQWVGdzB5TmpBeE1ERXdNREF3TURCYUZ3MHpOakF4TURFd01EQXdNREJhTUlHRU1Rc3dDUVlEVlFRR0V3SlZVekVUTUJFR0ExVUVDZ3dLVUV0SklGTjBkV1JwYnpFbk1DVUdBMVVFQ3d3ZVVrWkRJRE0yTkRjZ1NrTlFMMHBEVUZNZ1ZISjFjM1FnUVc1amFHOXlNVGN3TlFZRFZRUUREQzVRUzBrZ1UzUjFaR2x2SUZCdmJHbGplU0JOWVc1aFoyVnRaVzUwSUVGMWRHaHZjbWwwZVNCU2IyOTBJRU5CTUhZd0VBWUhLb1pJemowQ0FRWUZLNEVFQUNJRFlnQUVXRnpiVXgzaWxGUE5zL2l5cEEvbkZrQ3FQdk1HK3dSdWRsa29PdDNJV3BtVVE0Rm5yTlZkTk9yRmpxbzZ1UklUZmNrVnNPMXBIRmN4WHdCWDZQZWpVTEQvTTNWYkV2U1VCdjRYWlR3d2RKa0U3Y3pkMDQxcDdWZlZsTDV4Z0RuNW8yWXdaREFTQmdOVkhSTUJBZjhFQ0RBR0FRSC9BZ0VCTUE0R0ExVWREd0VCL3dRRUF3SUJCakFkQmdOVkhRNEVGZ1FVd290WUJsQ09NbmorbnVlT2puSUx5dDFKZUc4d0h3WURWUjBqQkJnd0ZvQVV3b3RZQmxDT01uaitudWVPam5JTHl0MUplRzh3Q2dZSUtvWkl6ajBFQXdNRGFRQXdaZ0l4QUs5ZTVtQkpSVHpYNVJDemIvZ0VUT2ZicHNLdEN5RFQzQmdzMUs5WnlYRHd1eTlTb1VCZktFdkF5SHlTQ2FkUG9BSXhBT0RmdDI0L2FhUGd2TFF3dHM5RmhSVEhHSmEvOHN0cTZGOHp5dHM1MS81S1I5WGhLNFlXY0ZmMnV5QTRTM0lDenc9PSJdLCJ4NXQjUzI1NiI6IjJrSEd6VnhyUjRUZ09sQWdZaTE5VktleE11VkY0azN3NE81eXNJRTBEdHMifQ",
+        "header": {
+          "signer_role": "Policy Management Authority (PMA) Signing Key",
+          "signing_time": "2026-10-31T13:40:00Z",
+          "jwk": {
+            "kty": "EC",
+            "crv": "P-384",
+            "x": "5NyZ5v02urVasszTTvHF9oWD2bH6nyt9ylYYfv9m6qkGTrhNapkGboXzMB8nYitY",
+            "y": "zAzGIE5cF7sN9rawwMoX4IU2CUU9KRKgHd1yixnsJKeFA4IAtHXZ0LiQBXn8knyd",
+            "alg": "ES384",
+            "kid": "pma-es384-key-1",
+            "x5c": [
+              "MIICszCCAjigAwIBAgIQd+NpHHrQMrEY8jjA9eWdTjAKBggqhkjOPQQDAzCBhDELMAkGA1UEBhMCVVMxEzARBgNVBAoMClBLSSBTdHVkaW8xJzAlBgNVBAsMHlJGQyAzNjQ3IEpDUC9KQ1BTIFRydXN0IEFuY2hvcjE3MDUGA1UEAwwuUEtJIFN0dWRpbyBQb2xpY3kgTWFuYWdlbWVudCBBdXRob3JpdHkgUm9vdCBDQTAeFw0yNjAxMDEwMDAwMDBaFw0zMTAxMDEwMDAwMDBaMHoxCzAJBgNVBAYTAlVTMRMwEQYDVQQKDApQS0kgU3R1ZGlvMR4wHAYDVQQLDBVSRkMgMzY0NyBKQ1AvSkNQUyBQTUExNjA0BgNVBAMMLVBLSSBTdHVkaW8gUG9saWN5IE1hbmFnZW1lbnQgQXV0aG9yaXR5IFNpZ25lcjB2MBAGByqGSM49AgEGBSuBBAAiA2IABOTcmeb9Nrq1WrLM007xxfaFg9mx+p8rfcpWGH7/ZuqpBk64TWqZBm6F8zAfJ2IrWMwMxiBOXBe7Dfa2sMDKF+CFNglFPSkSoB3dcosZ7CSnhQOCALR12dC4kAV5/JJ8naN4MHYwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBsAwFgYDVR0lBA8wDQYLKwYBBAGB/VkBAwEwHQYDVR0OBBYEFPzl+XvJ2Wla6rmB/dMXQszJJs0FMB8GA1UdIwQYMBaAFMKLWAZQjjJ4/p7njo5yC8rdSXhvMAoGCCqGSM49BAMDA2kAMGYCMQDfTfobf6/7FKvzdAqhCC1Qxmrq6GtDi0XgL0bB1/VQBo/8i/9lG6ooNNj+5e2o5HECMQDAq2nlLauUmQPHxY2vtmE4QVUHzs0tIMRrliq7vO72ngM0sX2oZOJ5wPFBipD8Fe0=",
+              "MIICrDCCAjGgAwIBAgIQfoX3SKW2qnke1Vg9IJyDyTAKBggqhkjOPQQDAzCBhDELMAkGA1UEBhMCVVMxEzARBgNVBAoMClBLSSBTdHVkaW8xJzAlBgNVBAsMHlJGQyAzNjQ3IEpDUC9KQ1BTIFRydXN0IEFuY2hvcjE3MDUGA1UEAwwuUEtJIFN0dWRpbyBQb2xpY3kgTWFuYWdlbWVudCBBdXRob3JpdHkgUm9vdCBDQTAeFw0yNjAxMDEwMDAwMDBaFw0zNjAxMDEwMDAwMDBaMIGEMQswCQYDVQQGEwJVUzETMBEGA1UECgwKUEtJIFN0dWRpbzEnMCUGA1UECwweUkZDIDM2NDcgSkNQL0pDUFMgVHJ1c3QgQW5jaG9yMTcwNQYDVQQDDC5QS0kgU3R1ZGlvIFBvbGljeSBNYW5hZ2VtZW50IEF1dGhvcml0eSBSb290IENBMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEWFzbUx3ilFPNs/iypA/nFkCqPvMG+wRudlkoOt3IWpmUQ4FnrNVdNOrFjqo6uRITfckVsO1pHFcxXwBX6PejULD/M3VbEvSUBv4XZTwwdJkE7czd041p7VfVlL5xgDn5o2YwZDASBgNVHRMBAf8ECDAGAQH/AgEBMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUwotYBlCOMnj+nueOjnILyt1JeG8wHwYDVR0jBBgwFoAUwotYBlCOMnj+nueOjnILyt1JeG8wCgYIKoZIzj0EAwMDaQAwZgIxAK9e5mBJRTzX5RCzb/gETOfbpsKtCyDT3Bgs1K9ZyXDwuy9SoUBfKEvAyHySCadPoAIxAODft24/aaPgvLQwts9FhRTHGJa/8stq6F8zyts51/5KR9XhK4YWcFf2uyA4S3ICzw=="
+            ],
+            "x5t#S256": "2kHGzVxrR4TgOlAgYi19VKexMuVF4k3w4O5ysIE0Dts"
+          }
+        },
+        "signature": "OCbRptOvaniaiPzgxstEFbaM8lhbelGjxNMRk7oA8XYGW6prYDlUPFH7PAUQSV1pPdEeIAMFFQu9I-AAWcGqFu4r3pJkKCx5b_mAMy0TOcycRTsJ2Inp1i4_R7rf_fm-"
+      },
+      {
+        "protected": "eyJhbGciOiJNTC1EU0EtODciLCJraWQiOiJKYmgxcGhybjMySHNaMExjN0dpMU1HM0phZ2FpMUdfajZsNEEyU2VyTWJjIiwidHlwIjoicGtpeC1jcGNwcytqd3MifQ",
+        "header": {
+          "signer_role": "Post-Quantum PMA Co-Signer (FIPS 204)",
+          "signing_time": "2026-10-31T13:40:00Z",
+          "jwk": {
+            "kty": "AKP",
+            "alg": "ML-DSA-87",
+            "pub": "IVN_Om0GSQAjjm5unvKQ2TtvZv6ILYEo96ATjnVZ4_H_6wXwsoy5TjWGGryfRXP1IJlERIslOFB_m4cE04NNI24CFDaSq_tC_OMur3qOXyj3IDXdidCIW752Lr8rz8DO9c3rz1f_Siiys_v7uh5eO6TI0rqk6a1B9YL0T8nqJX0zW-mn6qEpwOcFc2Bat2r9yXICx1p-27nhRSdGFZnm5v8adI6Gv_j0Lm21299oIZ99UdBK-2COw8FKIl6QB9hM9k4yEZheG_FuaOfsod8XYeuH-ZZ9Ss-ZpUZlyh4bnDhOWuHTcvR7N1DHsSkxljKfvrrrzAWMxhA_vxlDSygzt3yCp-gfUt9s06yJLM7stFSF2rtV7Wn8QW24p1rXpPq_aVDEF8Ds9RmYHwayJj4pxP5mrxobSGhqOS_nyt6qj09W3a5pHjMpFRZNihU-XqMK8zEQu_htKHnc-SpyxjMkSBpOGULjdVVPlwEMosHVqEyuOYsUP6o8-DwWaz1vIptAZQIo983xxd9NTTv3bm7-0MSSK_PJNezEflOVtThW2wjESOCQ71PB3Lo9t61AfFBP1NOePbruzPQ5IjNxejxwpSwpf5_0or15iseEIrMYaYk-Bft3kwM_ZBw7-CvGr1sFc4mTIeXQ43M9BOirwm7ukArphcBTxaRk6F1q1wfnMpB0juPEXBtdqHSI2eHzlEKvrlWnktcGrSWltAHlMkpArAXVs0Dv1MhS6hRbdDY2jYzbMAMRBmUFV63adXWbhZO484vxlKtl_XXZWM13wvFSRIZY6_2oo7-VKFZRXntWksTHzDKiMHK5JvwV5AjTDR92AyDK5zLTrWlO1QXHosdAs7weGCXep1mGer36XaiAEYaRfj1Y5yKBrXIAOKvFAqimgEo9X3BkRBzADD1aJJCOj2GUtVZlAAxFl8JWHGv8rZq0nGOF3TjjExp-r8YAkyzzf5fhTN9shDcVIT3MJS-lWGsNN5MwLdWTYkCibpI5fFqwe10SnASWUBz3qi007ewYHAbNbBVmDIEqwFzJzMhsWdg4ii89kmbPk-ty_-5RqgyQT7iERw0auzGFWdzVN4--hGDOwrvTcarDsJSVlMAMv9NvO0kic5KAYUpae0sNQKU-ZtbhGQELGzELTH08UyeKE-UslJ_Brem2RgkvPWdmzRPCkx2WVIfRxmimO3ne5KM43dgAC_fqq1vIO7ecU7n7-_NLrMpkwYq5_l8xXh21BUAZ1P8xzc9xnxuDyyop8BmI-IV91d7YwOWb8a5XAJc-JBJFL9plp_Wdz5WBSfCDvSmUqkXS1Zy7g0kVMTfVL1dYbLwrxZ88bshKwIxvrvU5oZ9wNzt4HWyP-wBw_UYPEUtMgdy14rr9Ud04KyeitqGsbxPHRBb-Y0x9D8T065Imc3QVu4wV4oaHk1P_EWNSpYxuCqGWoiuj3dM-gXkmMySbOe67q-s855MjUbd50u4VU6kL-L6LDMbOZkpByDxmkTI6y299vJC7HuZtZAlbZNCW7a7jZLym57cBJ6asWH4QQD8t19IPphFA48CgnmIK-Vzqb2sbhOrTb_Bx67_CKqHBGlj3X1KjEMAMbl_0UFYT3rlvJRiRTW7_9o-nCOLP3lGdtEJyqeyDW3p-YMvMx5WLOLN3sTECMlKlMkRfL38BqTqpFWWZ9G64d8XQCHlBOr0RShWhAUQ82D5BX5L9kTqoOTDW3p4LKAb2BfzQHxwcsNGbfeMe68WglUKXvuAZTS34RoKlqrG3jgNNCA9hbK7E_pIYQyoZfHOiP8PZASgZt9cVolkL-CEg80uwtOl5H3AcGswbRLNl1xCeEXimsxVTZXGQWdi_rcGqJcakvvLfrBJdh4NvShMVDoEggJkOMa5CL97jUk7f_qSLAGT3TgxgQsvczJPXB-nN1B-_UZ7rfANha-DTcXr12dAmn-O8m_r-MM5XAvQ4ChyUuirfmw3Wnz3oYdKZ9Vxpp4Rooyz-aUtOxH5ocPfg2hdZQNqyeusUh2_027aqm5fy1BBHySKhpz_dd-jsTc5XZXdjbvKtx3h-cHkRFy0xJmBLxe3aBFic2vAUDiveCID03NidNzC64nk041sSwHxl0iPru2qY5VFiYJs9hm2BPE6EHB4Ku5GvAm5yiexabr6SlDw5q4QEsT_lWVzYeuBwe3SVDCdIcMmddnqGiN8rp17g-ASt91Xu1Xi6Cd0L31Blablio059XHnF6YH46Sw5_4qexAhPbeZL-ANadX1SBzJxOyNbuh27ZciFoIRPd71DanzJI1fZgoqbnYPl1fy-PALaVtJgH3g1gVbESb9T8-QQgPgqfnIo4Edk7M2GIS1AdhdTdUDBSErqX8f_YpIrEaUgIhTJtGPBqPuKSKwW-oCiZg-9AWPlHpUs7RQHRGEB_GL_k3dUpBkTmJoAvwZdheFWvNEL6nPQnPqAPW0veTzujENPhunA4d_-WrbloZGmwEyWKAHfH6PHPQ8QT8w_4Gnofu217mCO0on8d9fjwfxzJf6IDk6zPSgG1exipF8dFFUnYWmp0Z8754b73UfvQ6ryQQPPKht8l2xnyfCgQJrkszNLJiMKD4I1shxj1Y_oomMbsox2QVJET4dx0AxghpaL7vmHo0Z6NXBW5Noltf5QKxXMHI4ybewtHGsxuL5JdBEqnxPPVzyFD0UTkg5wdxISoZogLVRMkbaJiBx2OlnbR0vFyWjSZIxMg70yWK0JGEgk4i1ABVMWbE19A10hTwAlxa54YMU-ehEIrss8dxSIiSTD_QhR16FaaT50pe5sIAnKopJFRh_I5zDH0sFBd319YSHvV488pinDZj951KdllF8NCkA6j6lySTcX7oWQV2kcpQERctG4U37vGlsw-V8typDhUECkp2IxrQiePQDwS5wUngvClBxalfldnOY8V58xeMecsOnzDZEEfd7B4aZCgwvVixYQg969IGDp4uoozPjulxyPwZlV-xsdgxXnDB-qpKQSJAu-ApD3pChtn_z-0fLjvw-uN2-oR0DSIJShgR4_PZdrfz3atysKM9mtHRJJao2XwlEh1yQtUML1Xnqc_fTfSP5Lgls0hmT7R09BFDjOuvQ_POECls6eSox16E4nBqgbsYkm4imhDLrM3G8d_ecMoD7yf3fQLoEWQ5grfSqMlW3SrE14PWxfgzfJ8ToSZ9GGodwPELRBQuGEk4KY3JH-3Sf5v9Qf2hxk1Lh5Z2zYsylRhHZWBxjnMrjivRv_QKScI_Au00ctl-FKyrVJTJC2-XWTz_8lOmCLuBUDFSyiUmvnrTFOihrW53PQiXNTokCq2xTlcb0BrpLibZRpBhgDiM1IJIf26HJ7yDquKx6ekHs3egyJkVAD1sO-zqceH9fIbuOdQ9h1wXUeUSgfTvIY_jI0ek2ZSWA12zT1ANYDS29HCU9WvbFF83RLwgvoVGT9npLJ3uLXJKY2yLKtEWzo",
+            "kid": "Jbh1phrn32HsZ0Lc7Gi1MG3Jagai1G_j6l4A2SerMbc"
+          }
+        },
+        "signature": "zwvXiQM5vtHacyR_r-Jk6L93fpFgOkOiKHz4DGI9LGVBM4XMVmNSRapmozZz1x9WfNOQ8uWl5TW21ZKLK9frW-bKk6FNrLmTJNFpUq1TJnEWTAidcQqPkpXuFqkkggEiIVuN8ZH9d5lbKz2d1d0JTxu4lvUrvRb9Jy3l5nox27HoLgkgnrBZYoNNVmY-fyWlcreY3XCSNd-0lUmBg_-BSG7a5AqVvEfYkKndmXIyRZUw4sBvAeOAVlwk6XegRas-E2TBfCFXnMA7UWEguJbtc2AWXIWBVfBkljvQtXMbYbjtvHSJcFW94UXqf9cOU4S4xm2oGezEckzljopISALG0aVt4G6NLi3cGZRbMj0prpY0NkL3rRYuVMSfUhEuHowTYOAt4EU2ljQrk3NtU21cdomScUA-0QTMcIx_MPRHta3_tdXDXCrq7hLBL-GizFBJZoiVOUb6msU36CaIAJDmASHhKBiafdpoVKES5DlBNTvMivkPrVW4Kc3WwUzqVke8q7wU2ZqEKT7N2zavtYYjawA7B7uyzeGtGRr1_tzA-0qDPqlNfkjonXnZtgqvNYQQY56KZW9XmpFbeI8NRhvQ1RRTbevD1UjNt1JieGSKa5HlhMLvyo6bQOIlU6o4800nXNzDR_VWNUaSDZ0pyV2tZmuetuyglnpFIeOWg0wra426mzmVQvJFEgcTg2w8aoTTE1hshoGbAKeh7s0GY5BUaWOdtAyiFcJIaxfLENyCP9-Cg89-zWNotPs0SS_aCVFfmXmic0RY3nLPZZjRRh_Zlh1TSMvrkGblN6FiD3sCWXdcUKcW0QpQ2-Fc_cdRolnlFcyUgSu0u6wjYQrW-6CU7n1fGra4m9wSbE4Dx99fTpwYo19RG_vHq_uVDALHZIuFGs42057K8XiQi7cEWH54KI0JYBMkYA1srGJPVXYPj-Upzd90aLbnbGuMLyBN4m_XBYqnZfHPfEAl9I5JMDfYCRMBAxdSXl78jSGl46BMMWMr8bxJyNpXY-4CUSoJo2lIM1-J1Z5YwLd8WI0tB00E0hultT4p9UCWZUbTZFgN1AnlVk6OVy7K6j9HKrMQbDKVqcF_DI2RiwpLYTSVZY1koIxQLdH491ZP2g6f0vpnLm7SuG-rPt1ZBSKfUzEtvYVo9yp5f22U2t2zj6flsYM2bcKIzeQ8CwgYF18v4gDDkQ_6lavq9O4lapPG_2BJU0fnAYgLwbUEsTauvE7eyqwd5iapoLZTOxU38Sa7pjiHykpz-QIJIU3yHyWeYA2N5ElP7P-gP6yy3zglzQ9sRwiujIccEQglZYAnMa8NXHcTSY70rDp6Q-Ceh4gtyTGFlMFv_BCdBtaYBggszjbPPMAU6BM7dDF9NaYYvF-QFyNLObS9Unu2PS2NMLpjTtp9yN5xq3iP4N5XQdn3k2lkbZNlOjde5uSCZi41D--iyCLlfNVi4FUuLJKuPfAHFHlWLspPYpxkGXrEDP9MViu2YJU2b_4OhOTlRGpExcNLWLLrVYc5BzqX83QcedC5uIpZnf4NVtLWtenydB4vlkzUzLzFiHPWbkro1LZmjG8tWzbkUTGItRE1LLTnvmddkmEPtiNSliVY19QF5E65FB6OXBTwuqLOkoHOLfS_QLSed1IdS-ciWK1OGCweOD9O4vAm-Njqt8Vyomf9FEbx-ysNH4bioSGxh8fVzFstMRoePIrJV7uvOtG08LFpI-P4m5MIAnH0MSwHxXO4XMBSG93LXOwX9EP59gZTLAnxuuHoSV6h7Vcemy7J4WshDbBZ2tfdh0jITo_6A8OJQYBHRNLRHP_f5ihdHIx6DrxsptzLAWPR4L94Wd--BtUkaBh_DXfd2_gKNYcmKrmq9Yj2zhJdl1OHs4gCG9Qep_dsFrmO3jM7S0j2_KAx5lI-TI8rZ-0G2gRwInB1tm3tCe75U8xwMkB_caEo9GFJtaLhBE2zfLtw5N-aoISfshne4P-5QTrF8rp8DgSA5HwB3YQ6jgUez6NNb68gKDQAeGILtOe7jTeNTY2brx9yepkZVv4dcEzCQx5h3SnvCd0DDmg_yOUOL8gPAACPuy7fecc8VtQj19KWgg3xX64syi_fbreZgRurD0-pP9VR53hJX2wzPjkfYs5MWhev1lw0xqWWnAm-o53QIJaC920j4ni9qS_9LLLI1MwvJUghATyQzkq-tgTyIlneDBjItSgUXaHNBS4CrMZTFnog8EjSQT4XrzbOaTe_yNe5V_A9dTD9cDayvLzm3hJnTyeKuaE04Ol3Jp8oEerVCQIVqZgQ49IH13RvXyfhadx9-uynxyod6JlyDCG7y8LWp3SIoJg1wpasTg6kxBFAkShSowViB8wl8HZPvlIfxODl-2HpZQUXbh0s520ms8IWunV5LAG3NEOtFKHx-yU92FUii1K1Bpev178vKfdFbhabavtAieWykSoF8qyHw_Ce7xzv6Cp-XNpBOn21wGSWQ8d5p8kRq_Pei-nJuWhfDyw8_Rr07NP0oN-RUf1LKczCZKn_QToCbTfm7Q50hmzKHb9nXTXtO1zHH-ipreYyOOF_mjY0iuBM78y38fVmRvFbjU9PooWP8Nx77_XPytgfmyat0dqnjJ79wpiqT8DWDHyiRiR-q69lXs765AG6Yf9_Dde-BINU0NXcxo7FHPCrJgUaH7sJEBjSv_ZXqveDuZ-Iunke1-kFwCO1pFamwBSKsY6sHWe9Tq3_VaUAmKuM77BV4fkM4eNMl_E-wuy0V9cwiI6YVveQ3ds5Z3dqQtVtdX8ZaXjoSmt4IPtBJ1H4B3pdXDooYoOWN4aGVx4f18D28mIVA8eB2Ip54TswiW5778K2iUsd77JyQghYJdSugvznh0rLaiTLBPueljlVTR51-qWzFVowA1W-jbA0D0datqTt-xWg3KACMeFmvF5zkBCzBWyGkzHXQdadzzmIDvvsWLyEAhLmBud2515erTlIKc0yKTkS5EnaDcsoBbzb7Ep-YLKc-Ouki2aE5kZ0l0oc1QfK-TnhGaKYzGLcG4spTGXRXoh88Mt6bWspTqaLfZ_cog_Qm6jaAPB_YI-n_gPeszQujCsqyivpn9WcSFLMYyRzThgGyZGqNSGIPHS20e6Vh3M92DlFfgaQimZygOkgSX7qc4JVEBahnTV3vq4kMtQDe02K27HD8q461WrsJ9-vX1e1-CN2rZEByxNndEvkQyLImeiRKGDU5L1jpLUCAGiScjnxgC4FQHhOJ8X6oVqngXVleXI_Y02caCBg1By6F6RCn2r4Rt9txbDjIfmlQvwVTjo01wosk7Fd7Ksw9g_SdZCI4hntCXI3-VMZSEf9lt-Z0c5lSO9fpG822PNxG4MYGFy9bVlkb1ZMFv7vSuIOE5Am3uZcar_POh1yus1FZ5nrh39aBonFkY6jcte8C1bcGK2DZrLsIzjRghOvkTiwSwAlmrM8Qhza5CK1qetS_c3nMO_0FcxnC7KFF8unEHpjPvZGD8Dsk66PXVQo6mbNidQwJYvP6cpQc_SzWU_7Ob2Im3kZZDe2pszdFbO7ZFnaJ6a33agXoIOdG4G_hSkMdCsl5nnLQBRbtp1eRXBpxim1LTu31Sb58EoT2qhZbiNXONBt6tUvEr_NLBPBtx0Mkb51oxqkeiiJkDI1KGYUp9TBuw-fmsSHCNX7EmLpVddwWyfCj9xzZnhi9Hzs8dh086NYBEEoko3FVG3HSMlIHkRLAObD2KA0DQHvT2HVHUCf5g2fEV40-MK-c3zq7Szx2ane__aagNuiqSbpFMLsrgx8-LkwtjrE9PbVFrYkTazzkZ5V8PvCUTD2fHWtL22kXSNN3ga0UuusDQdj8nR3V_ZxWiySxR7ubmMoLg5jtruFOJ8LoDkaa8gQdak8ZheOa_pHUZ0fhHrLWwqidcNVskim6AyeGAhHMBIY-Je1U09FhthuU5F9Epg0q0hefzPVIWP5SXvs0uQtN8X046XixjLu0U0HzV1_RxCB1TuRZAve3DuhhgkMzCmFyqnC1M0nN1BxmQxzsbfLxBTrfCE1d5-1Gc-kXlId8wf3AAvNugJyIPNL4iWdXsC639SyfTHuzTl5c1cKQ2JBpPDUd1qtwMRtzrikmRasIjixfMb1w7tgeV64rBZI85C7XzjKf_ZA6fRipp0LXrxFvJ_EAlxpAr4F72BUySnxnooCbhv59U8X4EA5lw7T9weVrmLJWGTIw7yDzj5RXasuz2MOof0gpeOHBuf9VkeEX7eAIDZwA1WU1Tpzg0m-rNDsjI__kBAF6MwFFWAQYGfwAPq6bchTzV9REtkNavTXJrOrWKviIeAMCSAzILkP5YNa810kSLulJJkC7UpcUFaDsEuEvPHSzxBVjZQBxzgWmIT4HNARF8xp9XaiD775oGUUlYHWLj16u9h_Gt-oXTVXhs6AgkSc3iD8cuTWUYRMGb6O2nvghly7FqJUb4O35Sv-ufU4m4k3nqjAELPmbY1iMU0hTpYJL-0i13RBgQiIOQFxidck3K4vr01iwKcJQQTi_WZ8plGVlLUT-DblDSEebHfOyM9eqDgqO2fmXiNCebdBKAqQS7FjaY39Hpt0xmXePcdxLxe6la7tReMpuW5wTzKbHnG5ZxZi4otac0zoBRE1vTGZL-lsnh8jwtSsuFiiHngsaj91AuKezYHdo0ipE_dSrJKHmGEH8IC06w63A0Jeg-K8PKsZuhZGejKKxaWb61_xfM5sByWkCZ6C8-oQQyxyQtS8dZ0ryhgESs2waUzu1F9k_zhu_HL3PpV2cqPZs6KsuYvhuDJC3fi68TUb5UP7LbWlIhtL0tEJ2QaaG7QjgGWedPqQ2bRHuDCgRe6XHwvb5uZHsbllAQzHswqenyWntDlpvVFUF4shRLv73sg7jAT6QQygBsglTx2YJF4FhGA4aZ-bRzXsCtez8fbhwtYhMmonmdp8jvfno1B2sRfz4MAHdUBd_eKqESSGAmTHEJnWFfydc6_YpmEEjbeR4ZX3B2D-YgGF8R3m6L1HsRGUVjwHs1V8MD6OLokUc2fk2fUZAmvo2-6_x6Fzt5-It883d8y8j86wr9-HA3pv7LDCpc7LPYIXwGEWfSmBSnD9w-P3QdCOVCczTSnv4dBHxokPg12sGEf0KvQcsZE8SvSd39Zr5TJ3YkU3R7wBpVMVakk4uq_MLVoKKfUVff1LnsTizZUwgvmt37hiWmcGdS8UzqoaluTrbQpSxkXOOAk-UT33cnFMop23ZTnuY8KvWw6nItF-IYcDk1U-IkPNfZCKp4lSXhW5ZtgHp2U0I9OYpA0aJwL6KE6VirzElC7hMzBhgtI6CVieO9hq5_pwbOLDXLzxQB_x2qNL8JM3bl2jnK8WDO5U6lmF7U_5H2ARd7ug1B_04jUawt4cknU8TeqFD-tSkiu0a3x09NSiG1ZJoCDVi9V-tubTOxFzR7NNEWqP6CQV_K5i49P_HRwWvmCP4G2Kx1jKVpwWpVOqt1dH3jU3cEML00_jyK5sZuZ2vooShTq7FZNN8SgxGV2Z3ENxzHuOlz1eONHMdqdsGn4qhYFNDNt8qYL-1npl4L35aoDsfcxxlSMhThcnsh29mVPJGF3tptbrtOCNYKF9whjeef3YpZLRBn1_GkuX6JnqEGUcxysHuEr_SJG-2I_arGtMUPN3_ASLZLkbzaMpWJN9TbOTepOeHZEym9ukfeshaTt8JnxWzQNg9Hq6ascn4QuoeR6CiMPeMNLh2PbHo741-D5X3dvhlFyYZ4dTvJEpPN2cKpJZMua3LD07JvXjq-4a7Y9StdY5JNMUuDWudYMb5cF6AS0mam1Tn6JsL3rsoovwO2a0hyOh9nFEoBx4hGODh91SGFBUd9gixuUOgY2TMGGawLihbPkY-UPD6EhMK5XDswkGnhKV-lPlhKQbPixB1q5Yj1LKqQXY869J-h-mYUq7EwpsGWBuNrQg1JeXvTWNEg5wapPkmR54MwtCt0Me8nzb7NJws_BM7dFFPoWHI4hpL0Pm8wSVzjg3rtsniiPGgLrCWcOt7ii2JquW_LPbqLiFVueWFfuQCE1SzK3FRGNmRGkGDi2pr7IBF5aezPgDHy8yPkFFg7O1yPYSGiM2VXB79RRqc5Sam6SnscPe8liNkbHJ-f4zq888S26Z7AAAAAAAAAAAAAAAAAAAAAAGDBggLDM2Ow"
+      }
+    ]
+  }
+}

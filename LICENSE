@@ -1,0 +1,129 @@
+IETF RFC 3647 JSON (JCP/JCPS) Repository Licensing & Legal Notices
+=====================================================================
+
+This repository contains three categories of material governed by
+distinct, complementary legal terms under IETF Trust rules and
+open-source Code Component licensing.
+
+---------------------------------------------------------------------
+PART I: IETF INTERNET-DRAFT SPECIFICATION PROSE
+---------------------------------------------------------------------
+
+Applies to:
+  - draft-plevy-lamps-rfc3647-json-00.md (and compiled .xml/.txt/.html)
+
+Copyright (c) 2026 IETF Trust and the persons identified as the
+document authors. All rights reserved.
+
+This document is subject to BCP 78 and the IETF Trust's Legal
+Provisions Relating to IETF Documents
+(https://trustee.ietf.org/license-info) in effect on the date of
+publication of this document. Please review these documents carefully,
+as they describe your rights and restrictions with respect to this
+document. Code Components extracted from this document must include
+Revised BSD License text as described in Section 4.e of the Trust
+Legal Provisions and are provided without warranty as described in the
+Revised BSD License.
+
+---------------------------------------------------------------------
+PART II: CODE COMPONENTS, SCHEMAS, GRAMMARS, VECTORS & TEST TOOLING
+         (REVISED BSD LICENSE / BSD-3-CLAUSE, IETF TLP SECTION 4.c)
+---------------------------------------------------------------------
+
+SPDX-License-Identifier: BSD-3-Clause
+
+Applies to:
+  - Normative CDDL grammar embedded in Section 8 of the draft and in
+    schemas/jcp-jcps.cddl
+  - Informative JSON Schemas and registry snapshot:
+      schemas/jcp-jcps.schema.json
+      schemas/jcp-jcps-index.schema.json
+      schemas/controls-registry.json
+  - Validation test suite, documentation, and CI workflow:
+      tests/validate_jcs_and_signatures.py
+      .github/workflows/validate.yml
+      README.md
+      SUBMISSION_CHECKLIST.md
+  - Synthetic / demonstration PKI Studio and Example PMA test vectors:
+      examples/06-pkistudio-pma-signed-demo-v1.0.jcps.json
+      examples/06-pkistudio-pma-root-ca.pem
+      examples/08-example-pma-v1.1.jcps.json
+      examples/08-example-pma-v1.1-index.jcps-index.json
+      examples/08-example-pma-v1.1-root-ca.pem
+      examples/SOURCE-MANIFEST.json
+      source/PKIStudio_Demo_CA_CP_CPS_v1_0.md
+
+Copyright (c) 2026 IETF Trust and the persons identified as authors of
+the code. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+  * Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+
+  * Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the
+    distribution.
+
+  * Neither the name of Internet Society, IETF or IETF Trust, nor the
+    names of specific contributors, may be used to endorse or promote
+    products derived from this software without specific prior written
+    permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+---------------------------------------------------------------------
+PART III: THIRD-PARTY PUBLIC CP/CPS REFERENCE CORPUS NOTICE
+---------------------------------------------------------------------
+
+Applies to:
+  - source/01-isrg-lets-encrypt-v6.2.md
+  - source/02-digicert-public-trust-v7.09.pdf
+  - source/03-google-trust-services-tls-v6.10.html
+  - source/04-sslcom-cp-cps-v1.34-pqc.pdf
+  - source/05-emudhra-india-pki-cps-v4.2.1.pdf
+  - source/07-fpki-fbca-cert-policy-v3.9.pdf
+  - Corresponding non-authoritative parsed JCP/JCPS test vectors:
+      examples/01-isrg-lets-encrypt-v6.2.jcps.json
+      examples/02-digicert-public-trust-v7.09.jcps.json
+      examples/03-google-trust-services-tls-v6.10.jcps.json
+      examples/04-sslcom-cp-cps-v1.34-pqc.jcps.json
+      examples/05-emudhra-india-pki-cps-v4.2.1.jcps.json
+      examples/07-fpki-fbca-cert-policy-v3.9.jcps.json
+
+The source Certificate Policies (CP) and Certification Practice
+Statements (CPS) listed above are publicly published regulatory and
+governance documents authored and owned by their respective issuing
+Certification Authorities and Policy Management Authorities:
+  - Internet Security Research Group (ISRG / Let's Encrypt)
+  - DigiCert, Inc.
+  - Google Trust Services LLC
+  - SSL Corp (SSL.com)
+  - eMudhra Limited
+  - U.S. Federal Public Key Infrastructure Policy Authority (FPKIPA)
+
+These third-party files and their derived JCP/JCPS reference vectors
+are included solely as non-authoritative interoperability verification
+inputs. All copyright and trademark rights in the underlying policies
+remain with their respective owners. In accordance with Section 11 and
+Appendix A of the draft, each derived third-party JSON vector carries:
+  "pma_signature": {
+    "status": "invalidated",
+    "needs_resigning": true,
+    "reason": "..."
+  }
+and does not represent an official or signed assertion by the
+respective Certification Authority or Policy Management Authority.

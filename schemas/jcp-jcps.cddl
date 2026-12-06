@@ -1,0 +1,520 @@
+; Concise Data Definition Language (CDDL - RFC 8610)
+; Specification: draft-plevy-lamps-rfc3647-json-00
+; Copyright (c) 2026 IETF Trust and the persons identified as
+; authors of the code. All rights reserved.
+; Redistribution and use in source and binary forms, with or without
+; modification, is permitted pursuant to, and subject to the license
+; terms contained in, the Revised BSD License set forth in Section
+; 4.c of the IETF Trust's Legal Provisions Relating to IETF Documents
+; (https://trustee.ietf.org/license-info).
+
+jcp-artifact = jcp-jcps-document / jcp-policy-index
+
+jcp-jcps-document = {
+  jcp-common-members,
+  (jcp-v1-0-members // jcp-v1-1-members // jcp-v1-future-members)
+}
+
+jcp-common-members = (
+  ? "$schema": uri-str,
+  media_type: "application/pkix-cpcps+json",
+  document_id: non-empty-str,
+  document_type: doc-type-enum,
+  governance_mode: gov-mode-enum,
+  title: non-empty-str,
+  version: non-empty-str,
+  ? next_review: utc-date-time,
+  ? end_of_life: utc-date-time,
+  state_digest_sha256: digest-sha256,
+  issuer_organization: jcp-organization,
+  policy_oids: [+ oid-str],
+  ? parent_cp_oids: [* oid-str],
+  ? delegated_cps_refs: [* delegated-ref],
+  repository_endpoints: repository-uris,
+  has_explicit_hierarchy: bool,
+  ? ca_hierarchy: [* ca-node-descriptor],
+  ? certificate_profiles: [* cert-profile-descriptor],
+  sections: {
+    "1": rfc3647-section<1>,
+    "2": rfc3647-section<2>,
+    "3": rfc3647-section<3>,
+    "4": rfc3647-section<4>,
+    "5": rfc3647-section<5>,
+    "6": rfc3647-section<6>,
+    "7": rfc3647-section<7>,
+    "8": rfc3647-section<8>,
+    "9": rfc3647-section<9>
+  },
+  ? technology_annexes: [* technology-annex],
+  ? renderings: [* rendering],
+  ? index_signing_delegation: index-signing-delegation
+)
+
+jcp-v1-0-members = (
+  schema_version: schema-version-v1-0,
+  effective_date: full-date,
+  ? supersedes: digest-sha256,
+  ? pma_signature: pma-jws-envelope-v1-0 / pma-signature-invalidated
+)
+
+jcp-v1-1-members = (
+  schema_version: schema-version-v1-1,
+  lineage_id: non-empty-str,
+  sequence: uint .ge 1,
+  effective_date: utc-date-time,
+  ? supersedes: [+ predecessor],
+  ? pma_signature: pma-jws-envelope-v1-1 / pma-signature-invalidated
+)
+
+jcp-v1-future-members = (
+  schema_version: schema-version-future,
+  lineage_id: non-empty-str,
+  sequence: uint .ge 1,
+  effective_date: utc-date-time,
+  ? supersedes: [+ predecessor],
+  ? pma_signature: pma-jws-envelope-v1-1 / pma-signature-invalidated,
+  * tstr => any
+)
+
+doc-type-enum = "CP" / "CPS" / "COMBINED_CP_CPS"
+gov-mode-enum = "UNIFIED_UMBRELLA" / "TIER_SPLIT_ROOT" /
+                "TIER_SPLIT_ISSUING" / "STANDALONE_CP"
+
+non-empty-str = tstr .ne ""
+; <major>.<minor>.<patch> for major 1. Other majors are rejected.
+schema-version-v1-0 = tstr .regexp "1\\.0\\.(0|[1-9][0-9]*)"
+schema-version-v1-1 = tstr .regexp "1\\.1\\.(0|[1-9][0-9]*)"
+schema-version-future =
+  tstr .regexp "1\\.([2-9]|[1-9][0-9]+)\\.(0|[1-9][0-9]*)"
+
+; Schema 1.0.0 used full-date (00:00:00Z). 1.1.0+: utc-date-time.
+policy-time = full-date / utc-date-time
+full-date =
+  tstr .regexp "[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])"
+utc-date-part = tstr .regexp
+  "[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T.+"
+utc-time-part = tstr .regexp
+  ".+T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)Z"
+utc-date-time = utc-date-part .and utc-time-part
+
+; Lowercase hex SHA-256 (64 chars) & base64url (RFC 7515 Sec. 2).
+digest-sha256 = tstr .regexp "[0-9a-f]{64}"
+b64url-str = tstr .regexp "[A-Za-z0-9_-]+"
+b64url-sha256 =
+  tstr .regexp "[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]"
+b64-str = tstr .regexp "[A-Za-z0-9+/]+=*"
+
+; ITU-T X.660 / X.690 ASN.1 OID (>= 2 arcs; arc2 <= 39 under 0/1).
+oid-01 =
+  tstr .regexp "[01]\\.([0-9]|[1-3][0-9])(\\.(0|[1-9][0-9]*))*"
+oid-2 = tstr .regexp "2\\.(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*"
+oid-str = oid-01 / oid-2
+country-code = tstr .regexp "[A-Z]{2}"
+jurisdiction-str = tstr .regexp "[A-Z]{2}(-[A-Z0-9]{1,3})?"
+
+non-stated-status-enum = "NO_STIPULATION" / "NOT_APPLICABLE" /
+                         "DELEGATED_TO_CPS"
+
+pma-jws-envelope-v1-0 = {
+  canonicalization: "RFC8785-JCS",
+  signed_digest_sha256: digest-sha256,
+  signatures: [+ jws-signature-entry-v1-0]
+}
+
+pma-jws-envelope-v1-1 = {
+  canonicalization: "RFC8785-JCS",
+  signed_digest_sha256: digest-sha256,
+  signatures: [+ jws-signature-entry-v1-1]
+}
+
+; Not a JWS. Notes an unauthenticated or invalidated signature state.
+pma-signature-invalidated = {
+  status: "invalidated",
+  needs_resigning: true,
+  reason: non-empty-str
+}
+
+jws-signature-entry-v1-0 = {
+  protected: b64url-str,
+  ? header: {
+    ? signer_role: non-empty-str,
+    ? signing_time: utc-date-time,
+    ? jwk: jwk-public
+  },
+  signature: b64url-str,
+  ? timestamp_token: b64-str
+}
+
+jws-signature-entry-v1-1 = {
+  protected: b64url-str,
+  ? header: {
+    ? jwk: jwk-public
+  },
+  signature: b64url-str,
+  ? timestamp_token: b64-str
+}
+
+; Public JWK (RFC 7517 / RFC 7518 / RFC 8037 / RFC 9964).
+; Closed maps exclude private key fields (d, p, q, priv, k).
+jwk-common = (
+  ? alg: non-empty-str,
+  ? kid: non-empty-str,
+  ? use: non-empty-str,
+  ? key_ops: [+ non-empty-str],
+  ? x5c: [+ b64-str],
+  ? "x5t#S256": b64url-sha256
+)
+jwk-ec = {
+  kty: "EC", crv: "P-256" / "P-384" / "P-521",
+  x: b64url-str, y: b64url-str, jwk-common
+}
+jwk-okp = {
+  kty: "OKP", crv: "Ed25519" / "Ed448", x: b64url-str, jwk-common
+}
+jwk-rsa = {
+  kty: "RSA", n: b64url-str, e: b64url-str, jwk-common
+}
+jwk-akp = {
+  kty: "AKP", alg: non-empty-str, pub: b64url-str,
+  ? kid: non-empty-str, ? use: non-empty-str,
+  ? key_ops: [+ non-empty-str]
+}
+jwk-public = jwk-ec / jwk-okp / jwk-rsa / jwk-akp
+
+jcp-organization = {
+  legal_name: non-empty-str,
+  ? common_name: non-empty-str,
+  ? organizational_unit: non-empty-str,
+  country: country-code,
+  ? state_or_province: non-empty-str,
+  ? locality: non-empty-str,
+  ? postal_address: non-empty-str,
+  ? pma_contact_email: non-empty-str,
+  ? problem_reporting_uri: uri-str
+}
+
+repository-uris = {
+  ? cp_cps_repository_uri: uri-str,
+  ? well_known_jcp_uri: https-uri,
+  ? well_known_index_uri: https-uri,
+  crl_distribution_points: [* uri-str],
+  ocsp_responder_uris: [* uri-str],
+  ca_issuers_aia_uris: [* uri-str]
+}
+
+delegated-ref = {
+  title: non-empty-str,
+  uri: uri-str,
+  applicable_oids: [+ oid-str],
+  ? (sha256_digest: digest-sha256,
+     ? digest_type: "state_digest_sha256")
+}
+
+; Controls registry v1.1.0 (controls-registry.json), initial contents
+; of the IANA JCP/JCPS Control Keys registry across Sections 1-9.
+; Private-use keys are collision-resistant (RFC 6648): reverse-DNS or
+; an absolute RFC 3986 URI without fragment or x- prefix.
+extension-key = reverse-dns-name / absolute-uri
+reverse-dns-name = rdns-alpha / rdns-punycode
+rdns-alpha = tstr .regexp
+  "[A-Za-z]{2,63}(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+"
+rdns-punycode = tstr .regexp
+  "xn--[A-Za-z0-9]+(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+"
+uri-no-x-prefix = tstr .regexp
+  "([A-WYZa-wyz].*|[Xx]:.*|[Xx][A-Za-z0-9+.].*)"
+uri-valid-chars = tstr .regexp
+  "[A-Za-z][A-Za-z0-9+.-]*:[A-Za-z0-9._~:/?\\[\\]@!$&'()*+,;=%-]+"
+absolute-uri = uri-no-x-prefix .and uri-valid-chars
+
+uri-str = non-empty-str
+https-uri = tstr .regexp
+  "https://[A-Za-z0-9._~:/?\\[\\]@!$&'()*+,;=%-]+"
+cabf-dcv-method = tstr .regexp
+  "3\\.2\\.2\\.[45]\\.[1-9][0-9]*(\\.[1-9][0-9]*)*"
+cert-use-case = "server_auth" / "client_auth" / "code_signing" /
+                "email_protection" / "time_stamping" /
+                "ocsp_signing" / "document_signing" / "iot_device" /
+                "piv_smartcard" / "ca_cross_certification"
+repo-access-mode = "public" / "authenticated_relying_parties" /
+                   "mixed"
+proofing-method = "domain_control_automated" /
+                  "organization_registry_verification" /
+                  "in_person_attended" / "in_person_antecedent" /
+                  "remote_biometric_or_video" /
+                  "government_id_credential" /
+                  "enterprise_directory_binding" /
+                  "hardware_attestation"
+frequency = "annual" / "semi-annual" / "quarterly" /
+            "monthly" / "weekly" / "continuous"
+; Application verifier also enforces 1 <= m <= n <= 255.
+quorum = { m: 1..255, n: 1..255 } / { min_persons: 1..255 }
+fips-level = {
+  standard: "FIPS 140-2" / "FIPS 140-3",
+  level: 1..4
+}
+audit-scheme = "WebTrust for CAs" /
+               "WebTrust SSL Baseline" /
+               "WebTrust Network Security" /
+               "WebTrust SSL Baseline with Network Security" /
+               "WebTrust Extended Validation SSL" /
+               "WebTrust Code Signing Baseline" /
+               "WebTrust S/MIME" /
+               "WebTrust Mark Certificates" /
+               "ETSI EN 319 411-1" /
+               "ETSI EN 319 411-2" /
+               "eIDAS Qualified Trust Service Provider" /
+               "ISO/IEC 27001" /
+               "SOC 2 Type II" /
+               "FPKI Annual Compliance Audit" /
+               "National Root Authority Compliance Audit" /
+               "Internal PMA Compliance Audit"
+key-type = "RSA" / "ECDSA" / "EdDSA" / "ECDH" / "XDH" /
+           "ML-DSA" / "ML-KEM" / "SLH-DSA" / "PQ-COMPOSITE"
+algorithm-sunset = {
+  algorithm: non-empty-str,
+  scope: "ca" / "subscriber" / "pma" / "all",
+  not_after: utc-date-time,
+  ? replacement: non-empty-str
+}
+; Colon member keys (:) imply a cut (^) per RFC 8610 Section 3.5.4,
+; stopping registered keys from falling through to extension-key.
+stated-controls = {
+  ? applicable_certificate_uses: [+ cert-use-case],
+  ? prohibited_certificate_uses: [+ non-empty-str],
+  ? external_ra_delegation_allowed: bool,
+  ? repository_publication_frequency_hours: uint .ge 1,
+  ? repository_access_control: repo-access-mode,
+  ? cabf_dcv_methods: [+ cabf-dcv-method],
+  ? multi_perspective_corroboration: bool,
+  ? subject_identity_proofing_methods: [+ proofing-method],
+  ? organization_identity_validation_required: bool,
+  ? rekey_proof_of_possession_required: bool,
+  ? caa_identifying_domains: [+ non-empty-str],
+  ? revocation_sla_hours: uint,               ; unit: hours
+  ? certificate_suspension_allowed: bool,
+  ? crl_issuance_max_hours: uint .ge 1,       ; unit: hours
+  ? ocsp_update_max_hours: uint .ge 1,        ; unit: hours
+  ? key_compromise_reporting_sla_hours: uint, ; unit: hours
+  ? physical_access_quorum: quorum,
+  ? trusted_role_quorum: quorum,
+  ? background_checks_required: bool,
+  ? security_training_frequency: frequency,
+  ? audit_log_retention_days: uint .ge 1,     ; unit: days
+  ? vulnerability_scan_frequency: frequency,
+  ? records_archival_retention_years: uint .ge 1, ; unit: years
+  ? disaster_recovery_rto_hours: uint .ge 1,      ; unit: hours
+  ? fips_140_level: fips-level / [2* fips-level],
+  ? key_ceremony_quorum_m_of_n: quorum,
+  ? allowed_algorithms: [+ non-empty-str],
+  ? ca_allowed_algorithms: [+ non-empty-str],
+  ? subscriber_allowed_algorithms: [+ non-empty-str],
+  ? algorithm_sunset_dates: [+ algorithm-sunset],
+  ? pqc_algorithms: [+ non-empty-str],
+  ? private_key_escrow_allowed: bool,
+  ? ca_private_key_escrow_allowed: bool,
+  ? subscriber_private_key_escrow_allowed: bool,
+  ? supported_key_types: [+ key-type],
+  ? csprng_serial_entropy_min_bits: uint .ge 1,   ; unit: bits
+  ? root_ca_max_validity_days: uint .ge 1,        ; unit: days
+  ? subordinate_ca_max_validity_days: uint .ge 1, ; unit: days
+  ? subscriber_max_validity_days: uint .ge 1,     ; unit: days
+  ? audit_schemes: [+ audit-scheme],
+  ? audit_frequency: frequency,
+  ? self_audit_sample_percent: 0..100,            ; unit: percent
+  ? audit_deficiency_remediation_sla_days: uint .ge 1, ; unit: days
+  ? professional_liability_insurance_maintained: bool,
+  ? privacy_policy_uri: uri-str,
+  ? policy_amendment_notice_days: uint,           ; unit: days
+  ? governing_law_jurisdiction: jurisdiction-str,
+  * extension-key => any
+}
+registered-control-key =
+  "applicable_certificate_uses" / "prohibited_certificate_uses" /
+  "external_ra_delegation_allowed" /
+  "repository_publication_frequency_hours" /
+  "repository_access_control" /
+  "cabf_dcv_methods" / "multi_perspective_corroboration" /
+  "subject_identity_proofing_methods" /
+  "organization_identity_validation_required" /
+  "rekey_proof_of_possession_required" /
+  "caa_identifying_domains" / "revocation_sla_hours" /
+  "certificate_suspension_allowed" / "crl_issuance_max_hours" /
+  "ocsp_update_max_hours" / "key_compromise_reporting_sla_hours" /
+  "physical_access_quorum" / "trusted_role_quorum" /
+  "background_checks_required" / "security_training_frequency" /
+  "audit_log_retention_days" / "vulnerability_scan_frequency" /
+  "records_archival_retention_years" /
+  "disaster_recovery_rto_hours" /
+  "fips_140_level" / "key_ceremony_quorum_m_of_n" /
+  "allowed_algorithms" / "ca_allowed_algorithms" /
+  "subscriber_allowed_algorithms" / "algorithm_sunset_dates" /
+  "pqc_algorithms" /
+  "private_key_escrow_allowed" / "ca_private_key_escrow_allowed" /
+  "subscriber_private_key_escrow_allowed" / "supported_key_types" /
+  "csprng_serial_entropy_min_bits" / "root_ca_max_validity_days" /
+  "subordinate_ca_max_validity_days" /
+  "subscriber_max_validity_days" / "audit_schemes" /
+  "audit_frequency" / "self_audit_sample_percent" /
+  "audit_deficiency_remediation_sla_days" /
+  "professional_liability_insurance_maintained" /
+  "privacy_policy_uri" / "policy_amendment_notice_days" /
+  "governing_law_jurisdiction"
+control-provenance-entry = {
+  subsection: non-empty-str,
+  source_text: non-empty-str
+}
+control-provenance = {
+  * (registered-control-key / extension-key) =>
+      [+ control-provenance-entry]
+}
+
+empty-controls = {}
+
+rfc3647-section<N> = {
+  section_number: N,
+  title: non-empty-str,
+  rfc3647_reference: non-empty-str,
+  narrative_markdown: tstr,
+  ((normative_status: "STATED",
+    controls: stated-controls,
+    ? control_provenance: control-provenance) //
+   (normative_status: non-stated-status-enum,
+    controls: empty-controls)),
+  subsections: [* rfc3647-subsection],
+  ? extracted_algorithms: [* non-empty-str],
+  ? extracted_key_lengths: [* non-empty-str],
+  ? extracted_validities: [* non-empty-str],
+  ? extracted_fips_levels: [* non-empty-str],
+  ? extracted_extensions: [* non-empty-str],
+  ? compliance_badges: [* non-empty-str]
+}
+
+rfc3647-subsection = {
+  number: non-empty-str,
+  title: non-empty-str,
+  narrative_markdown: tstr,
+  ? applicable_oids: [+ oid-str],
+  ? applicable_target_types: [+ cert-target-type],
+  ((normative_status: "STATED",
+    ? controls: stated-controls,
+    ? control_provenance: control-provenance) //
+   (normative_status: non-stated-status-enum,
+    ? controls: empty-controls))
+}
+
+ca-node-descriptor = {
+  ca_name: non-empty-str,
+  tier: "Root" / "Policy" / "Intermediate" / "Issuing",
+  issuer_ca_name: non-empty-str,
+  subject_dn: non-empty-str,
+  common_name: non-empty-str,
+  organization: non-empty-str,
+  ? organizational_unit: non-empty-str,
+  country: country-code,
+  ? state_or_province: non-empty-str,
+  ? locality: non-empty-str,
+  key_algorithm: non-empty-str,
+  ? curve_or_parameter_set: non-empty-str,
+  ? signature_hash: non-empty-str,
+  ? max_validity_days: uint .ge 1,
+  ? hsm_assurance: non-empty-str,
+  is_offline: bool,
+  is_pqc_ready: bool,
+  (policy_oid: oid-str // policy_oids: [* oid-str])
+}
+
+cert-target-type = "RootCA" / "SubCA" / "Server" / "Client" /
+                   "CodeSigning" / "DocumentSigning" / "Email" /
+                   "OCSP" / "Timestamp" / "PIV" / "CrossCA" /
+                   "IoT" / "EndEntity"
+
+cert-profile-descriptor = {
+  profile_name: non-empty-str,
+  target_type: cert-target-type,
+  issuing_ca_name: non-empty-str,
+  (policy_oid: oid-str // policy_oids: [+ oid-str]),
+  key_algorithm: non-empty-str,
+  ? bit_length: non-empty-str,
+  ? curve_or_parameter_set: non-empty-str,
+  validity_days: uint .ge 1,
+  key_usages: [+ non-empty-str],
+  extended_key_usages: [* non-empty-str],
+  ? critical_extensions: [* oid-str],
+  ? path_length_constraint: uint
+}
+
+technology-annex = {
+  annex_id: non-empty-str,
+  title: non-empty-str,
+  target_platform: non-empty-str,
+  controls_narrative: non-empty-str
+}
+
+; Predecessor of this revision. Bare digest-sha256 is schema 1.0.0.
+; Omitted relationship means exclusive succession. split allows
+; multiple successors. Multiple predecessors indicate a merge.
+predecessor = {
+  state_digest_sha256: digest-sha256,
+  ? document_id: non-empty-str,
+  ? lineage_id: non-empty-str,
+  ? location: https-uri,
+  ? relationship: "supersedes" / "split" / "merge"
+}
+
+; Digest of companion rendering. Verified against published files.
+rendering = {
+  media_type: non-empty-str,
+  sha256_digest: digest-sha256,
+  ? uri: uri-str,
+  ? digest_coverage: "entire-representation" /
+                     "text-excluding-embed-and-state-digest" /
+                     "pdf-excluding-attachment-and-state-digest"
+}
+
+; Explicit delegation of the policy-index signing key. x5t_s256 is
+; the base64url SHA-256 thumbprint of the DER index-signing cert.
+index-signing-delegation = {
+  x5t_s256: b64url-sha256,
+  ? pq_kid: b64url-sha256,
+  not_before: utc-date-time,
+  not_after: utc-date-time
+}
+
+; Signed policy index (Schema 1.1.0+). Currency only; not validity.
+jcp-policy-index = {
+  ? "$schema": uri-str,
+  media_type: "application/pkix-cpcps-index+json",
+  (schema_version: schema-version-v1-1 //
+   (schema_version: schema-version-future, * tstr => any)),
+  issuer_organization: non-empty-str,
+  sequence: uint .ge 1,
+  this_update: utc-date-time,
+  next_update: utc-date-time,
+  grace_period_seconds: uint,
+  policies: [+ policy-index-entry],
+  archive: [* policy-archive-entry],
+  state_digest_sha256: digest-sha256,
+  index_signature: pma-jws-envelope-v1-1
+}
+
+policy-index-entry = {
+  policy_oid: oid-str,
+  ? document_type: doc-type-enum,
+  ? governance_mode: gov-mode-enum,
+  lineage_id: non-empty-str,
+  document_id: non-empty-str,
+  state_digest_sha256: digest-sha256,
+  sequence: uint .ge 1,
+  ? location: https-uri
+}
+
+; Archived revision on the transitive supersedes closure.
+policy-archive-entry = {
+  policy_oids: [+ oid-str],
+  state_digest_sha256: digest-sha256,
+  effective_date: policy-time,
+  version: non-empty-str,
+  ? document_id: non-empty-str,
+  ? lineage_id: non-empty-str,
+  ? location: https-uri
+}

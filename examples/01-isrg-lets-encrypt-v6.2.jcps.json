@@ -1,0 +1,2217 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Enersec/RFC-DRAFT/main/schemas/jcp-jcps.schema.json",
+  "schema_version": "1.0.0",
+  "media_type": "application/pkix-cpcps+json",
+  "document_id": "cps-6b9d47618c07",
+  "document_type": "COMBINED_CP_CPS",
+  "governance_mode": "UNIFIED_UMBRELLA",
+  "title": "ISRG Combined CP/CPS",
+  "version": "6.2",
+  "effective_date": "2026-08-12",
+  "state_digest_sha256": "5a7f724b560bd8e95a9398e7f6d5cd2ecae63a4c869e4d8a889b6665de1381f7",
+  "issuer_organization": {
+    "legal_name": "Internet Security Research Group (ISRG) / Let's Encrypt",
+    "common_name": "Internet Security Research Group (ISRG) / Let's Encrypt",
+    "organizational_unit": "ISRG Root Authority",
+    "country": "US",
+    "state_or_province": "MN",
+    "locality": "Minneapolis",
+    "postal_address": "P.O. Box 18666, Minneapolis, MN 55418-0666, USA",
+    "pma_contact_email": "cert-prob-reports@letsencrypt.org",
+    "problem_reporting_uri": "https://github.com/letsencrypt/cp-cps"
+  },
+  "policy_oids": [
+    "2.23.140.1.2.1",
+    "1.3.6.1.4.1.44947.1.1.1"
+  ],
+  "parent_cp_oids": [],
+  "delegated_cps_refs": [],
+  "repository_endpoints": {
+    "cp_cps_repository_uri": "https://letsencrypt.org/repository/",
+    "crl_distribution_points": [
+      "http://x1.c.lencr.org/"
+    ],
+    "ocsp_responder_uris": [
+      "http://e1.o.lencr.org"
+    ],
+    "ca_issuers_aia_uris": [
+      "http://x1.i.lencr.org/"
+    ]
+  },
+  "has_explicit_hierarchy": true,
+  "ca_hierarchy": [
+    {
+      "ca_name": "ISRG Root X1",
+      "tier": "Root",
+      "issuer_ca_name": "ISRG Root X1",
+      "subject_dn": "CN=ISRG Root X1, O=Internet Security Research Group, C=US",
+      "common_name": "ISRG Root X1",
+      "organization": "Internet Security Research Group",
+      "organizational_unit": "ISRG Root Authority",
+      "country": "US",
+      "state_or_province": "California",
+      "locality": "San Jose",
+      "key_algorithm": "RSA-4096",
+      "signature_hash": "SHA-384",
+      "max_validity_days": 3660,
+      "hsm_assurance": "FIPS 140-2 Level 3 / FIPS 140-3 Level 3 (Offline)",
+      "is_offline": true,
+      "is_pqc_ready": false,
+      "policy_oid": "2.23.140.1.2.1"
+    },
+    {
+      "ca_name": "ISRG Root X2",
+      "tier": "Root",
+      "issuer_ca_name": "ISRG Root X2",
+      "subject_dn": "CN=ISRG Root X2, O=Internet Security Research Group, C=US",
+      "common_name": "ISRG Root X2",
+      "organization": "Internet Security Research Group",
+      "organizational_unit": "ISRG Root Authority",
+      "country": "US",
+      "state_or_province": "California",
+      "locality": "San Jose",
+      "key_algorithm": "ECDSA P-384",
+      "signature_hash": "SHA-384",
+      "max_validity_days": 3660,
+      "hsm_assurance": "FIPS 140-2 Level 3 / FIPS 140-3 Level 3 (Offline)",
+      "is_offline": true,
+      "is_pqc_ready": false,
+      "policy_oid": "2.23.140.1.2.1"
+    },
+    {
+      "ca_name": "ISRG Root YE",
+      "tier": "Root",
+      "issuer_ca_name": "ISRG Root YE",
+      "subject_dn": "CN=Root YE, O=ISRG, C=US",
+      "common_name": "Root YE",
+      "organization": "ISRG",
+      "organizational_unit": "ISRG Root Authority",
+      "country": "US",
+      "state_or_province": "California",
+      "locality": "San Jose",
+      "key_algorithm": "ECDSA P-384",
+      "signature_hash": "SHA-384",
+      "max_validity_days": 3660,
+      "hsm_assurance": "FIPS 140-2 Level 3 / FIPS 140-3 Level 3 (Offline)",
+      "is_offline": true,
+      "is_pqc_ready": false,
+      "policy_oid": "2.23.140.1.2.1"
+    },
+    {
+      "ca_name": "ISRG Root YR",
+      "tier": "Root",
+      "issuer_ca_name": "ISRG Root YR",
+      "subject_dn": "CN=Root YR, O=ISRG, C=US",
+      "common_name": "Root YR",
+      "organization": "ISRG",
+      "organizational_unit": "ISRG Root Authority",
+      "country": "US",
+      "state_or_province": "California",
+      "locality": "San Jose",
+      "key_algorithm": "RSA-4096",
+      "signature_hash": "SHA-384",
+      "max_validity_days": 3660,
+      "hsm_assurance": "FIPS 140-2 Level 3 / FIPS 140-3 Level 3 (Offline)",
+      "is_offline": true,
+      "is_pqc_ready": false,
+      "policy_oid": "2.23.140.1.2.1"
+    },
+    {
+      "ca_name": "Let's Encrypt TLS Subordinate CA",
+      "tier": "Intermediate",
+      "issuer_ca_name": "ISRG Root X1",
+      "subject_dn": "CN=Let's Encrypt TLS Subordinate CA, O=Let's Encrypt, C=US",
+      "common_name": "Let's Encrypt TLS Subordinate CA",
+      "organization": "Let's Encrypt",
+      "organizational_unit": "Let's Encrypt Issuing Authority",
+      "country": "US",
+      "state_or_province": "California",
+      "locality": "San Jose",
+      "key_algorithm": "ECDSA P-384",
+      "signature_hash": "SHA-384",
+      "max_validity_days": 1098,
+      "hsm_assurance": "FIPS 140-2 Level 3 / FIPS 140-3 Level 3",
+      "is_offline": false,
+      "is_pqc_ready": false,
+      "policy_oid": "2.23.140.1.2.1"
+    },
+    {
+      "ca_name": "ISRG Cross-Certified Subordinate CA",
+      "tier": "Intermediate",
+      "issuer_ca_name": "ISRG Root X1",
+      "subject_dn": "CN=ISRG Cross-Certified Subordinate CA, O=Internet Security Research Group, C=US",
+      "common_name": "ISRG Cross-Certified Subordinate CA",
+      "organization": "Internet Security Research Group",
+      "organizational_unit": "ISRG Cross-Certified Authority",
+      "country": "US",
+      "state_or_province": "MN",
+      "locality": "Minneapolis",
+      "key_algorithm": "RSA-4096 / ECDSA P-384",
+      "signature_hash": "SHA-384",
+      "max_validity_days": 1098,
+      "hsm_assurance": "FIPS 140-2 Level 3 / FIPS 140-3 Level 3",
+      "is_offline": false,
+      "is_pqc_ready": false,
+      "policy_oid": "2.23.140.1.2.1"
+    }
+  ],
+  "certificate_profiles": [
+    {
+      "profile_name": "Cross-Certified Subordinate CA Certificate Profile",
+      "target_type": "SubCA",
+      "issuing_ca_name": "ISRG Root X1",
+      "policy_oid": "2.23.140.1.2.1",
+      "key_algorithm": "RSA-4096 / ECDSA P-384",
+      "bit_length": "4096",
+      "validity_days": 1098,
+      "key_usages": [
+        "KeyCertSign",
+        "CRLSign"
+      ],
+      "extended_key_usages": [
+        "ServerAuth"
+      ]
+    },
+    {
+      "profile_name": "Let's Encrypt Subscriber (Server) Certificate Profile",
+      "target_type": "Server",
+      "issuing_ca_name": "Let's Encrypt TLS Subordinate CA",
+      "policy_oid": "2.23.140.1.2.1",
+      "key_algorithm": "ECDSA P-256",
+      "bit_length": "P-256",
+      "validity_days": 100,
+      "key_usages": [
+        "DigitalSignature"
+      ],
+      "extended_key_usages": [
+        "ServerAuth"
+      ]
+    },
+    {
+      "profile_name": "Let's Encrypt Precertificate Profile",
+      "target_type": "Server",
+      "issuing_ca_name": "Let's Encrypt TLS Subordinate CA",
+      "policy_oid": "2.23.140.1.2.1",
+      "key_algorithm": "ECDSA P-256",
+      "bit_length": "P-256",
+      "validity_days": 100,
+      "key_usages": [
+        "DigitalSignature"
+      ],
+      "extended_key_usages": [
+        "ServerAuth"
+      ]
+    }
+  ],
+  "sections": {
+    "1": {
+      "section_number": 1,
+      "title": "INTRODUCTION",
+      "rfc3647_reference": "RFC 3647 \u00a74.1",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {},
+      "subsections": [
+        {
+          "number": "1.1",
+          "title": "Overview",
+          "normative_status": "STATED",
+          "narrative_markdown": "This combined Certificate Policy (\"CP\") and Certification Practice Statement (\"CPS\") document (\"CP/CPS\") outlines the certification services practices for Internet Security Research Group (\"ISRG\") Public Key Infrastructure (\"ISRG PKI\").\nISRG PKI services include, but are not limited to, issuing, managing, validating, and revoking publicly-trusted Certificates in a manner consistent with this CP/CPS.\nThese services are provided to the general public with exceptions as ISRG management deems appropriate or in accordance with relevant law.\nISRG PKI services are most commonly, but not necessarily exclusively, provided under the brand/trademark \"Let's Encrypt\".\nThe ISRG PKI conforms to the current version of the Baseline Requirements for the Issuance and Management of Publicly-Trusted Certificates published at <https://www.cabforum.org>. In the event of any inconsistency between this document and those Requirements, those Requirements take precedence over this document.\nThe ISRG PKI conforms to the latest published version of the Apple Root Certificate Program, the CCADB Policy, the Chrome Root Program Policy, the Microsoft Root Program Requirements, and the Mozilla Root Store Policy.\nOther documents related to the behavior and control of the ISRG PKI, such as a Subscriber Agreement and Privacy Policy, can be found in the Policy and Legal Repository.\nPer IETF PKIX RFC 3647, this CP/CPS is divided into nine components that cover security controls, practices, and procedures for certification services provided by the ISRG PKI.\nThe following Certification Authorities are covered under this document:\n| CA Type | Distinguished Name | Key Pair Type and Parameters | Cert SHA-256 Fingerprint | Validity Period |\n|---------|--------------------|------------------------------|--------------------------|-----------------|\n| Root CA | C=US,<br>O=Internet Security Research Group,<br>CN=ISRG Root X1 | RSA, n has 4096 bits, e=65537 | 96:BC:EC:06:26:49:76:F3:<br>74:60:77:9A:CF:28:C5:A7:<br>CF:E8:A3:C0:AA:E1:1A:8F:<br>FC:EE:05:C0:BD:DF:08:C6 | Not Before: Jun  4 11:04:38 2015 GMT,<br>Not After: Jun  4 11:04:38 2035 GMT |\n| Root CA | C=US,<br>O=Internet Security Research Group,<br>CN=ISRG Root X2 | ECDSA, NIST curve P-384 | 69:72:9B:8E:15:A8:6E:FC:<br>17:7A:57:AF:B7:17:1D:FC:<br>64:AD:D2:8C:2F:CA:8C:F1:<br>50:7E:34:45:3C:CB:14:70 | Not Before: Sep 4 00:00:00 2020 GMT,<br>Not After: Sep 17 16:00:00 2040 GMT |\n| Root CA | C=US,<br>O=ISRG,<br>CN=Root YE | ECDSA, NIST curve P-384 | E1:4F:FC:AD:5B:00:25:73:<br>10:06:CA:A4:3A:12:1A:22:<br>D8:E9:70:0F:4F:B9:CF:85:<br>2F:02:A7:08:AA:5D:56:66 | Not Before: Sep 3 00:00:00 2025 GMT,<br>Not After: Sep 2 23:59:59 2045 GMT |\n| Root CA | C=US,<br>O=ISRG,<br>CN=Root YR | RSA, n has 4096 bits, e=65537 | E5:7B:7E:6F:15:0C:41:91:<br>02:E8:D5:C0:55:72:9F:F9:<br>67:B9:D1:A8:29:BF:00:CE:<br>C8:9C:A6:04:EB:F4:A8:6F | Not Before: Sep 3 00:00:00 2025 GMT,<br>Not After: Sep 2 23:59:59 2045 GMT |\nThis work is licensed under the Creative Commons Attribution 4.0 International License. To\nview a copy of this license, visit <https://creativecommons.org/licenses/by/4.0/> or send a letter to Creative\nCommons, PO Box 1866, Mountain View, CA 94042, USA."
+        },
+        {
+          "number": "1.2",
+          "title": "Document name and identification",
+          "normative_status": "STATED",
+          "narrative_markdown": "This is the ISRG CP/CPS. This document was approved for publication by the ISRG Policy Management Authority, and is made available in the Policy and Legal Repository.\nThe following revisions have been made:\n| Date              | Changes                                            | Version |\n|-------------------|----------------------------------------------------|---------|\n| May 5, 2023 | CP and CPS documents are combined. See past documents for prior version history. | 5.0 |\n| May 16, 2023 | Make CPS OID and URL in Subscriber Certificates optional. | 5.1 |\n| Feb 7, 2024 | Add CRL Distribution Point to subscriber certificate profile. Add IssuingDistributionPoint to subordinate CRL profile. Remove id-qt-cps from subscriber certificate profile, make it optional for subordinate certificate profile. Clarify waste disposal procedure. | 5.2 |\n| Mar 22, 2024 | Improve accuracy of information regarding subscriber key compromise in sections 4.9.3 and 4.9.12. | 5.3 |\n| Sep 27, 2024 | Remove statements regarding meaningful names. Format section headers to match RFC 3647. | 5.4 |\n| Oct 25, 2024 | Consolidate statements about certificate contents into Section 7.1. Replace normative language with descriptive language. | 5.5 |\n| Dec 12, 2024 | Make OCSP service optional. | 5.6 |\n| Jan 15, 2025 | Update trusted roles, make TLS Client Auth optional, document IP Address validation. | 5.7 |\n| Jul 30, 2025 | Updates regarding MPIC, Short-lived Certificate revocation, Root CA Certificate profile, WebTrust audits, and HSM validation standards. Minor language consistency and clarity updates throughout. | 5.8 |\n| Aug 29, 2025 | Add mass revocation readiness language. | 5.9 |\n| Nov 5, 2025 | Add ISRG Root YE and Root YR. | 6.0 |\n| May 12, 2026 | Add Cross-Certified Subordinate CA Profile, minor clean-ups. | 6.1 |\n| Aug 12, 2026 | Modernize certificate profiles, state adherence to root program policies. | 6.2 |"
+        },
+        {
+          "number": "1.3",
+          "title": "PKI participants",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "1.3.1",
+          "title": "Certification authorities",
+          "normative_status": "STATED",
+          "narrative_markdown": "This CP/CPS applies to the ISRG PKI."
+        },
+        {
+          "number": "1.3.2",
+          "title": "Registration authorities",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG does not delegate any of the [Section 3.2](#32-initial-identity-validation) activities to a Delegated Third Party. ISRG serves as its own RA."
+        },
+        {
+          "number": "1.3.3",
+          "title": "Subscribers",
+          "normative_status": "STATED",
+          "narrative_markdown": "See definition of \"Subscriber\" in [Section 1.6.1](#161-definitions)."
+        },
+        {
+          "number": "1.3.4",
+          "title": "Relying parties",
+          "normative_status": "STATED",
+          "narrative_markdown": "See definition of \"Relying Party\" in [Section 1.6.1](#161-definitions)."
+        },
+        {
+          "number": "1.3.5",
+          "title": "Other participants",
+          "normative_status": "STATED",
+          "narrative_markdown": "Other participants include CAs that cross-sign or issue subordinates to the ISRG PKI.\nISRG PKI vendors and service providers with access to confidential information or privileged systems are required to operate in compliance with this ISRG CP/CPS."
+        },
+        {
+          "number": "1.4",
+          "title": "Certificate usage",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "1.4.1",
+          "title": "Appropriate certificate uses",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "1.4.2",
+          "title": "Prohibited certificate uses",
+          "normative_status": "STATED",
+          "narrative_markdown": "Prohibited certificate usage is governed by the Let's Encrypt Subscriber Agreement."
+        },
+        {
+          "number": "1.5",
+          "title": "Policy administration",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "1.5.1",
+          "title": "Organization administering the document",
+          "normative_status": "STATED",
+          "narrative_markdown": "The ISRG PMA maintains this document."
+        },
+        {
+          "number": "1.5.2",
+          "title": "Contact person",
+          "normative_status": "STATED",
+          "narrative_markdown": "The ISRG PMA can be contacted at:\nPolicy Management Authority<br>\nInternet Security Research Group<br>\nP.O. Box 18666<br>\nMinneapolis, MN 55418-0666<br>\nUSA<br>\nCertificate revocation requests can be made via the ACME API. Please see [Section 4.9.3](#493-procedure-for-revocation-request) for more information.\nCertificate Problem Reports can be submitted via email to:\n[cert-prob-reports@letsencrypt.org](mailto:cert-prob-reports@letsencrypt.org)\nIssues can be filed via the GitHub repository where this document is maintained:\n<https://github.com/letsencrypt/cp-cps>"
+        },
+        {
+          "number": "1.5.3",
+          "title": "Person determining CPS suitability for the policy",
+          "normative_status": "STATED",
+          "narrative_markdown": "The ISRG PMA is responsible for determining the suitability of this CP/CPS. ISRG policy is informed by results and recommendations received from an independent auditor."
+        },
+        {
+          "number": "1.5.4",
+          "title": "CPS approval procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "The ISRG PMA approves any revisions to this CP/CPS after formal review."
+        },
+        {
+          "number": "1.6",
+          "title": "Definitions and acronyms",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "1.6.1",
+          "title": "Definitions",
+          "normative_status": "STATED",
+          "narrative_markdown": "**ACME Protocol**: A protocol described by [RFC 8555](https://www.rfc-editor.org/rfc/rfc8555) and used for validation, issuance, and management of certificates. The protocol is an open standard managed by the IETF.\n**CAB Forum**: Certificate Authority / Browser Forum, a group of CAs and browsers which come together to discuss technical and policy issues related to PKI systems. (<https://cabforum.org/>)\n**Certificate Repository**: A repository of information about ISRG certificates. It is located at: <https://letsencrypt.org/certificates/>\n**Identifier**: A value included, or requested to be included, in a Subscriber Certificate's Subject Common Name field or Subject Alternative Name extension, such as a Fully-Qualified Domain Name (FQDN) or an Internet Protocol (IP) address.\n**Policy and Legal Repository**: A repository of policy and legal documents related to the ISRG PKI. It is located at: <https://letsencrypt.org/repository/>\n**Precertificate**: As defined by RFC 6962 Section 3.1.\n**Secure PKI Facilities**: Facilities designed to protect sensitive PKI infrastructure, including CA private keys.\n**Trusted Contributor**: A contributor who performs in a Trusted Role. Trusted Contributors may be employees, contractors, or community members. Trusted Contributors must be properly trained and qualified, and have the proper legal obligations in place before performing in a Trusted Role.\nSee the Baseline Requirements and NetSec Requirements for additional definitions."
+        },
+        {
+          "number": "1.6.2",
+          "title": "Acronyms",
+          "normative_status": "STATED",
+          "narrative_markdown": "| **Acronym** | **Meaning** |\n| --- | --- |\n| ACME | Automated Certificate Management Environment |\n| DV | Domain Validation |\n| HSM | Hardware Security Module |\n| IP | Internet Protocol |\n| ISRG | Internet Security Research Group |\n| PMA | Policy Management Authority |\n| SAN | Subject Alternative Name |\n| TLD | Top Level Domain |\nSee the Baseline Requirements and NetSec Requirements for additional acronyms."
+        },
+        {
+          "number": "1.6.3",
+          "title": "References",
+          "normative_status": "STATED",
+          "narrative_markdown": "_Apple Root Certificate Program_, Apple, <https://www.apple.com/certificateauthority/ca_program.html>\n_Baseline Requirements for the Issuance and Management of Publicly\u2010Trusted TLS Server Certificates_ (\"Baseline Requirements\"), CA/Browser Forum, <https://cabforum.org/baseline-requirements-documents/>\n_CCADB Policy_, The Linux Foundation, <https://www.ccadb.org/policy>\n_Chrome Root Program Policy_, Google, <https://g.co/chrome/root-policy>\n_Microsoft Root Program Requirements_, Microsoft, <https://aka.ms/rootcert>\n_Mozilla Root Store Policy_, Mozilla, <https://www.mozilla.org/en-US/about/governance/policies/security-group/certs/policy/>\n_Network and Certificate System Security Requirements_ (\"NetSec Requirements\"), CA/Browser Forum, <https://cabforum.org/network-security-requirements/>"
+        },
+        {
+          "number": "1.6.4",
+          "title": "Conventions",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        }
+      ],
+      "extracted_algorithms": [
+        "RSA-4096",
+        "ECDSA-P384"
+      ],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "2": {
+      "section_number": 2,
+      "title": "PUBLICATION AND REPOSITORY RESPONSIBILITIES",
+      "rfc3647_reference": "RFC 3647 \u00a74.2",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {},
+      "subsections": [
+        {
+          "number": "2.1",
+          "title": "Repositories",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Sections 4.9.7 and 4.9.10 for details on revocation information."
+        },
+        {
+          "number": "2.2",
+          "title": "Publication of certification information",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG Combined CP/CPS, Privacy Policy, Subscriber Agreement, and WebTrust audit documents are made publicly available in the Policy and Legal Repository.\nRecords of all ISRG Root and Subordinate CA certificates, including valid/expired/revoked test pages, are available in the Certificate Repository."
+        },
+        {
+          "number": "2.3",
+          "title": "Time or frequency of publication",
+          "normative_status": "STATED",
+          "narrative_markdown": "New or updated ISRG Combined CP/CPS, Privacy Policy, Subscriber Agreement, and WebTrust audit documents are made publicly available as soon as reasonably possible. This typically means within seven days of receipt or approval. The ISRG PMA approves and publishes updated CP/CPS documents at least annually.\nNew or updated ISRG Root and Subordinate CA certificates are made publicly available as soon as reasonably possible. This typically means within seven days of creation."
+        },
+        {
+          "number": "2.4",
+          "title": "Access controls on repositories",
+          "normative_status": "STATED",
+          "narrative_markdown": "Read only access to the Policy and Legal Repository and certificate information is unrestricted. Write access is protected by logical controls."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "3": {
+      "section_number": 3,
+      "title": "IDENTIFICATION AND AUTHENTICATION",
+      "rfc3647_reference": "RFC 3647 \u00a74.3",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "cabf_dcv_methods": [
+          "3.2.2.4.7",
+          "3.2.2.4.19",
+          "3.2.2.4.20",
+          "3.2.2.5.6",
+          "3.2.2.5.7"
+        ],
+        "multi_perspective_corroboration": true
+      },
+      "control_provenance": {
+        "cabf_dcv_methods": [
+          {
+            "subsection": "3.2.2",
+            "source_text": "sted DNS name: 1. DNS Change (Baseline Requirements Section 3.2.2.4.7) 2. Agreed-Upon Change to Website - ACME (Baseline Requirements Section 3.2.2.4"
+          },
+          {
+            "subsection": "3.2.2",
+            "source_text": "pon Change to Website - ACME (Baseline Requirements Section 3.2.2.4.19) 3. TLS Using ALPN (Baseline Requirements Section 3.2.2.4.20) Similarly, ISRG u"
+          },
+          {
+            "subsection": "3.2.2",
+            "source_text": ".2.2.4.19) 3. TLS Using ALPN (Baseline Requirements Section 3.2.2.4.20) Similarly, ISRG uses at least one of the following methods to validate the App"
+          },
+          {
+            "subsection": "3.2.2",
+            "source_text": "-01\" method for IP Addresses (Baseline Requirements Section 3.2.2.5.6) 2. ACME \"tls-alpn-01\" method for IP Addresses (Baseline Requirements Section 3"
+          },
+          {
+            "subsection": "3.2.2",
+            "source_text": "-01\" method for IP Addresses (Baseline Requirements Section 3.2.2.5.7) Validation for Wildcard Domain Names is only performed using the DNS Change me"
+          }
+        ],
+        "multi_perspective_corroboration": [
+          {
+            "subsection": "3.2.2",
+            "source_text": "med by our Primary Network Perspectives are corroborated by multiple remote Network Perspectives located in at least two distinct Regional Internet Registries. Each remote Netw"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "3.1",
+          "title": "Naming",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "3.1.1",
+          "title": "Types of names",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 7.1 for the types of names which may appear in Let's Encrypt certificates."
+        },
+        {
+          "number": "3.1.2",
+          "title": "Need for names to be meaningful",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "3.1.3",
+          "title": "Anonymity or pseudonymity of subscribers",
+          "normative_status": "STATED",
+          "narrative_markdown": "Subscribers are not identified in DV certificates. Certificates do not assert any specific relationship between Subscribers and registrants or assignees of Identifiers contained in certificates. Relying Parties should consider DV certificate Subscribers to be anonymous."
+        },
+        {
+          "number": "3.1.4",
+          "title": "Rules for interpreting various name forms",
+          "normative_status": "STATED",
+          "narrative_markdown": "It is ISRG's position that homoglyph spoofing should be dealt with by registrars, and Web browsers should have sensible policies for when to display the punycode versions of names."
+        },
+        {
+          "number": "3.1.5",
+          "title": "Uniqueness of names",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "3.1.6",
+          "title": "Recognition, authentication, and role of trademarks",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG reserves the right to make all decisions regarding Subscriber names in certificates. Entities requesting certificates are required to demonstrate their right to use names (e.g. demonstrate control of an FQDN), but trademark rights are not verified.\nWhile ISRG complies with U.S. law and associated legal orders, it is ISRG's position that trademark enforcement responsibility for domain names should lie primarily with domain registrars and the legal system."
+        },
+        {
+          "number": "3.2",
+          "title": "Initial identity validation",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG may elect not to issue any certificate at its sole discretion."
+        },
+        {
+          "number": "3.2.1",
+          "title": "Method to prove possession of private key",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "3.2.2",
+          "title": "Authentication of organization identity",
+          "normative_status": "STATED",
+          "narrative_markdown": "Prior to issuance of a Subscriber Certificate, ISRG uses at least one of the following methods to validate the Applicant's control of each requested DNS name:\n1. DNS Change (Baseline Requirements Section 3.2.2.4.7)\n2. Agreed-Upon Change to Website - ACME (Baseline Requirements Section 3.2.2.4.19)\n3. TLS Using ALPN (Baseline Requirements Section 3.2.2.4.20)\nSimilarly, ISRG uses at least one of the following methods to validate the Applicant's control of each requested IP address:\n1. ACME \"http-01\" method for IP Addresses (Baseline Requirements Section 3.2.2.5.6)\n2. ACME \"tls-alpn-01\" method for IP Addresses (Baseline Requirements Section 3.2.2.5.7)\nValidation for Wildcard Domain Names is only performed using the DNS Change method.\nAll successful validations and CAA checks performed by our Primary Network Perspectives are corroborated by multiple remote Network Perspectives located in at least two distinct Regional Internet Registries. Each remote Network Perspective has an independent DNS resolver and cache.\nAll validations are performed in compliance with the current CAB Forum Baseline Requirements at the time of validation."
+        },
+        {
+          "number": "3.2.3",
+          "title": "Authentication of individual identity",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable."
+        },
+        {
+          "number": "3.2.4",
+          "title": "Non-verified subscriber information",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable."
+        },
+        {
+          "number": "3.2.5",
+          "title": "Validation of authority",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable."
+        },
+        {
+          "number": "3.2.6",
+          "title": "Criteria for interoperation",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG discloses Cross-Certified Subordinate CA Certificates in its Certificate Repository."
+        },
+        {
+          "number": "3.3",
+          "title": "Identification and authentication for re-key requests",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "3.3.1",
+          "title": "Identification and authentication for routine re-key",
+          "normative_status": "STATED",
+          "narrative_markdown": "See [Section 4.7](#47-certificate-re-key)."
+        },
+        {
+          "number": "3.3.2",
+          "title": "Identification and authentication for re-key after revocation",
+          "normative_status": "STATED",
+          "narrative_markdown": "See [Section 4.7](#47-certificate-re-key)."
+        },
+        {
+          "number": "3.4",
+          "title": "Identification and authentication for revocation request",
+          "normative_status": "STATED",
+          "narrative_markdown": "Identification and authentication for revocation requests is performed by ISRG as described by [Section 4.9](#49-certificate-revocation-and-suspension).\nIdentification and authentication are not required when ISRG is requesting revocation."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "4": {
+      "section_number": 4,
+      "title": "CERTIFICATE LIFE-CYCLE OPERATIONAL REQUIREMENTS",
+      "rfc3647_reference": "RFC 3647 \u00a74.4",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "caa_identifying_domains": [
+          "letsencrypt.org"
+        ],
+        "revocation_sla_hours": 24,
+        "certificate_suspension_allowed": false
+      },
+      "control_provenance": {
+        "caa_identifying_domains": [
+          {
+            "subsection": "4.2.1",
+            "source_text": ", whichever is greater. The CA's CAA identifying domain is `letsencrypt.org`. ISRG maintains a list of high-risk domains and blocks issuance of certificate"
+          }
+        ],
+        "revocation_sla_hours": [
+          {
+            "subsection": "4.9.3",
+            "source_text": "ntains a continuous (24x7) ability to accept and respond to revocation requests and Certificate Problem Reports. ISRG responds to such requests within 24 hours, though an investigation into the legitimacy of the request may take longer. An"
+          }
+        ],
+        "certificate_suspension_allowed": [
+          {
+            "subsection": "4.9.13",
+            "source_text": "eyCompromise`. ### 4.9.13 Circumstances for suspension ISRG does not suspend certificates. ### 4.9.14 Who can request suspension Not applicable. ### 4.9.15 Procedure for"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "4.1",
+          "title": "Certificate Application",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "4.1.1",
+          "title": "Who can submit a certificate application",
+          "normative_status": "STATED",
+          "narrative_markdown": "Anyone may submit an application for a certificate via the ACME protocol. Issuance depends on proper validation and compliance with ISRG policies."
+        },
+        {
+          "number": "4.1.2",
+          "title": "Enrollment process and responsibilities",
+          "normative_status": "STATED",
+          "narrative_markdown": "The enrollment process involves the following steps, in no particular order:\n* Generating a key pair using secure methods\n* Submitting a request for a certificate containing all necessary information, including the public key\n* Agreeing to the relevant Subscriber Agreement"
+        },
+        {
+          "number": "4.2",
+          "title": "Certificate application processing",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "4.2.1",
+          "title": "Performing identification and authentication functions",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG performs all identification and authentication functions in accordance with this CP/CPS. This includes validation per [Section 3.2.2](#322-authentication-of-organization-identity).\nCertificate information is verified using data and documents obtained no more than 90 days prior to issuance of the Certificate.\nAs part of the validation process, ISRG checks for CAA records for each requested DNS name and follows the processing instructions specified in RFC 8659 and Section 3.2.2.8 of the Baseline Requirements. The CA acts in accordance with CAA records if present. If the CA issues, it does so within the TTL of the CAA record, or 8 hours, whichever is greater. The CA's CAA identifying domain is `letsencrypt.org`.\nISRG maintains a list of high-risk domains and blocks issuance of certificates for those domains."
+        },
+        {
+          "number": "4.2.2",
+          "title": "Approval or rejection of certificate applications",
+          "normative_status": "STATED",
+          "narrative_markdown": "Approval requires successful completion of validation per [Section 3.2.2](#322-authentication-of-organization-identity) as well as compliance with all CA policies.\nThe CA server is periodically updated with the latest version of the Public Suffix List and consults the ICANN domains section for every requested DNS identifier. The CA server rejects issuance requests for DNS identifiers that do not have a Public Suffix in the ICANN domains section."
+        },
+        {
+          "number": "4.2.3",
+          "title": "Time to process certificate applications",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.3",
+          "title": "Certificate issuance",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "4.3.1",
+          "title": "CA actions during certificate issuance",
+          "normative_status": "STATED",
+          "narrative_markdown": "At a high level, the following steps are taken during issuance of a Subscriber Certificate. ISRG's automated processes confirm that all requested names have been properly validated to be controlled by the Subscriber requesting the certificate. The to-be-signed certificate is linted, then signed by a Subordinate CA in an HSM. After issuance is complete, the certificate is stored in a database and made available to the Subscriber.\nAll issuance from ISRG Root CAs requires direct action from a person acting in an appropriate Trusted Role as described in Section 5.2.1."
+        },
+        {
+          "number": "4.3.2",
+          "title": "Notification to subscriber by the CA of issuance of certificate",
+          "normative_status": "STATED",
+          "narrative_markdown": "Subscriber Certificates are made available to Subscribers via the ACME protocol as soon after issuance as reasonably possible. Typically this happens within a few seconds."
+        },
+        {
+          "number": "4.4",
+          "title": "Certificate acceptance",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "4.4.1",
+          "title": "Conduct constituting certificate acceptance",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.4.2",
+          "title": "Publication of the certificate by the CA",
+          "normative_status": "STATED",
+          "narrative_markdown": "See [Section 2.2](#22-publication-of-certification-information) for Root and Subordinate CA certificate publication information.\nAll Subscriber Certificates are made available to Subscribers via the ACME protocol. They are also submitted to Certificate Transparency logs on a best-effort basis.\nISRG does not guarantee issuance of a final certificate for every Precertificate."
+        },
+        {
+          "number": "4.4.3",
+          "title": "Notification of certificate issuance by the CA to other entities",
+          "normative_status": "STATED",
+          "narrative_markdown": "See [Section 4.4.2](#442-publication-of-the-certificate-by-the-ca)."
+        },
+        {
+          "number": "4.5",
+          "title": "Key pair and certificate usage",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "4.5.1",
+          "title": "Subscriber private key and certificate usage",
+          "normative_status": "STATED",
+          "narrative_markdown": "Subscriber usage of Private Keys and Certificates is governed by the Let's Encrypt Subscriber Agreement."
+        },
+        {
+          "number": "4.5.2",
+          "title": "Relying party public key and certificate usage",
+          "normative_status": "STATED",
+          "narrative_markdown": "Relying Parties should fully evaluate the context in which they are relying on certificates and the information contained in them, and decide to what extent the risk of reliance is acceptable. If the risk of relying on a certificate is determined to be unacceptable, then Relying Parties should not use the certificate or should obtain additional assurances before using the certificate.\nISRG does not warrant that any software used by Relying Parties to evaluate or otherwise handle certificates does so properly."
+        },
+        {
+          "number": "4.6",
+          "title": "Certificate renewal",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificate renewal requests are treated as applications for new certificates."
+        },
+        {
+          "number": "4.6.1",
+          "title": "Circumstance for certificate renewal",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.6.2",
+          "title": "Who may request renewal",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.6.3",
+          "title": "Processing certificate renewal requests",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.6.4",
+          "title": "Notification of new certificate issuance to subscriber",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.6.5",
+          "title": "Conduct constituting acceptance of a renewal certificate",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.6.6",
+          "title": "Publication of the renewal certificate by the CA",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.6.7",
+          "title": "Notification of certificate issuance by the CA to other entities",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.7",
+          "title": "Certificate re-key",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificate re-key requests are treated as applications for new certificates."
+        },
+        {
+          "number": "4.7.1",
+          "title": "Circumstance for certificate re-key",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.7.2",
+          "title": "Who may request certification of a new public key",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.7.3",
+          "title": "Processing certificate re-keying requests",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.7.4",
+          "title": "Notification of new certificate issuance to subscriber",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.7.5",
+          "title": "Conduct constituting acceptance of a re-keyed certificate",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.7.6",
+          "title": "Publication of the re-keyed certificate by the CA",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.7.7",
+          "title": "Notification of certificate issuance by the CA to other entities",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.8",
+          "title": "Certificate modification",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificate modification requests are treated as applications for new certificates."
+        },
+        {
+          "number": "4.8.1",
+          "title": "Circumstance for certificate modification",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.8.2",
+          "title": "Who may request certificate modification",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.8.3",
+          "title": "Processing certificate modification requests",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.8.4",
+          "title": "Notification of new certificate issuance to subscriber",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.8.5",
+          "title": "Conduct constituting acceptance of modified certificate",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.8.6",
+          "title": "Publication of the modified certificate by the CA",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.8.7",
+          "title": "Notification of certificate issuance by the CA to other entities",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.9",
+          "title": "Certificate revocation and suspension",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "4.9.1",
+          "title": "Circumstances for revocation",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG revokes certificates in accordance with Section 4.9.1.1 and Section 4.9.1.2 of the Baseline Requirements.\nDepending on the circumstances, revocation timelines can be as short as 24 hours or even less. Therefore, ISRG strongly recommends against using publicly-trusted TLS server certificates on systems that cannot tolerate timely revocation."
+        },
+        {
+          "number": "4.9.2",
+          "title": "Who can request revocation",
+          "normative_status": "STATED",
+          "narrative_markdown": "Anyone can request revocation via the certificate revocation interface of the ACME Protocol, as defined in Section 7.6 of RFC 8555.\nRequests for revocation may also be made by emailing [cert-prob-reports@letsencrypt.org](mailto:cert-prob-reports@letsencrypt.org).\nISRG may administratively revoke certificates if it determines that the Subscriber has failed to meet obligations under this CP/CPS, the relevant Subscriber Agreement, or any other applicable agreement, regulation, or law. Certificates may also be administratively revoked at ISRG management's discretion."
+        },
+        {
+          "number": "4.9.3",
+          "title": "Procedure for revocation request",
+          "normative_status": "STATED",
+          "narrative_markdown": "Revocation requests made via the ACME API are processed automatically. The certificate identified in the revocation request is revoked if:\n* the request is signed with the private key associated with the certificate;\n* the request is signed with the account key of the Subscriber which originally requested issuance of the certificate; or\n* the request is signed with the account key of a Subscriber who has demonstrated control over all Subject Alternative Names in the certificate.\nISRG maintains a continuous (24x7) ability to accept and respond to revocation requests and Certificate Problem Reports. ISRG responds to such requests within 24 hours, though an investigation into the legitimacy of the request may take longer.\nAn investigation into whether revocation or other appropriate action is warranted is based on at least the following criteria:\n1. The nature of the alleged problem;\n2. The number of Certificate Problem Reports received about a particular Certificate or Subscriber;\n3. The entity making the complaint; and\n4. Relevant legislation.\nIn all cases, requests to revoke Short-lived Subscriber Certificates may be ignored."
+        },
+        {
+          "number": "4.9.4",
+          "title": "Revocation request grace period",
+          "normative_status": "STATED",
+          "narrative_markdown": "There is no grace period for a revocation request. A revocation request must be made as soon as reasonably possible after circumstances requiring revocation are confirmed."
+        },
+        {
+          "number": "4.9.5",
+          "title": "Time within which CA must process the revocation request",
+          "normative_status": "STATED",
+          "narrative_markdown": "Investigation into a revocation request begins within 24 hours of receiving the request. Revocation, if necessary, is carried out within the timeframes set by Sections 4.9.1.1 and 4.9.1.2 of the Baseline Requirements."
+        },
+        {
+          "number": "4.9.6",
+          "title": "Revocation checking requirement for relying parties",
+          "normative_status": "STATED",
+          "narrative_markdown": "It is recommended, but not required, that Relying Parties verify the revocation status of ISRG certificates when revocation information is provided by ISRG. Relying Parties who cannot or choose not to check certificate revocation status, but decide to rely on a certificate anyway, do so at their own risk.\nSee [Section 4.5.2](#452-relying-party-public-key-and-certificate-usage)."
+        },
+        {
+          "number": "4.9.7",
+          "title": "CRL issuance frequency (if applicable)",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG issues updated CRLs with the frequency required by Section 4.9.7 of the Baseline Requirements."
+        },
+        {
+          "number": "4.9.8",
+          "title": "Maximum latency for CRLs (if applicable)",
+          "normative_status": "STATED",
+          "narrative_markdown": "When a Relying Party requests a CRL, the time to receive a response is less than ten seconds under normal operating conditions."
+        },
+        {
+          "number": "4.9.9",
+          "title": "On-line revocation/status checking availability",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG may provide revocation information via OCSP for Subscriber Certificates and/or Subordinate CA certificates, though ISRG makes no commitment to doing so."
+        },
+        {
+          "number": "4.9.10",
+          "title": "On-line revocation checking requirements",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.9.11",
+          "title": "Other forms of revocation advertisements available",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.9.12",
+          "title": "Special requirements re key compromise",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG considers key compromise demonstrated when revocation is successfully requested via the ACME Protocol and the request was signed by the private key of the certificate. Key compromise can be demonstrated via ACME even for certificates that have previously been revoked without demonstrating key compromise.\nISRG may also consider key compromise demonstrated by non-ACME methods.\nWhen key compromise is demonstrated, ISRG blocks the key from use in future issuance and revokes at least all unexpired non-Short-lived Subscriber Certificates that used that key.\nISRG does not consider a key compromised unless key compromise is demonstrated, but may revoke a certificate with reason code `keyCompromise` for other reasons. In these cases ISRG may not block the key from future use or revoke certificates using that key, even if the stated reason code is `keyCompromise`."
+        },
+        {
+          "number": "4.9.13",
+          "title": "Circumstances for suspension",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG does not suspend certificates."
+        },
+        {
+          "number": "4.9.14",
+          "title": "Who can request suspension",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable."
+        },
+        {
+          "number": "4.9.15",
+          "title": "Procedure for suspension request",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable."
+        },
+        {
+          "number": "4.9.16",
+          "title": "Limits on suspension period",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable."
+        },
+        {
+          "number": "4.10",
+          "title": "Certificate status services",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "4.10.1",
+          "title": "Operational characteristics",
+          "normative_status": "STATED",
+          "narrative_markdown": "Revocation entries on a CRL are not removed until they have appeared in at least one CRL issued after the NotAfter date of the revoked Certificate."
+        },
+        {
+          "number": "4.10.2",
+          "title": "Service availability",
+          "normative_status": "STATED",
+          "narrative_markdown": "All certificate status services are made available at all times (24x7) if possible."
+        },
+        {
+          "number": "4.10.3",
+          "title": "Optional features",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.11",
+          "title": "End of subscription",
+          "normative_status": "STATED",
+          "narrative_markdown": "A Subscriber's subscription ends once all of Subscriber's ISRG certificates have expired or been revoked."
+        },
+        {
+          "number": "4.12",
+          "title": "Key escrow and recovery",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.12.1",
+          "title": "Key escrow and recovery policy and practices",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable."
+        },
+        {
+          "number": "4.12.2",
+          "title": "Session key encapsulation and recovery policy and practices",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "5": {
+      "section_number": 5,
+      "title": "FACILITY, MANAGEMENT, AND OPERATIONAL CONTROLS",
+      "rfc3647_reference": "RFC 3647 \u00a74.5",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "trusted_role_quorum": {
+          "min_persons": 2
+        },
+        "vulnerability_scan_frequency": "quarterly"
+      },
+      "control_provenance": {
+        "trusted_role_quorum": [
+          {
+            "subsection": "5.2.2",
+            "source_text": "s physically containing operating ISRG PKI systems, require at least two people in Trusted Roles to be present. ### 5.2.3 Identification and authentication for"
+          }
+        ],
+        "vulnerability_scan_frequency": [
+          {
+            "subsection": "5.4.8",
+            "source_text": "curity are reported and investigated. Internal and external vulnerability scans occur at least every three months. Extensive vulnerability assessments for ISRG infrastructure are conducted at l"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "5.1",
+          "title": "Physical controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "5.1.1",
+          "title": "Site location and construction",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG Secure PKI Facilities are located in the United States, as are all copies of ISRG CA Private Keys.\nISRG maintains at least two Secure PKI Facilities for the sake of redundancy.\nSecure PKI Facilities are constructed so as to prevent unauthorized entry or interference.\nSecure PKI Facilities are monitored at all times so as to prevent unauthorized entry or interference."
+        },
+        {
+          "number": "5.1.2",
+          "title": "Physical access",
+          "normative_status": "STATED",
+          "narrative_markdown": "Physical access to ISRG Secure PKI Facilities is restricted to authorized ISRG employees, vendors, and contractors, for whom access is required in order to execute their jobs. Access restrictions are strongly enforced via multi-factor authentication mechanisms."
+        },
+        {
+          "number": "5.1.3",
+          "title": "Power and air conditioning",
+          "normative_status": "STATED",
+          "narrative_markdown": "Redundant power sources are readily available at each Secure PKI Facility, and are designed to meet ISRG's operating requirements.\nAir conditioning systems at each Secure PKI Facility are designed to meet ISRG's operating requirements."
+        },
+        {
+          "number": "5.1.4",
+          "title": "Water exposures",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG Secure PKI Facilities are designed to protect ISRG infrastructure from water exposure/damage."
+        },
+        {
+          "number": "5.1.5",
+          "title": "Fire prevention and protection",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG Secure PKI Facilities are designed to prevent fire and provide suppression if necessary."
+        },
+        {
+          "number": "5.1.6",
+          "title": "Media storage",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG Secure PKI Facilities are designed to prevent accidental damage or unauthorized access to media."
+        },
+        {
+          "number": "5.1.7",
+          "title": "Waste disposal",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG prohibits any media that contains or has contained sensitive data from leaving organizational control unless action has been taken to render any data practically unrecoverable. Such media may include printed documents or digital storage devices. When media that has contained sensitive information reaches its end of life, the media is securely erased or physically destroyed such that recovery is reasonably believed to be impossible."
+        },
+        {
+          "number": "5.1.8",
+          "title": "Off-site backup",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG maintains multiple backups of ISRG CA Private Keys at multiple Secure PKI Facilities. All backups are stored on devices meeting the specifications described in [Section 6.2.1](#621-cryptographic-module-standards-and-controls)."
+        },
+        {
+          "number": "5.2",
+          "title": "Procedural controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "5.2.1",
+          "title": "Trusted roles",
+          "normative_status": "STATED",
+          "narrative_markdown": "All persons, employees or otherwise, with the ability to materially impact the operation of ISRG PKI systems and services can only do so while designated as serving in a Trusted Role.\nTrusted Roles include:\n* PKI Administrators, whose responsibilities include but are not limited to designing, implementing, and operating CA Infrastructure and Network Equipment.\n* PKI Software Engineers, whose responsibilities include but are not limited to designing and implementing CA Infrastructure. Per the principle of least privilege, PKI Software Engineers have less access to CA Infrastructure and Network Equipment than PKI Administrators.\n* PKI Managers, whose responsibilities include decision-making authority over CA operations.\nEach Trusted Role requires an appropriate level of training and legal obligation."
+        },
+        {
+          "number": "5.2.2",
+          "title": "Number of persons required per task",
+          "normative_status": "STATED",
+          "narrative_markdown": "A number of tasks, such as key generation and entering areas physically containing operating ISRG PKI systems, require at least two people in Trusted Roles to be present."
+        },
+        {
+          "number": "5.2.3",
+          "title": "Identification and authentication for each role",
+          "normative_status": "STATED",
+          "narrative_markdown": "Anyone performing work in a Trusted Role must identify and authenticate themselves before accessing ISRG PKI systems or confidential information."
+        },
+        {
+          "number": "5.2.4",
+          "title": "Roles requiring separation of duties",
+          "normative_status": "STATED",
+          "narrative_markdown": "See [Section 6.6.1](#661-system-development-controls)."
+        },
+        {
+          "number": "5.3",
+          "title": "Personnel controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "5.3.1",
+          "title": "Qualifications, experience, and clearance requirements",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG management is responsible for making sure that Trusted Contributors are trustworthy and competent, which includes having proper qualifications and experience.\nISRG management ensures this with appropriate interviewing practices, training, background checks, and regular monitoring and review of Trusted Contributor job performance."
+        },
+        {
+          "number": "5.3.2",
+          "title": "Background check procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "Trusted Contributors undergo a background check prior to performing in a trusted role. ISRG management reviews the results of background checks for problematic issues prior to approving performance of a trusted role.\nBackground checks include, without limitation, criminal background and employment history."
+        },
+        {
+          "number": "5.3.3",
+          "title": "Training requirements",
+          "normative_status": "STATED",
+          "narrative_markdown": "Trusted Contributors are trained on topics relevant to the role in which they will perform.\nTraining programs are developed for each role by ISRG management and Security Officers."
+        },
+        {
+          "number": "5.3.4",
+          "title": "Retraining frequency and requirements",
+          "normative_status": "STATED",
+          "narrative_markdown": "Training is repeated annually for each Trusted Contributor, and covers topics necessary to maintain skill level requirements.\nTraining is also offered whenever changes in the industry or operations require it in order for contributors to competently perform in their trusted roles."
+        },
+        {
+          "number": "5.3.5",
+          "title": "Job rotation frequency and sequence",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "5.3.6",
+          "title": "Sanctions for unauthorized actions",
+          "normative_status": "STATED",
+          "narrative_markdown": "Action is taken to safeguard ISRG and its Subscribers whenever ISRG Trusted Contributors, whether through negligence or malicious intent, fail to comply with ISRG policies including this CP/CPS.\nActions taken in response to non-compliance may include termination, removal from trusted roles, or reporting to legal authorities.\nOnce management becomes aware of non-compliance the Trusted Contributor(s) in question will be removed from trusted roles until a review of their actions is complete."
+        },
+        {
+          "number": "5.3.7",
+          "title": "Independent contractor requirements",
+          "normative_status": "STATED",
+          "narrative_markdown": "Independent contractors who are assigned to perform Trusted Roles are subject to the duties and requirements specified for such roles in this CP/CPS. This includes those described in [Section 5.3](#53-personnel-controls). Potential sanctions for unauthorized activities by independent contractors are described in [Section 5.3.6](#536-sanctions-for-unauthorized-actions)."
+        },
+        {
+          "number": "5.3.8",
+          "title": "Documentation supplied to personnel",
+          "normative_status": "STATED",
+          "narrative_markdown": "Trusted Contributors are provided with all documentation necessary to perform their duties. This always includes, at a minimum, a copy of the ISRG CP/CPS and Information Security Policy."
+        },
+        {
+          "number": "5.4",
+          "title": "Audit logging procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "5.4.1",
+          "title": "Types of events recorded",
+          "normative_status": "STATED",
+          "narrative_markdown": "Audit logs are generated for all events related to CA security (physical and logical) and certificate issuance. Logs are automatically generated whenever possible. When it is necessary to manually log information, logs are kept on paper with written confirmation from a witness and securely stored. All audit logs, electronic or otherwise, shall be retained and made available to compliance auditors upon request.\nAt a minimum, each audit record includes:\n* Date and time of entry;\n* Identity of the person (or machine) making the entry; and\n* Description of the entry."
+        },
+        {
+          "number": "5.4.2",
+          "title": "Frequency of processing log",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "5.4.3",
+          "title": "Retention period for audit log",
+          "normative_status": "STATED",
+          "narrative_markdown": "Audit logs are retained for at least the period required by Section 5.4.3 of the Baseline Requirements."
+        },
+        {
+          "number": "5.4.4",
+          "title": "Protection of audit log",
+          "normative_status": "STATED",
+          "narrative_markdown": "Audit logs, whether in production or archived, are protected using both physical and logical access controls."
+        },
+        {
+          "number": "5.4.5",
+          "title": "Audit log backup procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG makes regular backup copies of audit logs."
+        },
+        {
+          "number": "5.4.6",
+          "title": "Audit collection system (internal vs. external)",
+          "normative_status": "STATED",
+          "narrative_markdown": "Audit data is automatically generated and reported/recorded by operating systems, CA software applications, and network devices. Systems are in place to ensure proper reporting and recording of audit data, and the failure of such systems may lead to suspension of CA services until proper audit log reporting is restored."
+        },
+        {
+          "number": "5.4.7",
+          "title": "Notification to event-causing subject",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "5.4.8",
+          "title": "Vulnerability assessments",
+          "normative_status": "STATED",
+          "narrative_markdown": "Audit logs are monitored by Trusted Contributors, including operations and engineering staff. Anomalies indicating attempted breaches of CA security are reported and investigated.\nInternal and external vulnerability scans occur at least every three months.\nExtensive vulnerability assessments for ISRG infrastructure are conducted at least annually by qualified third parties.\nISRG Security Officers perform a risk assessment at least annually. This risk assessment:\n1. Identifies foreseeable internal and external threats that could result in unauthorized access, disclosure, misuse, alteration, or destruction of any Certificate Data or Certificate Management Processes;\n2. Assesses the likelihood and potential damage of these threats, taking into consideration the sensitivity of the Certificate Data and Certificate Management Processes; and\n3. Assesses the sufficiency of the policies, procedures, information systems, technology, and other arrangements that the CA has in place to counter such threats."
+        },
+        {
+          "number": "5.5",
+          "title": "Records archival",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "5.5.1",
+          "title": "Types of records archived",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG archives all audit logs, the contents of which are described in [Section 5.4.1](#541-types-of-events-recorded). ISRG also archives other documents and information critical to understanding the historical security and performance of the CA's duties."
+        },
+        {
+          "number": "5.5.2",
+          "title": "Retention period for archive",
+          "normative_status": "STATED",
+          "narrative_markdown": "Archived records are retained for at least the period required by Section 5.5.2 of the Baseline Requirements."
+        },
+        {
+          "number": "5.5.3",
+          "title": "Protection of archive",
+          "normative_status": "STATED",
+          "narrative_markdown": "Archives are protected from unauthorized modification or destruction by strong security and environmental controls."
+        },
+        {
+          "number": "5.5.4",
+          "title": "Archive backup procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "Archives are backed up regularly."
+        },
+        {
+          "number": "5.5.5",
+          "title": "Requirements for time-stamping of records",
+          "normative_status": "STATED",
+          "narrative_markdown": "Records are time-stamped as they are created.\nMachine-created records use system time, which is synchronized automatically with third-party time sources. Machines without network access have the time set manually.\nManual records use a manually entered date and time, complete with time zone in use."
+        },
+        {
+          "number": "5.5.6",
+          "title": "Archive collection system (internal or external)",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "5.5.7",
+          "title": "Procedures to obtain and verify archive information",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "5.6",
+          "title": "Key changeover",
+          "normative_status": "STATED",
+          "narrative_markdown": "See [Section 6.1](#61-key-pair-generation-and-installation)."
+        },
+        {
+          "number": "5.7",
+          "title": "Compromise and disaster recovery",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "5.7.1",
+          "title": "Incident and compromise handling procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG has created and maintains incident response procedures for a range of potential compromise and disaster situations. Such situations include, but are not limited to, natural disasters, security incidents, and equipment failure. Incident response plans are reviewed, potentially updated, and tested on at least an annual basis.\nISRG maintains a comprehensive and actionable plan for mass revocation events, performs annual testing of this procedure, and incorporates lessons learned to improve preparedness over time."
+        },
+        {
+          "number": "5.7.2",
+          "title": "Computing resources, software, and/or data are corrupted",
+          "normative_status": "STATED",
+          "narrative_markdown": "In the event that computing resources, software, and/or data are corrupted or otherwise damaged, ISRG will assess the situation, including its impact on CA integrity and security, and take appropriate action. CA operations may be suspended until mitigation is complete. Subscribers may be notified if corruption or damage has a material impact on the service provided to them."
+        },
+        {
+          "number": "5.7.3",
+          "title": "Entity private key compromise procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "In the event that an ISRG CA Private Key is compromised, or suspected to be compromised, ISRG will immediately launch a thorough investigation. Forensic evidence will be collected and secured as quickly as possible. If it cannot be determined with a high degree of certainty that the private key in question was not compromised, then the following steps may be taken in whatever order ISRG Security Officers deem most appropriate:\n* Certificates relying on the private key in question will be revoked.\n* ISRG will notify root programs relying on the integrity of the key in question.\n* ISRG will notify Subscribers relying on the integrity of the key in question."
+        },
+        {
+          "number": "5.7.4",
+          "title": "Business continuity capabilities after a disaster",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG maintains multiple geographically diverse facilities, each of which is capable of operating ISRG PKI systems independently. In the event that a disaster entirely disables one facility, ISRG PKI operations will fail over to another facility."
+        },
+        {
+          "number": "5.8",
+          "title": "CA or RA termination",
+          "normative_status": "STATED",
+          "narrative_markdown": "In the event that ISRG PKI services are to be terminated:\n* All affected parties, including root programs and Subscribers, will be provided with notice as far in advance as reasonably possible.\n* The ISRG PMA will create and review a termination plan.\nIf a suitable successor entity exists, the following steps will be taken:\n* ISRG CA Private Keys, records, logs, and other critical documentation will be transferred to the successor organization in a secure and compliant manner.\n* Arrangements will be made for compliant continuation of CA responsibilities.\nIf a suitable successor entity does not exist, the following steps will be taken:\n* All unexpired Subordinate CA Certificates and non-Short-lived Subscriber Certificates will be revoked and final CRLs will be published.\n* ISRG CA Private Keys will be destroyed.\n* CA records, logs, and other critical documentation will be transferred to a third party or government entity with appropriate legal controls in place to protect information while allowing its use in compliance with relevant policies and the law."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "6": {
+      "section_number": 6,
+      "title": "TECHNICAL SECURITY CONTROLS",
+      "rfc3647_reference": "RFC 3647 \u00a74.6",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "fips_140_level": [
+          {
+            "standard": "FIPS 140-2",
+            "level": 3
+          },
+          {
+            "standard": "FIPS 140-3",
+            "level": 3
+          }
+        ],
+        "allowed_algorithms": [
+          "RSA-4096",
+          "RSA-3072",
+          "RSA-2048",
+          "ECDSA-P256",
+          "ECDSA-P384",
+          "ECDSA-P521"
+        ],
+        "supported_key_types": [
+          "RSA",
+          "ECDSA"
+        ],
+        "private_key_escrow_allowed": false
+      },
+      "control_provenance": {
+        "fips_140_level": [
+          {
+            "subsection": "6.2.1",
+            "source_text": "standards and controls ISRG uses HSMs validated as meeting FIPS 140-2 level 3 or FIPS 140-3 level 3 (or higher) requirements. ### 6.2.2 Private key (n out of"
+          },
+          {
+            "subsection": "6.2.1",
+            "source_text": "s ISRG uses HSMs validated as meeting FIPS 140-2 level 3 or FIPS 140-3 level 3 (or higher) requirements. ### 6.2.2 Private key (n out of m) multi-person contr"
+          }
+        ],
+        "allowed_algorithms": [
+          {
+            "subsection": "6.1.5",
+            "source_text": "ISRG Root CA key pairs are either RSA keys whose encoded modulus size is 4096 bits, or ECDSA keys which are a valid point on the NIST P-384 elliptic curve. ISRG Subordinate CA key pairs are either RSA keys whose encoded modulus size is 2048"
+          }
+        ],
+        "supported_key_types": [
+          {
+            "subsection": "6.1.5",
+            "source_text": "ISRG Root CA key pairs are either RSA keys whose encoded modulus size is 4096 bits, or ECDSA keys which are a valid point on the NIST P-384 elliptic curve. ISRG Subordinate CA key pairs are either RSA keys whose encoded modulus size is 2048"
+          }
+        ],
+        "private_key_escrow_allowed": [
+          {
+            "subsection": "6.2.3",
+            "source_text": "backups, on-site or off-site. ### 6.2.3 Private key escrow ISRG does not escrow CA Private Keys and does not provide such a service for Subscribers. ### 6.2.4 Private key backup Critical ISRG CA Private Keys are backed up both o"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "6.1",
+          "title": "Key pair generation and installation",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.1.1",
+          "title": "Key pair generation",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG CA Private Keys are generated by HSMs meeting the specifications described in [Section 6.2.1](#621-cryptographic-module-standards-and-controls). This occurs during a ceremony meeting the requirements of this CP/CPS.\nSee the Let's Encrypt Subscriber Agreement for information regarding Subscriber key pair generation. Once submitted as part of a certificate request, Subscriber Public Keys are rejected if they do not meet our size requirements (see Section 6.1.5), can be easily compromised by certain attacks (e.g. ROCA, Fermat factorization), or appear in our database of known-weak and known-compromised keys."
+        },
+        {
+          "number": "6.1.2",
+          "title": "Private key delivery to subscriber",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG never generates or has access to Subscriber Private Keys."
+        },
+        {
+          "number": "6.1.3",
+          "title": "Public key delivery to certificate issuer",
+          "normative_status": "STATED",
+          "narrative_markdown": "Subscriber Public Keys are communicated to ISRG electronically via the ACME protocol."
+        },
+        {
+          "number": "6.1.4",
+          "title": "CA public key delivery to relying parties",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG Root CA Public Keys are generally provided to Relying Parties as part of browser, operating system, or other software trusted root certificate lists. ISRG Subordinate CA Public Keys are generally provided to Relying Parties by Subscribers as part of a TLS handshake.\nISRG Public Keys are also available in the Certificate Repository."
+        },
+        {
+          "number": "6.1.5",
+          "title": "Key sizes",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG Root CA key pairs are either RSA keys whose encoded modulus size is 4096 bits, or ECDSA keys which are a valid point on the NIST P-384 elliptic curve.\nISRG Subordinate CA key pairs are either RSA keys whose encoded modulus size is 2048 bits, or ECDSA keys which are a valid point on the NIST P-384 elliptic curve.\nPublic keys in Subscriber Certificates issued by ISRG are either RSA keys whose encoded modulus size is 2048, 3072, or 4096 bits; or ECDSA keys which are a valid point on the NIST P-256, P-384, or P-521 elliptic curves."
+        },
+        {
+          "number": "6.1.6",
+          "title": "Public key parameters generation and quality checking",
+          "normative_status": "STATED",
+          "narrative_markdown": "Per [NIST SP 800\u201089](https://doi.org/10.6028/NIST.SP.800-89) Section 5.3.3, the CA ensures that all RSA keys in ISRG CA and Subscriber certificates have a public exponent of 65537 and an odd modulus which has no factors smaller than 752.\nPer [NIST SP 800-56A (Revision 2)](https://doi.org/10.6028/NIST.SP.800-56Ar2) Section 5.6.2.3.2, the CA ensures that all ECDSA keys in ISRG CA and Subscriber certificates comply with the ECC Full Public Key Validation Routine."
+        },
+        {
+          "number": "6.1.7",
+          "title": "Key usage purposes (as per X.509 v3 key usage field)",
+          "normative_status": "STATED",
+          "narrative_markdown": "See [Section 7](#7-certificate-crl-and-ocsp-profiles)."
+        },
+        {
+          "number": "6.2",
+          "title": "Private Key Protection and Cryptographic Module Engineering Controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.2.1",
+          "title": "Cryptographic module standards and controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG uses HSMs validated as meeting FIPS 140-2 level 3 or FIPS 140-3 level 3 (or higher) requirements."
+        },
+        {
+          "number": "6.2.2",
+          "title": "Private key (n out of m) multi-person control",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG has put into place security mechanisms which require multiple people performing in Trusted Roles in order to access ISRG CA Private Keys, both physically and logically. This is true for all copies of Private Keys, in production or backups, on-site or off-site."
+        },
+        {
+          "number": "6.2.3",
+          "title": "Private key escrow",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG does not escrow CA Private Keys and does not provide such a service for Subscribers."
+        },
+        {
+          "number": "6.2.4",
+          "title": "Private key backup",
+          "normative_status": "STATED",
+          "narrative_markdown": "Critical ISRG CA Private Keys are backed up both on-site and off-site, in multiple geographic locations, under multi-person control."
+        },
+        {
+          "number": "6.2.5",
+          "title": "Private key archival",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG does not archive private keys."
+        },
+        {
+          "number": "6.2.6",
+          "title": "Private key transfer into or from a cryptographic module",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG CA Private Keys are generated inside HSMs and are only transferred between HSMs for redundancy or backup purposes. When transferred, keys are encrypted prior to leaving HSMs and unwrapped only inside destination HSMs. Keys never exist in plain text form outside of HSMs."
+        },
+        {
+          "number": "6.2.7",
+          "title": "Private key storage on cryptographic module",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG CA Private Keys are stored on HSMs meeting the specifications described in [Section 6.2.1](#621-cryptographic-module-standards-and-controls)."
+        },
+        {
+          "number": "6.2.8",
+          "title": "Method of activating private key",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG CA Private Keys are always stored on HSMs and activated using the mechanisms provided by the HSM manufacturer."
+        },
+        {
+          "number": "6.2.9",
+          "title": "Method of deactivating private key",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG CA Private Keys are always stored on HSMs and deactivated using the mechanisms provided by the HSM manufacturer."
+        },
+        {
+          "number": "6.2.10",
+          "title": "Method of destroying private key",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG CA Private Keys are destroyed by Trusted Contributors using a zeroize method provided by the HSMs storing the keys, such that recovery is reasonably believed to be impossible. Physical destruction of the HSM is not required."
+        },
+        {
+          "number": "6.2.11",
+          "title": "Cryptographic Module Rating",
+          "normative_status": "STATED",
+          "narrative_markdown": "See [Section 6.2.1](#621-cryptographic-module-standards-and-controls)."
+        },
+        {
+          "number": "6.3",
+          "title": "Other aspects of key pair management",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.3.1",
+          "title": "Public key archival",
+          "normative_status": "STATED",
+          "narrative_markdown": "See [Section 5.5](#55-records-archival)."
+        },
+        {
+          "number": "6.3.2",
+          "title": "Certificate operational periods and key pair usage periods",
+          "normative_status": "STATED",
+          "narrative_markdown": "See [Section 7.1](#71-certificate-profile) for Certificate validity periods.\nISRG Root and Subordinate CA key pairs have lifetimes corresponding to their certificates. Subscriber key pairs may be re-used indefinitely provided that there is no suspicion or confirmation of Private Key compromise."
+        },
+        {
+          "number": "6.4",
+          "title": "Activation data",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.4.1",
+          "title": "Activation data generation and installation",
+          "normative_status": "STATED",
+          "narrative_markdown": "Activation data used to activate ISRG CA Private Keys is generated during a key ceremony. Activation data is then transferred to the person who will use it or the place it will be stored."
+        },
+        {
+          "number": "6.4.2",
+          "title": "Activation data protection",
+          "normative_status": "STATED",
+          "narrative_markdown": "Activation data is protected from unauthorized disclosure via both physical and logical means."
+        },
+        {
+          "number": "6.4.3",
+          "title": "Other aspects of activation data",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "6.5",
+          "title": "Computer security controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.5.1",
+          "title": "Specific computer security technical requirements",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG PKI infrastructure and systems are appropriately secured in order to protect CA software and data from unauthorized access or modification. Access to systems is secured via multi-factor authentication whenever possible. Security updates are applied in a timely fashion. Vulnerability scans are run regularly."
+        },
+        {
+          "number": "6.5.2",
+          "title": "Computer security rating",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "6.6",
+          "title": "Life cycle technical controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.6.1",
+          "title": "System development controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG has developed policies and procedures to effectively manage the acquisition and development of its CA systems.\nISRG PKI hardware and software is dedicated solely to performing CA functions.\nVendor selection includes an evaluation of reputation in the market, ability to deliver a quality product, vulnerability history, and the likelihood of remaining viable in the future. Physical product deliveries are received by Trusted Contributors and inspected for evidence of tampering. HSMs are shipped in tamper-evident packaging and tamper bag serial numbers are confirmed with the vendor upon receipt.\nISRG maintains a CA testing environment separate from the production environment. The testing environment reasonably emulates the production environment but does not have access to ISRG CA Private Keys used in trusted certificates. The purpose of this testing environment is to allow extensive but safe testing of software and systems that are or will be deployed to the CA production environment.\nISRG has developed and maintains appropriate change control policies and procedures to be followed any time CA systems are modified. Changes to ISRG PKI systems require review by qualified Trusted Personnel who are different from the person requesting the change. Change requests are documented, as are any subsequent required reviews or approvals.\nWhen ISRG develops software to be used in CA operations, software development policies are put into place and methodologies are followed in order to ensure software quality and integrity. This always includes a requirement for peer review of code changes. Code commit privileges are granted only to qualified and trusted contributors. Nobody with the ability to deploy software to ISRG PKI systems may have the ability to unilaterally commit code to core CA software. The reverse is also true."
+        },
+        {
+          "number": "6.6.2",
+          "title": "Security management controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG has mechanisms in place to control and monitor security-related configuration of CA systems. Equipment and software is installed and configured using a documented change control process. Software integrity is verified upon deployment using checksums."
+        },
+        {
+          "number": "6.6.3",
+          "title": "Life cycle security controls",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "6.7",
+          "title": "Network security controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG implements reasonable network security safeguards and controls to prevent unauthorized access to CA systems and infrastructure. ISRG complies with the CA/Browser Forum's Network and Certificate System Security Requirements. Identified vulnerabilities are responded to within 96 hours of review, and remediated within a timeframe based on their risk profile: critical vulnerabilities within 96 hours, high-risk within one month, medium-risk within three months, and low-risk within six months.\nISRG's network is multi-tiered and utilizes the principle of defense in depth. Firewalls and other critical CA systems are configured based on a necessary-traffic-only allowlisting policy whenever possible.\nISRG Root CA Private Keys are stored offline in a secure manner."
+        },
+        {
+          "number": "6.8",
+          "title": "Time-stamping",
+          "normative_status": "STATED",
+          "narrative_markdown": "See [Section 5.5.5](#555-requirements-for-time-stamping-of-records)."
+        }
+      ],
+      "extracted_algorithms": [
+        "RSA-4096",
+        "RSA-3072",
+        "RSA-2048",
+        "ECDSA-P256",
+        "ECDSA-P384",
+        "ECDSA-P521"
+      ],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [
+        "FIPS 140-2 Level 3",
+        "FIPS 140-3 Level 3"
+      ],
+      "extracted_extensions": [],
+      "compliance_badges": [
+        "High Assurance HSM",
+        "M-of-N Quorum",
+        "Air-Gapped Operation"
+      ]
+    },
+    "7": {
+      "section_number": 7,
+      "title": "CERTIFICATE, CRL, AND OCSP PROFILES",
+      "rfc3647_reference": "RFC 3647 \u00a74.7",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "csprng_serial_entropy_min_bits": 100,
+        "root_ca_max_validity_days": 3660,
+        "subordinate_ca_max_validity_days": 1098,
+        "subscriber_max_validity_days": 100
+      },
+      "control_provenance": {
+        "csprng_serial_entropy_min_bits": [
+          {
+            "subsection": "7.1",
+            "source_text": "(#711-version-numbers) | | `serialNumber` | More than 100 bits of output from a CSPRNG, optionally with additional non-random bits | | `signature`"
+          }
+        ],
+        "root_ca_max_validity_days": [
+          {
+            "subsection": "7.1",
+            "source_text": "to the `subject` field | | `validity` | At most 3660 days (approx. 10 years) | | `subject` | C=US, O=ISRG, and a uni"
+          }
+        ],
+        "subordinate_ca_max_validity_days": [
+          {
+            "subsection": "7.1",
+            "source_text": "f the Issuing CA | | `validity` | At most 1098 days (approx. 3 years) | | `subject` | Byte-for-byte iden"
+          }
+        ],
+        "subscriber_max_validity_days": [
+          {
+            "subsection": "7.1",
+            "source_text": "e Issuing CA | | `validity` | At most 100 days | | `subject` | CN omitted, or optionally contai"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "7.1",
+          "title": "Certificate profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "All ISRG Certificates are issued in accordance with one of the following Certificate Profiles, which are derived from the profiles with the same names found in Section 7.1.2 of the Baseline Requirements.\n### Root CA Certificate Profile\n| **Field**                      | **Description** |\n| ----                           | ------          |\n| `tbsCertificate`               | |\n| \u2007\u2007\u2007\u2007`version`                  | See [Section 7.1.1](#711-version-numbers) |\n| \u2007\u2007\u2007\u2007`serialNumber`             | More than 100 bits of output from a CSPRNG, optionally with additional non-random bits |\n| \u2007\u2007\u2007\u2007`signature`                | See [Section 7.1.3.2](#7132-signature-algorithmidentifier) |\n| \u2007\u2007\u2007\u2007`issuer`                   | Byte-for-byte identical to the `subject` field |\n| \u2007\u2007\u2007\u2007`validity`                 | At most 3660 days (approx. 10 years) |\n| \u2007\u2007\u2007\u2007`subject`                  | C=US, O=ISRG, and a unique CN |\n| \u2007\u2007\u2007\u2007`subjectPublicKeyInfo`     | See Sections [6.1.5](#615-key-sizes), [6.1.6](#616-public-key-parameters-generation-and-quality-checking), and [7.1.3.1](#7131-subjectpublickeyinfo) |\n| \u2007\u2007\u2007\u2007`issuerUniqueID`           | Not present |\n| \u2007\u2007\u2007\u2007`subjectUniqueID`          | Not present |\n| \u2007\u2007\u2007\u2007`extensions`               | |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007\u2007`basicConstraints`     | Critical, with `cA` set to true |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007\u2007`keyUsage`             | Critical, with only the `keyCertSign` (5) and `cRLSign` (6) bits set |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `subjectKeyIdentifier` | Contains a truncated hash of the `subjectPublicKey`, per Section 2(1) of RFC 7093 |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 Any other extension    | Not present |\n| `signatureAlgorithm`           | Byte-for-byte identical to the `tbsCertificate.signature` |\n| `signatureValue`               | A signature appropriate to the `signatureAlgorithm` field |\n### Cross-Certified Subordinate CA Certificate Profile\n| **Field**                            | **Description** |\n| ----                                 | ------          |\n| `tbsCertificate`                     | |\n| \u2007\u2007\u2007\u2007`version`                        | See [Section 7.1.1](#711-version-numbers) |\n| \u2007\u2007\u2007\u2007`serialNumber`                   | More than 100 bits of output from a CSPRNG, optionally with additional non-random bits |\n| \u2007\u2007\u2007\u2007`signature`                      | See [Section 7.1.3.2](#7132-signature-algorithmidentifier) |\n| \u2007\u2007\u2007\u2007`issuer`                         | Byte-for-byte identical to the `subject` field of the Issuing CA |\n| \u2007\u2007\u2007\u2007`validity`                       | At most 1098 days (approx. 3 years) |\n| \u2007\u2007\u2007\u2007`subject`                        | Byte-for-byte identical to the `subject` field of the existing CA Certificate |\n| \u2007\u2007\u2007\u2007`subjectPublicKeyInfo`           | Byte-for-byte identical to the `subjectPublicKeyInfo` field of the existing CA Certificate. See also Sections [6.1.5](#615-key-sizes), [6.1.6](#616-public-key-parameters-generation-and-quality-checking), and [7.1.3.1](#7131-subjectpublickeyinfo) |\n| \u2007\u2007\u2007\u2007`issuerUniqueID`                 | Not present |\n| \u2007\u2007\u2007\u2007`subjectUniqueID`                | Not present |\n| \u2007\u2007\u2007\u2007`extensions`                     | |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `authorityInformationAccess` | Contains the HTTP URI of the Issuing CA's Certificate |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `authorityKeyIdentifier`     | Contains a `keyIdentifier` byte-for-byte identical to the `subjectKeyIdentifier` of the Issuing CA |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `basicConstraints`           | Critical, with `cA` set to true and `pathLenConstraint` identical to the existing CA Certificate |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `certificatePolicies`        | Contains only the Baseline Requirements Domain Validated Reserved Policy Identifier (OID 2.23.140.1.2.1) |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `crlDistributionPoints`      | Contains the HTTP URI of a CRL issued by the Issuing CA whose scope includes this certificate |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `extKeyUsage`                | Contains only `id-kp-serverAuth` (OID 1.3.6.1.5.5.7.3.1) |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `keyUsage`                   | Critical, with only the `keyCertSign` (5) and `cRLSign` (6) bits set |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `subjectKeyIdentifier`       | Byte-for-byte identical to the `subjectKeyIdentifier` of the existing CA Certificate |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 Any other extension          | Not present |\n| `signatureAlgorithm`                 | Byte-for-byte identical to the `tbsCertificate.signature` |\n| `signatureValue`                     | A signature appropriate to the `signatureAlgorithm` field |\n### TLS Subordinate CA Certificate Profile\n| **Field**                            | **Description** |\n| ----                                 | ------          |\n| `tbsCertificate`                     | |\n| \u2007\u2007\u2007\u2007`version`                        | See [Section 7.1.1](#711-version-numbers) |\n| \u2007\u2007\u2007\u2007`serialNumber`                   | More than 100 bits of output from a CSPRNG, optionally with additional non-random bits |\n| \u2007\u2007\u2007\u2007`signature`                      | See [Section 7.1.3.2](#7132-signature-algorithmidentifier) |\n| \u2007\u2007\u2007\u2007`issuer`                         | Byte-for-byte identical to the `subject` field of the Issuing CA |\n| \u2007\u2007\u2007\u2007`validity`                       | At most 1098 days (approx. 3 years) |\n| \u2007\u2007\u2007\u2007`subject`                        | C=US, O=Let's Encrypt, and a unique CN |\n| \u2007\u2007\u2007\u2007`subjectPublicKeyInfo`           | See Sections [6.1.5](#615-key-sizes), [6.1.6](#616-public-key-parameters-generation-and-quality-checking), and [7.1.3.1](#7131-subjectpublickeyinfo) |\n| \u2007\u2007\u2007\u2007`issuerUniqueID`                 | Not present |\n| \u2007\u2007\u2007\u2007`subjectUniqueID`                | Not present |\n| \u2007\u2007\u2007\u2007`extensions`                     | |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `authorityInformationAccess` | Contains the HTTP URI of the Issuing CA's Certificate |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `authorityKeyIdentifier`     | Contains a `keyIdentifier` byte-for-byte identical to the `subjectKeyIdentifier` of the Issuing CA |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `basicConstraints`           | Critical, with `cA` set to true and `pathLenConstraint` set to 0 |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `certificatePolicies`        | Contains only the Baseline Requirements Domain Validated Reserved Policy Identifier (OID 2.23.140.1.2.1) |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `crlDistributionPoints`      | Contains the HTTP URI of a CRL issued by the Issuing CA whose scope includes this certificate |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `extKeyUsage`                | Contains only `id-kp-serverAuth` (OID 1.3.6.1.5.5.7.3.1) |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `keyUsage`                   | Critical, with only the `digitalSignature` (0), `keyCertSign` (5), and `cRLSign` (6) bits set |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `subjectKeyIdentifier`       | Contains a truncated hash of the `subjectPublicKey`, per Section 2(1) of RFC 7093 |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 Any other extension          | Not present |\n| `signatureAlgorithm`                 | Byte-for-byte identical to the `tbsCertificate.signature` |\n| `signatureValue`                     | A signature appropriate to the `signatureAlgorithm` field |\n### Subscriber (Server) Certificate Profile\n| **Field**                                | **Description** |\n| ----                                     | ------          |\n| `tbsCertificate`                         | |\n| \u2007\u2007\u2007\u2007`version`                            | See [Section 7.1.1](#711-version-numbers) |\n| \u2007\u2007\u2007\u2007`serialNumber`                       | More than 100 bits of output from a CSPRNG, optionally with additional non-random bits |\n| \u2007\u2007\u2007\u2007`signature`                          | See [Section 7.1.3.2](#7132-signature-algorithmidentifier) |\n| \u2007\u2007\u2007\u2007`issuer`                             | Byte-for-byte identical to the `subject` field of the Issuing CA |\n| \u2007\u2007\u2007\u2007`validity`                           | At most 100 days |\n| \u2007\u2007\u2007\u2007`subject`                            | CN omitted, or optionally contains one of the values from the Subject Alternative Name extension |\n| \u2007\u2007\u2007\u2007`subjectPublicKeyInfo`               | See Sections [6.1.5](#615-key-sizes), [6.1.6](#616-public-key-parameters-generation-and-quality-checking), and [7.1.3.1](#7131-subjectpublickeyinfo) |\n| \u2007\u2007\u2007\u2007`issuerUniqueID`                     | Not present |\n| \u2007\u2007\u2007\u2007`subjectUniqueID`                    | Not present |\n| \u2007\u2007\u2007\u2007`extensions`                         | |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `authorityInformationAccess`     | Contains the HTTP URI of the Issuing CA's Certificate |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `authorityKeyIdentifier`         | Contains a `keyIdentifier` byte-for-byte identical to the `subjectKeyIdentifier` of the Issuing CA |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `basicConstraints`               | Critical, with `cA` set to false |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007\u2007`certificatePolicies`            | Contains only the Baseline Requirements Domain Validated Reserved Policy Identifier (OID 2.23.140.1.2.1) |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `crlDistributionPoints`          | Contains the HTTP URI of a CRL issued by the Issuing CA whose scope includes this certificate |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `extKeyUsage`                    | Contains only `id-kp-serverAuth` (OID 1.3.6.1.5.5.7.3.1) |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `keyUsage`                       | Critical, with only the `digitalSignature` (0) bit (and optionally the `keyEncipherment` (2) bit, for RSA keys) set |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `SignedCertificateTimestampList` | Contains at least two SCTs from logs run by different operators |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `subjectAltName`                 | A sequence of 1 to 100 names of type `dNSName` or `ipAddress` (critical if CN omitted) |\n| \u2007\u2007\u2007\u2007\u2007\u2007\u2007 `subjectKeyIdentifier`           | Optionally contains a truncated hash of the `subjectPublicKey`, per Section 2(1) of RFC 7093 |\n| \u2007\u2007\u2007\u2007\u2007 \u2007 Any other extension              | Not present |\n| `signatureAlgorithm`                     | Byte-for-byte identical to the `tbsCertificate.signature` |\n| `signatureValue`                         | A signature appropriate to the `signatureAlgorithm` field |\n### Precertificate Profile\nIdentical to the Subscriber (Server) Certificate Profile, except that the `SignedCertificateTimestampList` extension is omitted, and a critical \"CT poison\" extension (OID 1.3.6.1.4.1.11129.2.4.3) is included. ISRG Precertificates are issued directly by the Issuing CA, not by a delegated Precertificate Signing CA."
+        },
+        {
+          "number": "7.1.1",
+          "title": "Version number(s)",
+          "normative_status": "STATED",
+          "narrative_markdown": "All certificates use X.509 version 3."
+        },
+        {
+          "number": "7.1.2",
+          "title": "Certificate extensions",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 7.1."
+        },
+        {
+          "number": "7.1.3",
+          "title": "Algorithm object identifiers",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "7.1.3.1",
+          "title": "SubjectPublicKeyInfo",
+          "normative_status": "STATED",
+          "narrative_markdown": "The `AlgorithmIdentifier` field of the `SubjectPublicKeyInfo` field of ISRG Certificates is byte-for-byte identical with one of the hexadecimal encodings specified by Section 7.1.3.1 of the Baseline Requirements."
+        },
+        {
+          "number": "7.1.3.2",
+          "title": "Signature AlgorithmIdentifier",
+          "normative_status": "STATED",
+          "narrative_markdown": "When used in the context of a signature, fields of type `AlgorithmIdentifier` of all objects signed by ISRG CAs are byte-for-byte identical with one of the hexadecimal encodings specified by Section 7.1.3.2 of the Baseline Requirements."
+        },
+        {
+          "number": "7.1.4",
+          "title": "Name forms",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG does not issue Subscriber Certificates containing the subject:organizationName, subject:givenName, subject:surname, subject:streetAddress, subject:localityName, subject:stateOrProvinceName, subject:postalCode, subject:countryName, or subject:organizationalUnitName fields. The subject:organizationName and subject:countryName fields may be present in our Root CA, Subordinate CA, and other operational certificates."
+        },
+        {
+          "number": "7.1.5",
+          "title": "Name constraints",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "7.1.6",
+          "title": "Certificate policy object identifier",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 7.1."
+        },
+        {
+          "number": "7.1.7",
+          "title": "Usage of Policy Constraints extension",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable."
+        },
+        {
+          "number": "7.1.8",
+          "title": "Policy qualifiers syntax and semantics",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 7.1."
+        },
+        {
+          "number": "7.1.9",
+          "title": "Processing semantics for the critical Certificate Policies extension",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable."
+        },
+        {
+          "number": "7.2",
+          "title": "CRL profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "For the status of Subordinate CA Certificates:\n| Field or Extension        | Value                                                                          |\n| ------------------------- | ------------------------------------------------------------------------------ |\n| Version                   | V2                                                                             |\n| Signature Algorithm       | sha256WithRSAEncryption or ecdsa-with-SHA384                                   |\n| ThisUpdate                | The date and time when the Certificate revocation list validity begins         |\n| NextUpdate                | Up to ThisUpdate + 1 year                                                      |\n| RevokedCertificates       | Contains: userCertificate, revocationDate, reasonCode                          |\n| CRLnumber                 | The serial number of this CRL in an incrementally increasing sequence of CRLs  |\n| IssuingDistributionPoint  | If present, asserts onlyContainsCACerts                                        |\nFor the status of Subscriber Certificates:\n| Field or Extension        | Value                                                                                        |\n| ------------------------- | -------------------------------------------------------------------------------------------- |\n| Version                   | V2                                                                                           |\n| Signature Algorithm       | sha256WithRSAEncryption or ecdsa-with-SHA384                                                 |\n| ThisUpdate                | The date and time when the Certificate revocation list validity begins                       |\n| NextUpdate                | Up to ThisUpdate + 10 days                                                                   |\n| RevokedCertificates       | Contains: userCertificate, revocationDate, reasonCode                                        |\n| CRLnumber                 | The serial number of this CRL in an incrementally increasing sequence of CRLs                |\n| IssuingDistributionPoint  | Contains a distributionPoint pointing to the CRL's unique URL, asserts onlyContainsUserCerts |"
+        },
+        {
+          "number": "7.2.1",
+          "title": "Version number(s)",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 7.2."
+        },
+        {
+          "number": "7.2.2",
+          "title": "CRL and CRL entry extensions",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "7.3",
+          "title": "OCSP profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG OCSP responders, if made available, implement the RFC 5019 profile of RFC 6960."
+        },
+        {
+          "number": "7.3.1",
+          "title": "Version number(s)",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "7.3.2",
+          "title": "OCSP extensions",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "8": {
+      "section_number": 8,
+      "title": "COMPLIANCE AUDIT AND OTHER ASSESSMENTS",
+      "rfc3647_reference": "RFC 3647 \u00a74.8",
+      "normative_status": "STATED",
+      "narrative_markdown": "WebTrust compliance audits are intended to ensure a CA's compliance with its CP and CPS and relevant WebTrust audit criteria.",
+      "controls": {
+        "audit_schemes": [
+          "WebTrust SSL Baseline",
+          "WebTrust Network Security",
+          "WebTrust for CAs"
+        ],
+        "audit_frequency": "annual",
+        "self_audit_sample_percent": 3
+      },
+      "control_provenance": {
+        "audit_schemes": [
+          {
+            "subsection": "8.4",
+            "source_text": "ust Principles and Criteria for Certification Authorities \u2013 SSL Baseline * WebTrust Principles and Criteria for Certification Authorities \u2013 Network Secu"
+          },
+          {
+            "subsection": "8",
+            "source_text": "ust Principles and Criteria for Certification Authorities \u2013 Network Security ## 8.5 Actions taken as a result of deficiency Noncompliance with relevant requ"
+          },
+          {
+            "subsection": "8.4",
+            "source_text": "as the following set of WebTrust principles and criteria: * Principles and Criteria for Certification Authorities * WebTrust Principles and Criteria for Certification Authorities \u2013 SSL Baseline"
+          }
+        ],
+        "audit_frequency": [
+          {
+            "subsection": "8.1",
+            "source_text": "WebTrust compliance audit periods cover no more than one year and are scheduled by ISRG annually, every year with no gaps. See [Section 8.7]("
+          }
+        ],
+        "self_audit_sample_percent": [
+          {
+            "subsection": "8.7",
+            "source_text": "dits ISRG performs a quarterly internal audit of at least a random 3% of issuance since the last WebTrust audit period. This audit includes linting of the select"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "8.1",
+          "title": "Frequency or circumstances of assessment",
+          "normative_status": "STATED",
+          "narrative_markdown": "WebTrust compliance audit periods cover no more than one year and are scheduled by ISRG annually, every year with no gaps.\nSee [Section 8.7](#87-self-audits) for information about the frequency of self-audits."
+        },
+        {
+          "number": "8.2",
+          "title": "Identity/qualifications of assessor",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG's WebTrust compliance audits are performed by a licensed WebTrust auditor who is independent from ISRG and qualified per the criteria in Section 8.2 of the Baseline Requirements."
+        },
+        {
+          "number": "8.3",
+          "title": "Assessor's relationship to assessed entity",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG's WebTrust auditors shall have no financial interest in, or other type of relationship with, ISRG, which might cause the auditors to have a bias for or against ISRG."
+        },
+        {
+          "number": "8.4",
+          "title": "Topics covered by assessment",
+          "normative_status": "STATED",
+          "narrative_markdown": "WebTrust compliance audits cover ISRG's compliance with the ISRG CP/CPS, as well as the following set of WebTrust principles and criteria:\n* Principles and Criteria for Certification Authorities\n* WebTrust Principles and Criteria for Certification Authorities \u2013 SSL Baseline\n* WebTrust Principles and Criteria for Certification Authorities \u2013 Network Security"
+        },
+        {
+          "number": "8.5",
+          "title": "Actions taken as a result of deficiency",
+          "normative_status": "STATED",
+          "narrative_markdown": "Noncompliance with relevant requirements will be documented by auditors (internal or external), the ISRG PMA will be informed, and the ISRG PMA will ensure that steps are taken to address the issues as quickly as reasonably possible."
+        },
+        {
+          "number": "8.6",
+          "title": "Communication of results",
+          "normative_status": "STATED",
+          "narrative_markdown": "Audit results are reported to the ISRG PMA and any other entity entitled to the results by law, regulation, or agreement. This includes a number of Web user agent (i.e. browser) root programs.\nISRG is not required to publicly disclose any audit finding that does not impact the overall audit opinion."
+        },
+        {
+          "number": "8.7",
+          "title": "Self-Audits",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG performs a quarterly internal audit of at least a random 3% of issuance since the last WebTrust audit period. This audit includes linting of the selected certificates. Results are saved and provided to auditors upon request."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "9": {
+      "section_number": 9,
+      "title": "OTHER BUSINESS AND LEGAL MATTERS",
+      "rfc3647_reference": "RFC 3647 \u00a74.9",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {},
+      "subsections": [
+        {
+          "number": "9.1",
+          "title": "Fees",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.1.1",
+          "title": "Certificate issuance or renewal fees",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG does not charge any fees for certificate issuance or renewal."
+        },
+        {
+          "number": "9.1.2",
+          "title": "Certificate access fees",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.1.3",
+          "title": "Revocation or status information access fees",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG does not charge fees for certificate revocation or status information."
+        },
+        {
+          "number": "9.1.4",
+          "title": "Fees for other services",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.1.5",
+          "title": "Refund policy",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG collects no fees, and so provides no refunds."
+        },
+        {
+          "number": "9.2",
+          "title": "Financial responsibility",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.2.1",
+          "title": "Insurance coverage",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.2.2",
+          "title": "Other assets",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.2.3",
+          "title": "Insurance or warranty coverage for end-entities",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.3",
+          "title": "Confidentiality of business information",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.3.1",
+          "title": "Scope of confidential information",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.3.2",
+          "title": "Information not within the scope of confidential information",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.3.3",
+          "title": "Responsibility to protect confidential information",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG employees, agents, and contractors are responsible for protecting confidential information and are bound by ISRG's policies with respect to the treatment of confidential information or are contractually obligated to do so. Employees receive training on how to handle confidential information."
+        },
+        {
+          "number": "9.4",
+          "title": "Privacy of personal information",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.4.1",
+          "title": "Privacy plan",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG follows the privacy policy posted in the Policy and Legal Repository when handling personal information."
+        },
+        {
+          "number": "9.4.2",
+          "title": "Information treated as private",
+          "normative_status": "STATED",
+          "narrative_markdown": "The privacy policy posted in the Policy and Legal Repository identifies information that ISRG treats as private."
+        },
+        {
+          "number": "9.4.3",
+          "title": "Information not deemed private",
+          "normative_status": "STATED",
+          "narrative_markdown": "The privacy policy posted in the Policy and Legal Repository identifies information that ISRG does not treat as private."
+        },
+        {
+          "number": "9.4.4",
+          "title": "Responsibility to protect private information",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG employees and contractors are subject to policies or contractual obligations requiring them to comply with ISRG's privacy policy (see the Policy and Legal Repository) or contractual obligations at least as protective of private information as ISRG's privacy policy."
+        },
+        {
+          "number": "9.4.5",
+          "title": "Notice and consent to use private information",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG follows the privacy policy posted in the Policy and Legal Repository when using personal information."
+        },
+        {
+          "number": "9.4.6",
+          "title": "Disclosure pursuant to judicial or administrative process",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG may disclose personal information if compelled to do so by court order or other compulsory legal process, provided that if ISRG determines that such court order or legal process is invalid or unconstitutional, ISRG will make reasonable legal efforts to oppose disclosure."
+        },
+        {
+          "number": "9.4.7",
+          "title": "Other information disclosure circumstances",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG may disclose personal information under other circumstances that are described in the privacy policy posted in the Policy and Legal Repository."
+        },
+        {
+          "number": "9.5",
+          "title": "Intellectual property rights",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG owns the intellectual property rights in ISRG's services, including the certificates ISRG issues, trademarks used in providing the services, and this CP/CPS. Certificate and revocation information are the property of ISRG. ISRG grants permission to reproduce and distribute certificates on a non-exclusive and royalty-free basis, provided that they are reproduced and distributed in full. Private Keys and Public Keys remain the property of the Subscribers who rightfully hold them.\nNotwithstanding the foregoing, third party software (including open source software) used by ISRG to provide its services is licensed, not owned, by ISRG."
+        },
+        {
+          "number": "9.6",
+          "title": "Representations and warranties",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.6.1",
+          "title": "CA representations and warranties",
+          "normative_status": "STATED",
+          "narrative_markdown": "Except as expressly stated in this CP/CPS or in a separate agreement with a Subscriber, ISRG does not make any representations or warranties regarding its products or services. ISRG represents and warrants, to the extent specified in this CP/CPS, that:\n1. ISRG complies, in all material aspects, with the ISRG CP/CPS,\n2. All certificates issued under this CP/CPS will be verified in accordance with this CP/CPS and meet the minimum requirements found herein and in the CAB Forum Baseline Requirements, and\n3. ISRG will maintain the Policy and Legal Repository on its website."
+        },
+        {
+          "number": "9.6.2",
+          "title": "RA representations and warranties",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG does not use RA services from third parties."
+        },
+        {
+          "number": "9.6.3",
+          "title": "Subscriber representations and warranties",
+          "normative_status": "STATED",
+          "narrative_markdown": "1. Each Subscriber warrants to ISRG and the public-at-large that Subscriber is the legitimate registrant or assignee of each Identifier that is, or is going to be, a subject of an ISRG certificate issued to Subscriber, or that Subscriber is the duly authorized agent of such entity.\n2. Each Subscriber warrants to ISRG and the public-at-large that either (a) Subscriber did not obtain control of any Identifiers as the result of a seizure, or (b) any such Identifiers had no ongoing lawful uses at the time of such seizure.\n3. Each Subscriber warrants that all information in an ISRG certificate issued to Subscriber regarding Subscriber and all Identifiers is accurate, current, reliable, complete, and not misleading.\n4. Each Subscriber warrants that all information provided by Subscriber to ISRG is accurate, current, complete, reliable, and not misleading.\n5. Each Subscriber warrants that Subscriber rightfully holds the Private Keys corresponding to the Public Keys listed in ISRG certificates issued to Subscriber.\n6. Each Subscriber warrants that Subscriber has taken all appropriate, reasonable, and necessary steps to secure and keep Subscriber's Private Keys secret.\n7. Each Subscriber acknowledges and accepts that ISRG is entitled to revoke Subscriber's ISRG certificates immediately if the Subscriber violates the terms of the Subscriber Agreement or if ISRG discovers that any of Subscriber's ISRG certificates are being used to enable criminal activities such as phishing attacks, fraud, or the distribution of malware."
+        },
+        {
+          "number": "9.6.4",
+          "title": "Relying party representations and warranties",
+          "normative_status": "STATED",
+          "narrative_markdown": "Each Relying Party represents and warrants that, prior to relying on an ISRG certificate, it:\n1. Obtained sufficient knowledge on the use of digital certificates and PKI,\n2. Studied the applicable limitations on the usage of certificates and agrees to ISRG's limitations on its liability related to the use of certificates,\n3. Has read, understands, and agrees to this CP/CPS,\n4. Will not use an ISRG certificate if the certificate has expired or been revoked, and\n5. Will take all reasonable steps to minimize the risk associated with relying on a digital signature, including only relying on an ISRG certificate after considering:\n   * Applicable law and the legal requirements for identification of a party, protection of the confidentiality or privacy of information, and enforceability of the transaction;\n   * The intended use of the certificate as listed in the certificate or this CP/CPS,\n   * The data listed in the certificate,\n   * The economic value of the transaction or communication,\n   * The potential loss or damage that would be caused by an erroneous identification or a loss of confidentiality or privacy of information in the application, transaction, or communication,\n   * The Relying Party's previous course of dealing with the Subscriber,\n   * The Relying Party's understanding of trade, including experience with computer-based methods of trade, and\n   * Any other indicia of reliability or unreliability pertaining to the Subscriber and/or the application, communication, or transaction.\nAny unauthorized reliance on a certificate is at a party's own risk."
+        },
+        {
+          "number": "9.6.5",
+          "title": "Representations and warranties of other participants",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.7",
+          "title": "Disclaimers of warranties",
+          "normative_status": "STATED",
+          "narrative_markdown": "The use of Services is voluntary and at the Subscriber's own risk. ISRG provides Services \"as is\" and \"as available\" without warranties of any kind, except as expressly required by the Baseline Requirements."
+        },
+        {
+          "number": "9.8",
+          "title": "Limitations of liability",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG does not accept any liability for any loss, harm, claim, or attorney's fees in connection with any certificates. ISRG will not be liable for any damages, attorney's fees, or recovery, regardless of whether such damages are direct, consequential, indirect, incidental, special, exemplary, punitive, or compensatory, even if ISRG has been advised of the possibility of such damages. This limitation on liability applies irrespective of the theory of liability, i.e., whether the theory of liability is based upon contract, warranty, indemnification, contribution, tort, equity, statute or regulation, common law, or any other source of law, standard of care, category of claim, notion of fault or responsibility, or theory of recovery. This disclaimer is intended to be construed to the fullest extent allowed by applicable law.\nWithout waiving or limiting the foregoing in any way, ISRG does not make, and ISRG expressly disclaims, any warranty regarding its right to use any technology, invention, technical design, process, or business method used in either issuing certificates or providing any of ISRG's services. Each Subscriber affirmatively and expressly waives the right to hold ISRG responsible in any way, or seek indemnification against ISRG, for any infringement of intellectual property rights, including patent, trademark, trade secret, or copyright."
+        },
+        {
+          "number": "9.9",
+          "title": "Indemnities",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.9.1",
+          "title": "Indemnification by ISRG",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.9.1.1",
+          "title": "Indemnification of Application Software Suppliers",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG shall indemnify each Application Software Supplier that has a Root Certificate distribution agreement in place with the Root CA against any damage or loss suffered by such an Application Software Supplier related to or arising out of any third-party allegation, claim, lawsuit, or proceeding (a \"Claim\") to the extent such Claim is based on a Certificate issued by ISRG except where the claim, damage, or loss suffered by the Application Software Supplier was directly caused by the Application Software Supplier's software or service displaying either:\n1. a valid and trustworthy Certificate as not valid or trustworthy, or  \n2. displaying as trustworthy either (i) a Certificate that has expired, or (ii) a revoked Certificate, where the revocation status is available online but the Application Software Supplier's software or service failed to check or ignored the status."
+        },
+        {
+          "number": "9.9.1.2",
+          "title": "Indemnification Process",
+          "normative_status": "STATED",
+          "narrative_markdown": "In connection with any Claim described in the foregoing paragraph 9.9.1.1, the indemnified party will:\n1. give ISRG prompt written notice of the Claim (provided that any delay in notification will not relieve ISRG of its indemnity obligations except to the extent that the delay impairs its ability to defend);  \n2. cooperate reasonably with ISRG (at ISRG's expense) in connection with the defense and settlement of the Claim; and  \n3. permit ISRG to control the defense and settlement of the Claim, provided that ISRG may not settle the Claim without the indemnified party's prior written consent (which will not be unreasonably withheld or delayed), and provided further that the indemnified party (at its cost) may participate in the defense and settlement of the Claim with counsel of its own choosing. ISRG's duty to indemnify under this Section 9.9.1 is independent from its other obligations under this CP/CPS."
+        },
+        {
+          "number": "9.9.2",
+          "title": "Indemnification by Subscribers",
+          "normative_status": "STATED",
+          "narrative_markdown": "To the extent permitted by law, each Subscriber shall indemnify ISRG, its partners, and any cross-signed entities, and their respective directors, officers, employees, agents, and contractors against any loss, damage, or expense, including reasonable attorney's fees, arising out of or related to:\n1. any misrepresentation or omission by Subscriber, regardless of whether the misrepresentation or omission was intentional or unintentional;  \n2. Subscriber's breach of its Subscriber Agreement, this CP/CPS, or applicable law;  \n3. the compromise or unauthorized use of a certificate or Private Key caused by the Subscriber's negligence or intentional acts; or  \n4. Subscriber's misuse of a certificate or Private Key."
+        },
+        {
+          "number": "9.9.3",
+          "title": "Indemnification by Relying Parties",
+          "normative_status": "STATED",
+          "narrative_markdown": "To the extent permitted by law, each Relying Party shall indemnify ISRG, its partners, and any cross-signed entities, and their respective directors, officers, employees, agents, and contractors against any loss, damage, or expense, including reasonable attorney's fees, arising out of or related to: \n1. breach of any service terms applicable to the services provided by ISRG or its affiliates and used by the Relying Party, this CP/CPS, or applicable law;  \n2. unreasonable reliance on a Certificate; or  \n3. failure to check the Certificate's status prior to use."
+        },
+        {
+          "number": "9.10",
+          "title": "Term and termination",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.10.1",
+          "title": "Term",
+          "normative_status": "STATED",
+          "narrative_markdown": "This CP/CPS and any amendments to this CP/CPS are effective when published to the ISRG online repository and remain in effect until replaced with a newer version."
+        },
+        {
+          "number": "9.10.2",
+          "title": "Termination",
+          "normative_status": "STATED",
+          "narrative_markdown": "This CP/CPS and any amendments remain in effect until replaced with a newer version."
+        },
+        {
+          "number": "9.10.3",
+          "title": "Effect of termination and survival",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG will communicate the conditions and effect of this CP/CPS's termination via the ISRG Repository. The communication will specify which provisions survive termination. At a minimum, all responsibilities related to protecting confidential information will survive termination. All Subscriber Agreements remain effective at least until the certificate is revoked or expired, even if this CP/CPS terminates."
+        },
+        {
+          "number": "9.11",
+          "title": "Individual notices and communications with participants",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG accepts notices related to this CP/CPS at the locations specified in [Section 1.5.2](#152-contact-person). Notices are deemed effective after the sender receives a valid and digitally signed acknowledgment of receipt from ISRG. If an acknowledgment of receipt is not received within five days, the sender must resend the notice in paper form to the street address specified in [Section 1.5.2](#152-contact-person) using either a courier service that confirms delivery or via certified or registered mail with postage prepaid and return receipt requested. ISRG may allow other forms of notice in its Subscriber Agreements."
+        },
+        {
+          "number": "9.12",
+          "title": "Amendments",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.12.1",
+          "title": "Procedure for amendment",
+          "normative_status": "STATED",
+          "narrative_markdown": "This CP/CPS is reviewed at least annually and may be reviewed more frequently. Amendments are made by posting an updated version of this CP/CPS to the online repository. Controls are in place that are designed to reasonably ensure that this CP/CPS is not amended and published without the prior authorization of the ISRG PMA."
+        },
+        {
+          "number": "9.12.2",
+          "title": "Notification mechanism and period",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG posts CP/CPS revisions to its Repository. ISRG does not guarantee or set a notice-and-comment period and may make changes to this CP/CPS without notice."
+        },
+        {
+          "number": "9.12.3",
+          "title": "Circumstances under which OID must be changed",
+          "normative_status": "STATED",
+          "narrative_markdown": "The ISRG PMA is solely responsible for determining whether an amendment to this CP/CPS requires an OID change."
+        },
+        {
+          "number": "9.13",
+          "title": "Dispute resolution provisions",
+          "normative_status": "STATED",
+          "narrative_markdown": "Any claim, suit or proceeding arising out of this CP/CPS or any ISRG product or service must be brought in a state or federal court located in San Jose, California. ISRG may seek injunctive or other relief in any state, federal, or national court of competent jurisdiction for any actual or alleged infringement of its, its affiliates, or any third party's intellectual property or other proprietary rights."
+        },
+        {
+          "number": "9.14",
+          "title": "Governing law",
+          "normative_status": "STATED",
+          "narrative_markdown": "The laws of the state of California, United States of America, govern the interpretation, construction, and enforcement of this CP/CPS and all proceedings related to ISRG products and services, including tort claims, without regard to any conflicts of law principles. The United Nations Convention for the International Sale of Goods does not apply to this CP/CPS."
+        },
+        {
+          "number": "9.15",
+          "title": "Compliance with applicable law",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG issues Certificates and operates the ISRG PKI in accordance with all applicable laws."
+        },
+        {
+          "number": "9.16",
+          "title": "Miscellaneous provisions",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.16.1",
+          "title": "Entire agreement",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG requires each party using its products and services to enter into an agreement that delineates the terms associated with the product or service. If an agreement has provisions that differ from this CP/CPS, then the agreement with that party controls, but solely with respect to that party. Third parties may not rely on or bring action to enforce such agreement."
+        },
+        {
+          "number": "9.16.2",
+          "title": "Assignment",
+          "normative_status": "STATED",
+          "narrative_markdown": "Any entities operating under this CP/CPS may not assign their rights or obligations without the prior written consent of ISRG. Unless specified otherwise in a contract with a party, ISRG does not provide notice of assignment."
+        },
+        {
+          "number": "9.16.3",
+          "title": "Severability",
+          "normative_status": "STATED",
+          "narrative_markdown": "If any provision of this CP/CPS is held invalid or unenforceable by a competent court or tribunal, the remainder of this CP/CPS will remain valid and enforceable. Each provision of this CP/CPS that provides for a limitation of liability, disclaimer of a warranty, or an exclusion of damages is severable and independent of any other provision."
+        },
+        {
+          "number": "9.16.4",
+          "title": "Enforcement (attorneys' fees and waiver of rights)",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG may seek indemnification and attorneys' fees from a party for damages, losses, and expenses related to that party's conduct. ISRG's failure to enforce a provision of this CP/CPS does not waive ISRG's right to enforce the same provision later or right to enforce any other provision of this CP/CPS. To be effective, waivers must be in writing and signed by ISRG."
+        },
+        {
+          "number": "9.16.5",
+          "title": "Force Majeure",
+          "normative_status": "STATED",
+          "narrative_markdown": "ISRG is not liable for any delay or failure to perform an obligation under this CP/CPS to the extent that the delay or failure is caused by an occurrence beyond ISRG's reasonable control. The operation of the Internet is beyond ISRG's reasonable control."
+        },
+        {
+          "number": "9.17",
+          "title": "Other provisions",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    }
+  },
+  "pma_signature": {
+    "status": "invalidated",
+    "needs_resigning": true,
+    "reason": "Parsed from companion source/ corpus without access to the issuing Policy Management Authority signing key. This object is not a signature; the owning PMA must sign before this document is treated as authenticated."
+  }
+}

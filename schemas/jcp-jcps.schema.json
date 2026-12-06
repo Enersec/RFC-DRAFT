@@ -1,0 +1,1955 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Enersec/RFC-DRAFT/main/schemas/jcp-jcps.schema.json",
+  "title": "RFC 3647 Machine-Readable CP/CPS Document (JCP/JCPS)",
+  "description": "Informational companion JSON format (application/pkix-cpcps+json) for IETF RFC 3647 Certificate Policy (CP) and Certification Practice Statement (CPS) deliverables with RFC 7515 JWS non-repudiation.",
+  "type": "object",
+  "unevaluatedProperties": false,
+  "required": [
+    "schema_version",
+    "media_type",
+    "document_id",
+    "document_type",
+    "governance_mode",
+    "title",
+    "version",
+    "effective_date",
+    "state_digest_sha256",
+    "issuer_organization",
+    "policy_oids",
+    "repository_endpoints",
+    "has_explicit_hierarchy",
+    "sections"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "description": "MAJOR.MINOR.PATCH for major 1. 1.0.x and 1.1.x enforce strict closed maps; 1.2+ accepts unknown root members for forward compatibility while ignoring them for 1.1 evaluation."
+    },
+    "media_type": {
+      "const": "application/pkix-cpcps+json"
+    },
+    "document_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifies one revision. Schema 1.1.0 assigns a new document_id per signed revision."
+    },
+    "lineage_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier of the policy lineage across revisions. Required when schema_version is 1.1.0 or newer; absent on 1.0.0 documents."
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonic positive integer for this lineage. A client that has observed a higher sequence for the same lineage_id in a verified policy index MUST treat currency as rollback (not current), while historical signature verification remains valid."
+    },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "CP",
+        "CPS",
+        "COMBINED_CP_CPS"
+      ]
+    },
+    "governance_mode": {
+      "type": "string",
+      "enum": [
+        "UNIFIED_UMBRELLA",
+        "TIER_SPLIT_ROOT",
+        "TIER_SPLIT_ISSUING",
+        "STANDALONE_CP"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "effective_date": {
+      "type": "string",
+      "pattern": "^([0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)Z)$",
+      "description": "Schema 1.0.0: RFC 3339 full-date (00:00:00Z). Schema 1.1.0+: RFC 3339 UTC date-time with Z suffix and no fractional seconds."
+    },
+    "next_review": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)Z$"
+    },
+    "end_of_life": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)Z$"
+    },
+    "supersedes": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/predecessor"
+          }
+        }
+      ]
+    },
+    "state_digest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "issuer_organization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "legal_name",
+        "country"
+      ],
+      "properties": {
+        "legal_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "common_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "organizational_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "state_or_province": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locality": {
+          "type": "string",
+          "minLength": 1
+        },
+        "postal_address": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pma_contact_email": {
+          "type": "string",
+          "minLength": 1
+        },
+        "problem_reporting_uri": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        }
+      }
+    },
+    "policy_oids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(([01]\\.([0-9]|[1-3][0-9]))|(2\\.(0|[1-9][0-9]*)))(\\.(0|[1-9][0-9]*))*$"
+      }
+    },
+    "parent_cp_oids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(([01]\\.([0-9]|[1-3][0-9]))|(2\\.(0|[1-9][0-9]*)))(\\.(0|[1-9][0-9]*))*$"
+      }
+    },
+    "delegated_cps_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "uri",
+          "applicable_oids"
+        ],
+        "dependentRequired": {
+          "digest_type": [
+            "sha256_digest"
+          ]
+        },
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uri": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uri"
+          },
+          "applicable_oids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^(([01]\\.([0-9]|[1-3][0-9]))|(2\\.(0|[1-9][0-9]*)))(\\.(0|[1-9][0-9]*))*$"
+            }
+          },
+          "sha256_digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "digest_type": {
+            "const": "state_digest_sha256"
+          }
+        }
+      }
+    },
+    "repository_endpoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "crl_distribution_points",
+        "ocsp_responder_uris",
+        "ca_issuers_aia_uris"
+      ],
+      "properties": {
+        "cp_cps_repository_uri": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "well_known_jcp_uri": {
+          "type": "string",
+          "pattern": "^https://[A-Za-z0-9._~:/?\\[\\]@!$&'()*+,;=%-]+$",
+          "format": "uri"
+        },
+        "well_known_index_uri": {
+          "type": "string",
+          "pattern": "^https://[A-Za-z0-9._~:/?\\[\\]@!$&'()*+,;=%-]+$",
+          "format": "uri"
+        },
+        "crl_distribution_points": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uri"
+          }
+        },
+        "ocsp_responder_uris": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uri"
+          }
+        },
+        "ca_issuers_aia_uris": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "has_explicit_hierarchy": {
+      "type": "boolean"
+    },
+    "ca_hierarchy": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/caNode"
+      }
+    },
+    "certificate_profiles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/certificateProfile"
+      }
+    },
+    "sections": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "properties": {
+        "1": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/rfc3647Section"
+            },
+            {
+              "properties": {
+                "section_number": {
+                  "const": 1
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/rfc3647Section"
+            },
+            {
+              "properties": {
+                "section_number": {
+                  "const": 2
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/rfc3647Section"
+            },
+            {
+              "properties": {
+                "section_number": {
+                  "const": 3
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/rfc3647Section"
+            },
+            {
+              "properties": {
+                "section_number": {
+                  "const": 4
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/rfc3647Section"
+            },
+            {
+              "properties": {
+                "section_number": {
+                  "const": 5
+                }
+              }
+            }
+          ]
+        },
+        "6": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/rfc3647Section"
+            },
+            {
+              "properties": {
+                "section_number": {
+                  "const": 6
+                }
+              }
+            }
+          ]
+        },
+        "7": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/rfc3647Section"
+            },
+            {
+              "properties": {
+                "section_number": {
+                  "const": 7
+                }
+              }
+            }
+          ]
+        },
+        "8": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/rfc3647Section"
+            },
+            {
+              "properties": {
+                "section_number": {
+                  "const": 8
+                }
+              }
+            }
+          ]
+        },
+        "9": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/rfc3647Section"
+            },
+            {
+              "properties": {
+                "section_number": {
+                  "const": 9
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "technology_annexes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "annex_id",
+          "title",
+          "target_platform",
+          "controls_narrative"
+        ],
+        "properties": {
+          "annex_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_platform": {
+            "type": "string",
+            "minLength": 1
+          },
+          "controls_narrative": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "renderings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rendering"
+      }
+    },
+    "index_signing_delegation": {
+      "$ref": "#/$defs/indexSigningDelegation"
+    },
+    "pma_signature": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/pmaSignature"
+        },
+        {
+          "$ref": "#/$defs/pmaSignatureInvalidated"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "predecessor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state_digest_sha256"
+      ],
+      "properties": {
+        "state_digest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lineage_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "location": {
+          "type": "string",
+          "pattern": "^https://[A-Za-z0-9._~:/?\\[\\]@!$&'()*+,;=%-]+$",
+          "format": "uri"
+        },
+        "relationship": {
+          "type": "string",
+          "enum": [
+            "supersedes",
+            "split",
+            "merge"
+          ]
+        }
+      }
+    },
+    "rendering": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "media_type",
+        "sha256_digest"
+      ],
+      "properties": {
+        "media_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "digest_coverage": {
+          "type": "string",
+          "enum": [
+            "entire-representation",
+            "text-excluding-embed-and-state-digest",
+            "pdf-excluding-attachment-and-state-digest"
+          ]
+        }
+      }
+    },
+    "indexSigningDelegation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x5t_s256",
+        "not_before",
+        "not_after"
+      ],
+      "properties": {
+        "x5t_s256": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "pq_kid": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+        },
+        "not_before": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)Z$"
+        },
+        "not_after": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)Z$"
+        }
+      }
+    },
+    "pmaSignatureInvalidated": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "needs_resigning",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "const": "invalidated"
+        },
+        "needs_resigning": {
+          "const": true
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "pmaSignature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonicalization",
+        "signed_digest_sha256",
+        "signatures"
+      ],
+      "properties": {
+        "canonicalization": {
+          "const": "RFC8785-JCS"
+        },
+        "signed_digest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "signatures": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "protected",
+              "signature"
+            ],
+            "properties": {
+              "protected": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "header": {
+                "description": "Unprotected JWS header. Parameter names MUST be disjoint from protected (RFC 7515 Section 7.2.1); repeating any parameter name present in protected (even with an equal value) MUST be rejected. Schema 1.1.0+ producers put sig_role and sig_time in protected and permit only jwk here.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "signer_role": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "signing_time": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)Z$"
+                  },
+                  "jwk": {
+                    "$ref": "#/$defs/jwkPublic"
+                  }
+                }
+              },
+              "signature": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "timestamp_token": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9+/]+=*$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "jwkPublic": {
+      "description": "Public JSON Web Key parameters (RFC 7517 / RFC 7518 / RFC 8037 / RFC 9964). Closed per-kty maps exclude private key parameters (d, p, q, priv, k).",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kty",
+            "crv",
+            "x",
+            "y"
+          ],
+          "properties": {
+            "kty": {
+              "const": "EC"
+            },
+            "crv": {
+              "type": "string",
+              "enum": [
+                "P-256",
+                "P-384",
+                "P-521"
+              ]
+            },
+            "x": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "y": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "alg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "use": {
+              "type": "string",
+              "minLength": 1
+            },
+            "key_ops": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "x5c": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9+/]+=*$"
+              }
+            },
+            "x5t#S256": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kty",
+            "crv",
+            "x"
+          ],
+          "properties": {
+            "kty": {
+              "const": "OKP"
+            },
+            "crv": {
+              "type": "string",
+              "enum": [
+                "Ed25519",
+                "Ed448"
+              ]
+            },
+            "x": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "alg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "use": {
+              "type": "string",
+              "minLength": 1
+            },
+            "key_ops": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "x5c": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9+/]+=*$"
+              }
+            },
+            "x5t#S256": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kty",
+            "n",
+            "e"
+          ],
+          "properties": {
+            "kty": {
+              "const": "RSA"
+            },
+            "n": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "e": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "alg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "use": {
+              "type": "string",
+              "minLength": 1
+            },
+            "key_ops": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "x5c": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9+/]+=*$"
+              }
+            },
+            "x5t#S256": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kty",
+            "alg",
+            "pub"
+          ],
+          "properties": {
+            "kty": {
+              "const": "AKP"
+            },
+            "alg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pub": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "kid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "use": {
+              "type": "string",
+              "minLength": 1
+            },
+            "key_ops": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rfc3647Section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "section_number",
+        "title",
+        "rfc3647_reference",
+        "normative_status",
+        "narrative_markdown",
+        "controls",
+        "subsections"
+      ],
+      "properties": {
+        "section_number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rfc3647_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normative_status": {
+          "type": "string",
+          "enum": [
+            "STATED",
+            "NO_STIPULATION",
+            "NOT_APPLICABLE",
+            "DELEGATED_TO_CPS"
+          ]
+        },
+        "narrative_markdown": {
+          "type": "string"
+        },
+        "controls": {
+          "$ref": "#/$defs/statedControls"
+        },
+        "subsections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rfc3647Subsection"
+          }
+        },
+        "extracted_algorithms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "extracted_key_lengths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "extracted_validities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "extracted_fips_levels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "extracted_extensions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "compliance_badges": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "control_provenance": {
+          "$ref": "#/$defs/controlProvenance"
+        }
+      },
+      "if": {
+        "properties": {
+          "normative_status": {
+            "not": {
+              "const": "STATED"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "controls": {
+            "maxProperties": 0
+          }
+        },
+        "not": {
+          "required": [
+            "control_provenance"
+          ]
+        }
+      }
+    },
+    "rfc3647Subsection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "title",
+        "normative_status",
+        "narrative_markdown"
+      ],
+      "properties": {
+        "number": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normative_status": {
+          "type": "string",
+          "enum": [
+            "STATED",
+            "NO_STIPULATION",
+            "NOT_APPLICABLE",
+            "DELEGATED_TO_CPS"
+          ]
+        },
+        "narrative_markdown": {
+          "type": "string"
+        },
+        "applicable_oids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(([01]\\.([0-9]|[1-3][0-9]))|(2\\.(0|[1-9][0-9]*)))(\\.(0|[1-9][0-9]*))*$"
+          }
+        },
+        "applicable_target_types": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "RootCA",
+              "SubCA",
+              "Server",
+              "Client",
+              "CodeSigning",
+              "DocumentSigning",
+              "Email",
+              "OCSP",
+              "Timestamp",
+              "PIV",
+              "CrossCA",
+              "IoT",
+              "EndEntity"
+            ]
+          }
+        },
+        "controls": {
+          "$ref": "#/$defs/statedControls"
+        },
+        "control_provenance": {
+          "$ref": "#/$defs/controlProvenance"
+        }
+      },
+      "if": {
+        "properties": {
+          "normative_status": {
+            "not": {
+              "const": "STATED"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "controls": {
+            "maxProperties": 0
+          }
+        },
+        "not": {
+          "required": [
+            "control_provenance"
+          ]
+        }
+      }
+    },
+    "caNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ca_name",
+        "tier",
+        "issuer_ca_name",
+        "subject_dn",
+        "common_name",
+        "organization",
+        "country",
+        "key_algorithm",
+        "is_offline",
+        "is_pqc_ready"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "policy_oid"
+          ],
+          "not": {
+            "required": [
+              "policy_oids"
+            ]
+          }
+        },
+        {
+          "required": [
+            "policy_oids"
+          ],
+          "not": {
+            "required": [
+              "policy_oid"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "ca_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "Root",
+            "Policy",
+            "Intermediate",
+            "Issuing"
+          ]
+        },
+        "issuer_ca_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject_dn": {
+          "type": "string",
+          "minLength": 1
+        },
+        "common_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 1
+        },
+        "organizational_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "state_or_province": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locality": {
+          "type": "string",
+          "minLength": 1
+        },
+        "key_algorithm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "curve_or_parameter_set": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signature_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_validity_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "hsm_assurance": {
+          "type": "string",
+          "minLength": 1
+        },
+        "is_offline": {
+          "type": "boolean"
+        },
+        "is_pqc_ready": {
+          "type": "boolean"
+        },
+        "policy_oid": {
+          "type": "string",
+          "pattern": "^(([01]\\.([0-9]|[1-3][0-9]))|(2\\.(0|[1-9][0-9]*)))(\\.(0|[1-9][0-9]*))*$"
+        },
+        "policy_oids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(([01]\\.([0-9]|[1-3][0-9]))|(2\\.(0|[1-9][0-9]*)))(\\.(0|[1-9][0-9]*))*$"
+          }
+        }
+      }
+    },
+    "certificateProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile_name",
+        "target_type",
+        "issuing_ca_name",
+        "key_algorithm",
+        "validity_days",
+        "key_usages",
+        "extended_key_usages"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "policy_oid"
+          ],
+          "not": {
+            "required": [
+              "policy_oids"
+            ]
+          }
+        },
+        {
+          "required": [
+            "policy_oids"
+          ],
+          "not": {
+            "required": [
+              "policy_oid"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "profile_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_type": {
+          "type": "string",
+          "enum": [
+            "RootCA",
+            "SubCA",
+            "Server",
+            "Client",
+            "CodeSigning",
+            "DocumentSigning",
+            "Email",
+            "OCSP",
+            "Timestamp",
+            "PIV",
+            "CrossCA",
+            "IoT",
+            "EndEntity"
+          ]
+        },
+        "issuing_ca_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_oid": {
+          "type": "string",
+          "pattern": "^(([01]\\.([0-9]|[1-3][0-9]))|(2\\.(0|[1-9][0-9]*)))(\\.(0|[1-9][0-9]*))*$"
+        },
+        "policy_oids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(([01]\\.([0-9]|[1-3][0-9]))|(2\\.(0|[1-9][0-9]*)))(\\.(0|[1-9][0-9]*))*$"
+          }
+        },
+        "key_algorithm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bit_length": {
+          "type": "string",
+          "minLength": 1
+        },
+        "curve_or_parameter_set": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validity_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "key_usages": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "extended_key_usages": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "critical_extensions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(([01]\\.([0-9]|[1-3][0-9]))|(2\\.(0|[1-9][0-9]*)))(\\.(0|[1-9][0-9]*))*$"
+          }
+        },
+        "path_length_constraint": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "quorum": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "m",
+            "n"
+          ],
+          "properties": {
+            "m": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 255
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 255
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min_persons"
+          ],
+          "properties": {
+            "min_persons": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 255
+            }
+          }
+        }
+      ]
+    },
+    "fipsLevel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "standard",
+        "level"
+      ],
+      "properties": {
+        "standard": {
+          "type": "string",
+          "enum": [
+            "FIPS 140-2",
+            "FIPS 140-3"
+          ]
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        }
+      }
+    },
+    "fipsControl": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/fipsLevel"
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/fipsLevel"
+          }
+        }
+      ]
+    },
+    "algorithmSunset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "scope",
+        "not_after"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "ca",
+            "subscriber",
+            "pma",
+            "all"
+          ]
+        },
+        "not_after": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)Z$"
+        },
+        "replacement": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "statedControls": {
+      "type": "object",
+      "description": "Machine-verifiable controls from controls-registry.json version 1.1.0, the initial contents of the IANA JCP/JCPS Control Keys registry across all nine RFC 3647 sections. A missing key means the CP/CPS did not state it. Keys outside the registry MUST be collision-resistant reverse-DNS names or absolute RFC 3986 URIs (RFC 6648). An x- prefix is not conforming.",
+      "additionalProperties": false,
+      "properties": {
+        "applicable_certificate_uses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "server_auth",
+              "client_auth",
+              "code_signing",
+              "email_protection",
+              "time_stamping",
+              "ocsp_signing",
+              "document_signing",
+              "iot_device",
+              "piv_smartcard",
+              "ca_cross_certification"
+            ]
+          }
+        },
+        "prohibited_certificate_uses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "external_ra_delegation_allowed": {
+          "type": "boolean"
+        },
+        "repository_publication_frequency_hours": {
+          "type": "integer",
+          "minimum": 1,
+          "x-unit": "hours"
+        },
+        "repository_access_control": {
+          "type": "string",
+          "enum": [
+            "public",
+            "authenticated_relying_parties",
+            "mixed"
+          ]
+        },
+        "cabf_dcv_methods": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^3\\.2\\.2\\.[45]\\.[1-9][0-9]*(\\.[1-9][0-9]*)*$"
+          }
+        },
+        "multi_perspective_corroboration": {
+          "type": "boolean"
+        },
+        "subject_identity_proofing_methods": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "domain_control_automated",
+              "organization_registry_verification",
+              "in_person_attended",
+              "in_person_antecedent",
+              "remote_biometric_or_video",
+              "government_id_credential",
+              "enterprise_directory_binding",
+              "hardware_attestation"
+            ]
+          }
+        },
+        "organization_identity_validation_required": {
+          "type": "boolean"
+        },
+        "rekey_proof_of_possession_required": {
+          "type": "boolean"
+        },
+        "caa_identifying_domains": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "revocation_sla_hours": {
+          "type": "integer",
+          "minimum": 0,
+          "x-unit": "hours"
+        },
+        "certificate_suspension_allowed": {
+          "type": "boolean"
+        },
+        "crl_issuance_max_hours": {
+          "type": "integer",
+          "minimum": 1,
+          "x-unit": "hours"
+        },
+        "ocsp_update_max_hours": {
+          "type": "integer",
+          "minimum": 1,
+          "x-unit": "hours"
+        },
+        "key_compromise_reporting_sla_hours": {
+          "type": "integer",
+          "minimum": 0,
+          "x-unit": "hours"
+        },
+        "physical_access_quorum": {
+          "$ref": "#/$defs/quorum"
+        },
+        "trusted_role_quorum": {
+          "$ref": "#/$defs/quorum"
+        },
+        "background_checks_required": {
+          "type": "boolean"
+        },
+        "security_training_frequency": {
+          "type": "string",
+          "enum": [
+            "annual",
+            "semi-annual",
+            "quarterly",
+            "monthly",
+            "weekly",
+            "continuous"
+          ]
+        },
+        "audit_log_retention_days": {
+          "type": "integer",
+          "minimum": 1,
+          "x-unit": "days"
+        },
+        "vulnerability_scan_frequency": {
+          "type": "string",
+          "enum": [
+            "annual",
+            "semi-annual",
+            "quarterly",
+            "monthly",
+            "weekly",
+            "continuous"
+          ]
+        },
+        "records_archival_retention_years": {
+          "type": "integer",
+          "minimum": 1,
+          "x-unit": "years"
+        },
+        "disaster_recovery_rto_hours": {
+          "type": "integer",
+          "minimum": 1,
+          "x-unit": "hours"
+        },
+        "fips_140_level": {
+          "$ref": "#/$defs/fipsControl"
+        },
+        "key_ceremony_quorum_m_of_n": {
+          "$ref": "#/$defs/quorum"
+        },
+        "allowed_algorithms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "ca_allowed_algorithms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "subscriber_allowed_algorithms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "algorithm_sunset_dates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/algorithmSunset"
+          }
+        },
+        "pqc_algorithms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "private_key_escrow_allowed": {
+          "type": "boolean"
+        },
+        "ca_private_key_escrow_allowed": {
+          "type": "boolean"
+        },
+        "subscriber_private_key_escrow_allowed": {
+          "type": "boolean"
+        },
+        "supported_key_types": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "RSA",
+              "ECDSA",
+              "EdDSA",
+              "ECDH",
+              "XDH",
+              "ML-DSA",
+              "ML-KEM",
+              "SLH-DSA",
+              "PQ-COMPOSITE"
+            ]
+          }
+        },
+        "csprng_serial_entropy_min_bits": {
+          "type": "integer",
+          "minimum": 1,
+          "x-unit": "bits"
+        },
+        "root_ca_max_validity_days": {
+          "type": "integer",
+          "minimum": 1,
+          "x-unit": "days"
+        },
+        "subordinate_ca_max_validity_days": {
+          "type": "integer",
+          "minimum": 1,
+          "x-unit": "days"
+        },
+        "subscriber_max_validity_days": {
+          "type": "integer",
+          "minimum": 1,
+          "x-unit": "days"
+        },
+        "audit_schemes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "WebTrust for CAs",
+              "WebTrust SSL Baseline",
+              "WebTrust Network Security",
+              "WebTrust SSL Baseline with Network Security",
+              "WebTrust Extended Validation SSL",
+              "WebTrust Code Signing Baseline",
+              "WebTrust S/MIME",
+              "WebTrust Mark Certificates",
+              "ETSI EN 319 411-1",
+              "ETSI EN 319 411-2",
+              "eIDAS Qualified Trust Service Provider",
+              "ISO/IEC 27001",
+              "SOC 2 Type II",
+              "FPKI Annual Compliance Audit",
+              "National Root Authority Compliance Audit",
+              "Internal PMA Compliance Audit"
+            ]
+          }
+        },
+        "audit_frequency": {
+          "type": "string",
+          "enum": [
+            "annual",
+            "semi-annual",
+            "quarterly",
+            "monthly",
+            "weekly",
+            "continuous"
+          ]
+        },
+        "self_audit_sample_percent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "x-unit": "percent"
+        },
+        "audit_deficiency_remediation_sla_days": {
+          "type": "integer",
+          "minimum": 1,
+          "x-unit": "days"
+        },
+        "professional_liability_insurance_maintained": {
+          "type": "boolean"
+        },
+        "privacy_policy_uri": {
+          "type": "string",
+          "minLength": 1,
+          "format": "uri"
+        },
+        "policy_amendment_notice_days": {
+          "type": "integer",
+          "minimum": 0,
+          "x-unit": "days"
+        },
+        "governing_law_jurisdiction": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$"
+        }
+      },
+      "patternProperties": {
+        "^(?:(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9]+)(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+|(?:[A-WYZa-wyz][A-Za-z0-9+.-]*|[Xx]|[Xx][A-Za-z0-9+.][A-Za-z0-9+.-]*):[A-Za-z0-9._~:/?\\[\\]@!$&'()*+,;=%-]+)$": true
+      }
+    },
+    "controlProvenanceEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subsection",
+        "source_text"
+      ],
+      "properties": {
+        "subsection": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "controlProvenance": {
+      "type": "object",
+      "description": "Matched source for each stated control. Every key present in control_provenance MUST also be present in the sibling controls object.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(applicable_certificate_uses|prohibited_certificate_uses|external_ra_delegation_allowed|repository_publication_frequency_hours|repository_access_control|cabf_dcv_methods|multi_perspective_corroboration|subject_identity_proofing_methods|organization_identity_validation_required|rekey_proof_of_possession_required|caa_identifying_domains|revocation_sla_hours|certificate_suspension_allowed|crl_issuance_max_hours|ocsp_update_max_hours|key_compromise_reporting_sla_hours|physical_access_quorum|trusted_role_quorum|background_checks_required|security_training_frequency|audit_log_retention_days|vulnerability_scan_frequency|records_archival_retention_years|disaster_recovery_rto_hours|fips_140_level|key_ceremony_quorum_m_of_n|allowed_algorithms|ca_allowed_algorithms|subscriber_allowed_algorithms|algorithm_sunset_dates|pqc_algorithms|private_key_escrow_allowed|ca_private_key_escrow_allowed|subscriber_private_key_escrow_allowed|supported_key_types|csprng_serial_entropy_min_bits|root_ca_max_validity_days|subordinate_ca_max_validity_days|subscriber_max_validity_days|audit_schemes|audit_frequency|self_audit_sample_percent|audit_deficiency_remediation_sla_days|professional_liability_insurance_maintained|privacy_policy_uri|policy_amendment_notice_days|governing_law_jurisdiction|(?:(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9]+)(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+|(?:[A-WYZa-wyz][A-Za-z0-9+.-]*|[Xx]|[Xx][A-Za-z0-9+.][A-Za-z0-9+.-]*):[A-Za-z0-9._~:/?\\[\\]@!$&'()*+,;=%-]+))$": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/controlProvenanceEntry"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "pattern": "^1\\.0\\.(0|[1-9][0-9]*)$"
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "lineage_id"
+              ]
+            },
+            {
+              "required": [
+                "sequence"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "effective_date": {
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+          },
+          "supersedes": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "pattern": "^1\\.[1-9][0-9]*\\.(0|[1-9][0-9]*)$"
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "required": [
+          "lineage_id",
+          "sequence"
+        ],
+        "properties": {
+          "effective_date": {
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)Z$"
+          },
+          "supersedes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/predecessor"
+            }
+          },
+          "pma_signature": {
+            "properties": {
+              "signatures": {
+                "items": {
+                  "properties": {
+                    "header": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "jwk": {
+                          "$ref": "#/$defs/jwkPublic"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "pattern": "^1\\.([2-9]|[1-9][0-9]+)\\.(0|[1-9][0-9]*)$"
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "additionalProperties": true
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "governance_mode": {
+            "const": "STANDALONE_CP"
+          }
+        },
+        "required": [
+          "governance_mode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "document_type": {
+            "const": "CP"
+          },
+          "has_explicit_hierarchy": {
+            "const": false
+          },
+          "ca_hierarchy": {
+            "maxItems": 0
+          },
+          "certificate_profiles": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "has_explicit_hierarchy": {
+            "const": true
+          }
+        },
+        "required": [
+          "has_explicit_hierarchy"
+        ]
+      },
+      "then": {
+        "required": [
+          "ca_hierarchy"
+        ],
+        "properties": {
+          "ca_hierarchy": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

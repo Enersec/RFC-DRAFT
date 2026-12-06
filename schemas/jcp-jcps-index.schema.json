@@ -1,0 +1,471 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Enersec/RFC-DRAFT/main/schemas/jcp-jcps-index.schema.json",
+  "title": "JCP/JCPS Policy Index",
+  "description": "Signed currency index (application/pkix-cpcps-index+json, Schema 1.1.0+). Answers whether a newer JCP/JCPS revision exists; does not decide document validity.",
+  "type": "object",
+  "unevaluatedProperties": false,
+  "required": [
+    "media_type",
+    "schema_version",
+    "issuer_organization",
+    "sequence",
+    "this_update",
+    "next_update",
+    "grace_period_seconds",
+    "policies",
+    "archive",
+    "state_digest_sha256",
+    "index_signature"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1,
+      "format": "uri"
+    },
+    "media_type": {
+      "const": "application/pkix-cpcps-index+json"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1\\.([1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "description": "Schema 1.0.0 defines no policy index. 1.1.x enforces closed maps; 1.2+ accepts unknown root members for forward compatibility."
+    },
+    "issuer_organization": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonic index sequence keyed per (trust_anchor_id, canonical_index_uri). Lower sequence than already verified causes currency to be reported as unknown."
+    },
+    "this_update": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)Z$"
+    },
+    "next_update": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)Z$"
+    },
+    "grace_period_seconds": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "After next_update plus this many seconds, currency is unknown (not current)."
+    },
+    "policies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "policy_oid",
+          "lineage_id",
+          "document_id",
+          "state_digest_sha256",
+          "sequence"
+        ],
+        "properties": {
+          "policy_oid": {
+            "type": "string",
+            "pattern": "^(([01]\\.([0-9]|[1-3][0-9]))|(2\\.(0|[1-9][0-9]*)))(\\.(0|[1-9][0-9]*))*$"
+          },
+          "document_type": {
+            "type": "string",
+            "enum": [
+              "CP",
+              "CPS",
+              "COMBINED_CP_CPS"
+            ]
+          },
+          "governance_mode": {
+            "type": "string",
+            "enum": [
+              "UNIFIED_UMBRELLA",
+              "TIER_SPLIT_ROOT",
+              "TIER_SPLIT_ISSUING",
+              "STANDALONE_CP"
+            ]
+          },
+          "lineage_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state_digest_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "location": {
+            "type": "string",
+            "pattern": "^https://[A-Za-z0-9._~:/?\\[\\]@!$&'()*+,;=%-]+$",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "archive": {
+      "type": "array",
+      "description": "Transitive supersedes closure for the documents in policies. Every entry includes policy_oids, state_digest_sha256, effective_date, and version so a client can filter by policy OID and order archived revisions without fetching them.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "policy_oids",
+          "state_digest_sha256",
+          "effective_date",
+          "version"
+        ],
+        "properties": {
+          "policy_oids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^(([01]\\.([0-9]|[1-3][0-9]))|(2\\.(0|[1-9][0-9]*)))(\\.(0|[1-9][0-9]*))*$"
+            }
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lineage_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state_digest_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "effective_date": {
+            "type": "string",
+            "pattern": "^([0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])|[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)Z)$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": "string",
+            "pattern": "^https://[A-Za-z0-9._~:/?\\[\\]@!$&'()*+,;=%-]+$",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "state_digest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 over the RFC 8785 JCS of this object with state_digest_sha256 and index_signature removed."
+    },
+    "index_signature": {
+      "description": "Detached JWS envelope (typ pkix-cpcps-index+jws in protected header).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonicalization",
+        "signed_digest_sha256",
+        "signatures"
+      ],
+      "properties": {
+        "canonicalization": {
+          "const": "RFC8785-JCS"
+        },
+        "signed_digest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "signatures": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "protected",
+              "signature"
+            ],
+            "properties": {
+              "protected": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "header": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "jwk": {
+                    "$ref": "#/$defs/jwkPublic"
+                  }
+                }
+              },
+              "signature": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "timestamp_token": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9+/]+=*$"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "pattern": "^1\\.([2-9]|[1-9][0-9]+)\\.(0|[1-9][0-9]*)$"
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "additionalProperties": true
+      }
+    }
+  ],
+  "$defs": {
+    "jwkPublic": {
+      "description": "Public JSON Web Key parameters (RFC 7517 / RFC 7518 / RFC 8037 / RFC 9964). Closed per-kty maps exclude private key parameters (d, p, q, priv, k).",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kty",
+            "crv",
+            "x",
+            "y"
+          ],
+          "properties": {
+            "kty": {
+              "const": "EC"
+            },
+            "crv": {
+              "type": "string",
+              "enum": [
+                "P-256",
+                "P-384",
+                "P-521"
+              ]
+            },
+            "x": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "y": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "alg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "use": {
+              "type": "string",
+              "minLength": 1
+            },
+            "key_ops": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "x5c": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9+/]+=*$"
+              }
+            },
+            "x5t#S256": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kty",
+            "crv",
+            "x"
+          ],
+          "properties": {
+            "kty": {
+              "const": "OKP"
+            },
+            "crv": {
+              "type": "string",
+              "enum": [
+                "Ed25519",
+                "Ed448"
+              ]
+            },
+            "x": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "alg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "use": {
+              "type": "string",
+              "minLength": 1
+            },
+            "key_ops": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "x5c": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9+/]+=*$"
+              }
+            },
+            "x5t#S256": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kty",
+            "n",
+            "e"
+          ],
+          "properties": {
+            "kty": {
+              "const": "RSA"
+            },
+            "n": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "e": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "alg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "kid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "use": {
+              "type": "string",
+              "minLength": 1
+            },
+            "key_ops": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "x5c": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9+/]+=*$"
+              }
+            },
+            "x5t#S256": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kty",
+            "alg",
+            "pub"
+          ],
+          "properties": {
+            "kty": {
+              "const": "AKP"
+            },
+            "alg": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pub": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "kid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "use": {
+              "type": "string",
+              "minLength": 1
+            },
+            "key_ops": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

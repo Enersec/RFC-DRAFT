@@ -1,0 +1,2401 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Enersec/RFC-DRAFT/main/schemas/jcp-jcps.schema.json",
+  "schema_version": "1.0.0",
+  "media_type": "application/pkix-cpcps+json",
+  "document_id": "cps-abe7e04ffdd3",
+  "document_type": "COMBINED_CP_CPS",
+  "governance_mode": "UNIFIED_UMBRELLA",
+  "title": "Google Trust Services Certificate Policy and Certification Practice Statement",
+  "version": "6.10",
+  "effective_date": "2026-10-02",
+  "state_digest_sha256": "225b5ee38b59dca899aa8298a0776d0e8f852d8b0daa59743548f01de4de356c",
+  "issuer_organization": {
+    "legal_name": "Google Trust Services LLC",
+    "common_name": "Google Trust Services LLC",
+    "organizational_unit": "Google Trust Services",
+    "country": "US",
+    "state_or_province": "California",
+    "locality": "Mountain View",
+    "postal_address": "1600 Amphitheatre Parkway, Mountain View, CA 94043, USA",
+    "problem_reporting_uri": "https://pki.goog/contact/"
+  },
+  "policy_oids": [
+    "2.23.140.1.2.1",
+    "1.3.6.1.4.1.11129.2.5.3",
+    "1.3.6.1.4.1.11129.2.5.3.1"
+  ],
+  "parent_cp_oids": [],
+  "delegated_cps_refs": [],
+  "repository_endpoints": {
+    "cp_cps_repository_uri": "https://pki.goog/repository/",
+    "crl_distribution_points": [
+      "http://crl.pki.goog/gtsr1/gtsr1.crl"
+    ],
+    "ocsp_responder_uris": [
+      "http://ocsp.pki.goog/gtsr1"
+    ],
+    "ca_issuers_aia_uris": [
+      "http://pki.goog/repo/certs/gtsr1.der"
+    ]
+  },
+  "has_explicit_hierarchy": true,
+  "ca_hierarchy": [
+    {
+      "ca_name": "GTS Root R1",
+      "tier": "Root",
+      "issuer_ca_name": "GTS Root R1",
+      "subject_dn": "CN=GTS Root R1, O=Google Trust Services LLC, C=US",
+      "common_name": "GTS Root R1",
+      "organization": "Google Trust Services LLC",
+      "organizational_unit": "Google Trust Services",
+      "country": "US",
+      "state_or_province": "California",
+      "locality": "Mountain View",
+      "key_algorithm": "RSA-4096",
+      "signature_hash": "SHA-384",
+      "max_validity_days": 9132,
+      "hsm_assurance": "FIPS 140-2 Level 3",
+      "is_offline": false,
+      "is_pqc_ready": false,
+      "policy_oid": "2.23.140.1.2.1"
+    },
+    {
+      "ca_name": "GTS Root R2",
+      "tier": "Root",
+      "issuer_ca_name": "GTS Root R2",
+      "subject_dn": "CN=GTS Root R2, O=Google Trust Services LLC, C=US",
+      "common_name": "GTS Root R2",
+      "organization": "Google Trust Services LLC",
+      "organizational_unit": "Google Trust Services",
+      "country": "US",
+      "state_or_province": "California",
+      "locality": "Mountain View",
+      "key_algorithm": "RSA-4096",
+      "signature_hash": "SHA-384",
+      "max_validity_days": 9132,
+      "hsm_assurance": "FIPS 140-2 Level 3",
+      "is_offline": false,
+      "is_pqc_ready": false,
+      "policy_oid": "2.23.140.1.2.1"
+    },
+    {
+      "ca_name": "GTS Root R3",
+      "tier": "Root",
+      "issuer_ca_name": "GTS Root R3",
+      "subject_dn": "CN=GTS Root R3, O=Google Trust Services LLC, C=US",
+      "common_name": "GTS Root R3",
+      "organization": "Google Trust Services LLC",
+      "organizational_unit": "Google Trust Services",
+      "country": "US",
+      "state_or_province": "California",
+      "locality": "Mountain View",
+      "key_algorithm": "ECDSA P-384",
+      "signature_hash": "SHA-384",
+      "max_validity_days": 9132,
+      "hsm_assurance": "FIPS 140-2 Level 3",
+      "is_offline": false,
+      "is_pqc_ready": false,
+      "policy_oid": "2.23.140.1.2.1"
+    },
+    {
+      "ca_name": "GTS Root R4",
+      "tier": "Root",
+      "issuer_ca_name": "GTS Root R4",
+      "subject_dn": "CN=GTS Root R4, O=Google Trust Services LLC, C=US",
+      "common_name": "GTS Root R4",
+      "organization": "Google Trust Services LLC",
+      "organizational_unit": "Google Trust Services",
+      "country": "US",
+      "state_or_province": "California",
+      "locality": "Mountain View",
+      "key_algorithm": "ECDSA P-384",
+      "signature_hash": "SHA-384",
+      "max_validity_days": 9132,
+      "hsm_assurance": "FIPS 140-2 Level 3",
+      "is_offline": false,
+      "is_pqc_ready": false,
+      "policy_oid": "2.23.140.1.2.1"
+    },
+    {
+      "ca_name": "GTS TLS Subordinate CA (WR1)",
+      "tier": "Intermediate",
+      "issuer_ca_name": "GTS Root R1",
+      "subject_dn": "CN=WR1, O=Google Trust Services, C=US",
+      "common_name": "WR1",
+      "organization": "Google Trust Services",
+      "organizational_unit": "Google Trust Services TLS Issuing CA",
+      "country": "US",
+      "state_or_province": "California",
+      "locality": "Mountain View",
+      "key_algorithm": "RSA-2048",
+      "signature_hash": "SHA-256",
+      "hsm_assurance": "FIPS 140-2 Level 3",
+      "is_offline": false,
+      "is_pqc_ready": false,
+      "policy_oid": "2.23.140.1.2.1"
+    },
+    {
+      "ca_name": "GTS TLS Subordinate CA (WE1)",
+      "tier": "Intermediate",
+      "issuer_ca_name": "GTS Root R3",
+      "subject_dn": "CN=WE1, O=Google Trust Services, C=US",
+      "common_name": "WE1",
+      "organization": "Google Trust Services",
+      "organizational_unit": "Google Trust Services TLS Issuing CA",
+      "country": "US",
+      "state_or_province": "California",
+      "locality": "Mountain View",
+      "key_algorithm": "ECDSA P-256",
+      "signature_hash": "SHA-256",
+      "hsm_assurance": "FIPS 140-2 Level 3",
+      "is_offline": false,
+      "is_pqc_ready": false,
+      "policy_oid": "2.23.140.1.2.1"
+    }
+  ],
+  "certificate_profiles": [
+    {
+      "profile_name": "Google Trust Services TLS Subscriber Certificate Profile",
+      "target_type": "Server",
+      "issuing_ca_name": "GTS TLS Subordinate CA (WR1)",
+      "policy_oid": "2.23.140.1.2.1",
+      "key_algorithm": "ECDSA P-256",
+      "bit_length": "P-256",
+      "validity_days": 93,
+      "key_usages": [
+        "DigitalSignature"
+      ],
+      "extended_key_usages": [
+        "ServerAuth",
+        "ClientAuth"
+      ]
+    }
+  ],
+  "sections": {
+    "1": {
+      "section_number": 1,
+      "title": "INTRODUCTION",
+      "rfc3647_reference": "RFC 3647 \u00a74.1",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {},
+      "subsections": [
+        {
+          "number": "1.1",
+          "title": "Overview",
+          "normative_status": "STATED",
+          "narrative_markdown": "This document is the combined Certificate Policy and Certification Practice\nStatement for TLS server Certificates (\"CP/CPS\") of Google Trust Services\n(\"GTS\") for the GTS Public Key Infrastructure (\"GTS PKI\"). It defines a set of\nbusiness, technical and legal requirements for the issuance and management of\npublicly-trusted Certificates within the GTS PKI. In addition, it describes the\npractices GTS has adopted to meet these requirements.\nThe GTS PKI has been established to enable reliable and secure identity\nverification, and to facilitate the preservation of confidentiality and\nintegrity of data in electronic transactions. GTS PKI services include, but are\nnot limited to, approving, issuing, managing, using, revoking and renewing\npublicly-trusted Certificates in a manner consistent with this CP/CPS. The\ncertificates are issued by or on behalf of Google Trust Services Europe Ltd for\nSubscribers in the EU and by Google Trust Services LLC for all other\nSubscribers.\nGTS conforms to the latest version of the following:\n\u2022 CA/Browser Forum (CABF) Baseline Requirements for the Issuance and\nManagement of Publicly-Trusted TLS Server Certificates (BR)\n\u2022 CA/Browser Forum (CABF) Network and Certificate System Security Requirements\n(NSR)\n\u2022 Common CA Database (CCADB) Policy\n\u2022 Apple Root Program Policy\n\u2022 Chrome Root Program Policy\n\u2022 Microsoft Root Program Requirements\n\u2022 Mozilla Root Store Policy\nIn the event of any inconsistency between the requirements in this CP/CPS and\nthe requirements in the documents listed above, the requirements of those\ndocuments take precedence.\nGTS requires its affiliated entities, Applicants, Subscribers, and Relying\nParties who are involved in issuing and managing digital Certificate within the\nGTS PKI hierarchy to adhere to this CP/CPS. Other important documents that\naccompany this CP/CPS include the associated Subscriber and Relying Party\nAgreements. Further information related to the policies and issuance practices\nof GTS can be found at https://pki.goog/.\nThis CP/CPS is structured in accordance with the Internet Engineering Task Force\n(IETF) standard RFC 3647.\nThis CP/CPS is licensed under the Creative Commons Attribution 4.0 International\nLicense. To view a copy of this license, visit\nhttps://creativecommons.org/licenses/by/4.0/ or send a letter to Creative\nCommons, PO Box 1866, Mountain View, CA 94042, USA."
+        },
+        {
+          "number": "1.2",
+          "title": "Document name and identification",
+          "normative_status": "STATED",
+          "narrative_markdown": "This document is the GTS CP/CPS for publicly trusted Certificates. It has been\napproved for publication by the GTS Policy Authority.\nThe OID arc for Google Trust Services is {iso(1) iso-identified-organization(3)\ndod(6) internet(1) private(4) enterprise(1) google(11129) 2(2) 5(5) 3(3)}\n(1.3.6.1.4.1.11129.2.5.3). See section 7.1.6 for a list of Certificate Policy\nobject identifiers used by GTS.\nSee Appendix B for a list of revisions to this document."
+        },
+        {
+          "number": "1.3",
+          "title": "PKI participants",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "1.3.1",
+          "title": "Certification authorities",
+          "normative_status": "STATED",
+          "narrative_markdown": "See definition of \"Certification Authority\" in Appendix A Definitions.\nAll certificates in the GTS PKI are issued by GTS.\nThis CP/CPS applies to all Certificates issued and signed by the following CAs\nhereinafter referred to as \"GTS CAs\".\n### Root CAs\n\u2022\nGTS Root R1 (original)\nKey: RSA 4096\nSerial#: 6e:47:a9:c5:4b:47:0c:0d:ec:33:d0:89:b9:1c:f4:e1\nSHA256 Fingerprint:\n2a:57:54:71:e3:13:40:bc:21:58:1c:bd:2c:f1:3e:15:84:63:20:3e:ce:94:bc:f9:d3:cc:19:6b:f0:9a:54:72\nValid until: Jun 22, 2036\n\u2022\nGTS Root R1 (with digitalSignature)\nKey: RSA 4096\nSerial#: 02:03:e5:93:6f:31:b0:13:49:88:6b:a2:17\nSHA256 Fingerprint:\nd9:47:43:2a:bd:e7:b7:fa:90:fc:2e:6b:59:10:1b:12:80:e0:e1:c7:e4:e4:0f:a3:c6:88:7f:ff:57:a7:f4:cf\nValid until: Jun 22, 2036\n\u2022\nGTS Root R2 (original)\nKey: RSA 4096\nSerial#: 6e:47:a9:c6:5a:b3:e7:20:c5:30:9a:3f:68:52:f2:6f\nSHA256 Fingerprint:\nc4:5d:7b:b0:8e:6d:67:e6:2e:42:35:11:0b:56:4e:5f:78:fd:92:ef:05:8c:84:0a:ea:4e:64:55:d7:58:5c:60\nValid until: Jun 22, 2036\n\u2022\nGTS Root R2 (with digitalSignature)\nKey: RSA 4096\nSerial#: 02:03:e5:ae:c5:8d:04:25:1a:ab:11:25:aa\nSHA256 Fingerprint:\n8d:25:cd:97:22:9d:bf:70:35:6b:da:4e:b3:cc:73:40:31:e2:4c:f0:0f:af:cf:d3:2d:c7:6e:b5:84:1c:7e:a8\nValid until: Jun 22, 2036\n\u2022\nGTS Root R3 (original)\nKey: ECC 384\nSerial#: 6e:47:a9:c7:6c:a9:73:24:40:89:0f:03:55:dd:8d:1d\nSHA256 Fingerprint:\n15:d5:b8:77:46:19:ea:7d:54:ce:1c:a6:d0:b0:c4:03:e0:37:a9:17:f1:31:e8:a0:4e:1e:6b:7a:71:ba:bc:e5\nValid until: Jun 22, 2036\n\u2022\nGTS Root R3 (with digitalSignature)\nKey: ECC 384\nSerial#: 02:03:e5:b8:82:eb:20:f8:25:27:6d:3d:66\nSHA256 Fingerprint:\n34:d8:a7:3e:e2:08:d9:bc:db:0d:95:65:20:93:4b:4e:40:e6:94:82:59:6e:8b:6f:73:c8:42:6b:01:0a:6f:48\nValid until: Jun 22, 2036\n\u2022\nGTS Root R4 (original)\nKey: ECC 384\nSerial#: 6e:47:a9:c8:8b:94:b6:e8:bb:3b:2a:d8:a2:b2:c1:99\nSHA256 Fingerprint:\n71:cc:a5:39:1f:9e:79:4b:04:80:25:30:b3:63:e1:21:da:8a:30:43:bb:26:66:2f:ea:4d:ca:7f:c9:51:a4:bd\nValid until: Jun 22, 2036\n\u2022\nGTS Root R4 (with digitalSignature)\nKey: ECC 384\nSerial#: 02:03:e5:c0:68:ef:63:1a:9c:72:90:50:52\nSHA256 Fingerprint:\n34:9d:fa:40:58:c5:e2:63:12:3b:39:8a:e7:95:57:3c:4e:13:13:c8:3f:e6:8f:93:55:6c:d5:e8:03:1b:3c:7d\nValid until: Jun 22, 2036\n\u2022\nGlobalSign R4 (original)\nKey: ECC 256\nSerial#: 2a:38:a4:1c:96:0a:04:de:42:b2:28:a5:0b:e8:34:98:02\nSHA256 Fingerprint:\nbe:c9:49:11:c2:95:56:76:db:6c:0a:55:09:86:d7:6e:3b:a0:05:66:7c:44:2c:97:62:b4:fb:b7:73:de:22:8c\nValid until: Jan 19, 2038\n\u2022\nGlobalSign R4 (with digitalSignature)\nKey: ECC 256\nSerial#: 02:03:e5:7e:f5:3f:93:fd:a5:09:21:b2:a6\nSHA256 Fingerprint:\nb0:85:d7:0b:96:4f:19:1a:73:e4:af:0d:54:ae:7a:0e:07:aa:fd:af:9b:71:dd:08:62:13:8a:b7:32:5a:24:a2\nValid until: Jan 19, 2038\nPrior to August 11, 2016, GTS Root R1, GTS Root R2, GTS Root R3, GTS Root R4,\nand GlobalSign R2 and R4 were operated by GMO GlobalSign, Inc. according to GMO\nGlobalSign, Inc.'s Certificate Policy and Certification Practice Statement.\nBetween August 11, 2016 and December 8, 2016, Google Inc. operated these Roots\naccording to Google Inc.'s Certification Practice Statement. As of December 9,\n2016, Google Trust Services LLC operates these Roots under this CP/CPS.\nThe CA Certificates of the above listed CAs can be retrieved at\nhttps://pki.goog/repository/.\n### Cross-signed Root CAs\n\u2022\nGTS Root R1\nKey: RSA 4096\nSerial#: 77:bd:0d:6c:db:36:f9:1a:ea:21:0f:c4:f0:58:d3:0d\nSHA256 Fingerprint:\n3e:e0:27:8d:f7:1f:a3:c1:25:c4:cd:48:7f:01:d7:74:69:4e:6f:c5:7e:0c:d9:4c:24:ef:d7:69:13:39:18:e5\nValid until: Jan 28, 2028\n\u2022\nGTS Root R4\nKey: ECC 384\nSerial#: 7f:e5:30:bf:33:13:43:be:dd:82:16:10:49:3d:8a:1b\nSHA256 Fingerprint:\n76:b2:7b:80:a5:80:27:dc:3c:f1:da:68:da:c1:70:10:ed:93:99:7d:0b:60:3e:2f:ad:be:85:01:24:93:b5:a7\nValid until: Jan 28, 2028\nThe CA Certificates of the above listed CAs can be retrieved at\nhttps://pki.goog/repository/.\n### Intermediate CAs\n\u2022\nAE1\nKey: ECC 256\nSerial#: 7f:f4:e5:ce:36:a6:a1:fa:5e:e1:91:6c:08:d3:9b:7c\nSHA256 Fingerprint:\n81:2c:21:2e:9e:45:dc:50:05:c7:f4:74:11:18:3f:5f:b2:ff:1b:ae:e1:84:d3:35:4b:2e:93:d7:8c:28:01:64\nValid until: Feb 20, 2029\n\u2022\nWE1 (Issued by GTS Root R4)\nKey: ECC 256\nSerial#: 7f:f3:19:77:97:2c:22:4a:76:15:5d:13:b6:d6:85:e3\nSHA256 Fingerprint:\n1d:fc:16:05:fb:ad:35:8d:8b:c8:44:f7:6d:15:20:3f:ac:9c:a5:c1:a7:9f:d4:85:7f:fa:f2:86:4f:be:bf:96\nValid until: Feb 20, 2029\n\u2022\nWE1 (Issued by Globalsign R4)\nKey: ECC 256\nSerial#: 7f:f3:57:68:9b:c2:4e:30:2d:90:e1:8a:41:bd:0e:1f\nSHA256 Fingerprint:\na2:87:ff:ab:76:2c:c6:9a:26:d4:82:03:7e:df:70:1f:65:3c:e8:99:02:5c:62:a7:e5:cb:88:bb:9b:41:9c:bb\nValid until: Feb 20, 2029\n\u2022\nWE2 (Issued by GTS Root R4)\nKey: ECC 256\nSerial#: 7f:f3:2d:6b:40:9d:15:d5:96:5b:05:87:3a:7c:72:e0\nSHA256 Fingerprint:\n9c:3f:2f:d1:1c:57:d7:c6:49:ad:5a:09:32:c0:f0:d2:97:56:f6:a0:a1:c7:4c:43:e1:e8:9a:62:d6:4c:d3:20\nValid until: Feb 20, 2029\n\u2022\nWE2 (Issued by Globalsign R4)\nKey: ECC 256\nSerial#: 7f:f3:57:7f:f6:3c:7c:a3:7e:06:42:f8:c8:b8:62:90\nSHA256 Fingerprint:\n54:f8:ca:85:8b:cc:75:91:f2:8d:8d:c3:77:2e:9b:c5:81:71:7f:3a:23:a2:88:bf:d4:05:93:9c:36:20:8d:e5\nValid until: Feb 20, 2029\n\u2022\nWE3 (Issued by GTS Root R4)\nKey: ECC 256\nSerial#: 7f:f3:2d:6d:bd:5e:dd:54:ca:4e:4b:67:95:72:91:43\nSHA256 Fingerprint:\n9f:81:9a:4c:87:6e:12:dc:84:e6:fe:0e:37:c1:a6:9b:13:70:94:b4:53:fa:98:44:93:98:f4:b7:1f:4d:00:92\nValid until: Feb 20, 2029\n\u2022\nWE3 (Issued by Globalsign R4)\nKey: ECC 256\nSerial#: 7f:f3:57:91:0f:07:e1:92:9f:3d:00:84:ae:f1:98:c7\nSHA256 Fingerprint:\n54:c6:60:da:29:d7:5f:c8:1f:07:ad:6d:c8:bb:7a:ee:22:58:e0:71:e8:b1:07:75:44:fa:56:22:ff:44:c9:9d\nValid until: Feb 20, 2029\n\u2022\nWE4 (Issued by GTS Root R4)\nKey: ECC 256\nSerial#: 7f:f3:2d:70:bb:d1:a7:30:9b:57:32:50:0a:c9:9a:ae\nSHA256 Fingerprint:\nd0:c9:7e:56:c7:b0:ba:81:2d:94:4a:d7:71:f7:79:9b:5d:41:44:a2:32:7a:4e:41:65:54:f7:ee:2a:a0:ae:ae\nValid until: Feb 20, 2029\n\u2022\nWE4 (Issued by Globalsign R4)\nKey: ECC 256\nSerial#: 7f:f3:57:a2:dc:fa:89:35:b3:23:62:f6:15:23:b3:a7\nSHA256 Fingerprint:\n9d:5e:86:90:6a:16:80:a8:6b:e2:78:cf:76:e3:d2:b6:2b:77:51:86:10:14:61:d3:03:ce:e9:10:d9:4c:e1:3a\nValid until: Feb 20, 2029\n\u2022\nWE5\nKey: ECC 256\nSerial#: 7f:f4:e5:cb:ec:d9:81:f2:ad:fa:08:91:3c:ef:ab:14\nSHA256 Fingerprint:\n84:74:09:e6:35:26:f1:62:75:3a:c4:9f:75:21:8e:fa:af:a7:d5:c9:4a:de:90:95:ce:72:e7:f6:b6:e3:ac:99\nValid until: Feb 20, 2029\n\u2022\nWR1\nKey: RSA 2048\nSerial#: 7f:d9:e2:c2:d2:04:8a:04:74:b6:27:a2:6d:08:68:a7\nSHA256 Fingerprint:\nb1:0b:6f:00:e6:09:50:9e:87:00:f6:d3:46:87:a2:bf:ce:38:ea:05:a8:fd:f1:cd:c4:0c:3a:2a:0d:0d:0e:45\nValid until: Feb 20, 2029\n\u2022\nWR2\nKey: RSA 2048\nSerial#: 7f:f0:05:a0:7c:4c:de:d1:00:ad:9d:66:a5:10:7b:98\nSHA256 Fingerprint:\ne6:fe:22:bf:45:e4:f0:d3:b8:5c:59:e0:2c:0f:49:54:18:e1:eb:8d:32:10:f7:88:d4:8c:d5:e1:cb:54:7c:d4\nValid until: Feb 20, 2029\n\u2022\nWR3\nKey: RSA 2048\nSerial#: 7f:f0:05:a9:15:68:d6:3a:bc:22:86:16:84:aa:4b:5a\nSHA256 Fingerprint:\n2f:e3:57:db:13:75:1f:f9:16:0e:87:35:49:75:b3:40:74:98:f4:1c:9b:d1:6a:48:65:78:66:e6:e5:a9:b4:c7\nValid until: Feb 20, 2029\n\u2022\nWR4\nKey: RSA 2048\nSerial#: 7f:f0:05:b4:da:75:b8:6a:5a:c6:1f:e4:30:77:13:cd\nSHA256 Fingerprint:\ndc:94:16:c2:f8:55:12:6d:6d:e9:77:67:75:38:f2:f9:67:ff:49:98:e9:0d:fa:43:5a:17:21:9b:e0:77:fc:06\nValid until: Feb 20, 2029\n\u2022\nWR5\nKey: RSA 2048\nSerial#: 7f:f4:e5:c9:14:96:b0:f2:a1:89:05:ed:50:1e:62:a3\nSHA256 Fingerprint:\nae:0f:c8:52:28:0f:1b:87:ce:da:f7:3c:fb:84:cf:10:6e:fe:c8:8e:82:94:25:3a:f3:52:ed:40:34:46:0d:7b\nValid until: Feb 20, 2029\nThe CA Certificates of the above listed CAs can be retrieved at\nhttps://pki.goog/repository/.\n### Externally Operated Subordinate CAs\nThe following (only non-revoked and non-expired) externally operated subordinate\nCAs have a GTS CA listed as the issuer of their CA Certificate.\n\u2022 None\n### Private CAs, not disclosed to Root Programs\n\u2022\nGTS LTSR\nKey: ECC 256\nSerial#: 01:f0:f7:9d:59:dd:6e:50:f7:42:73:71:50\nSHA256 Fingerprint:\n0a:76:f5:0a:e4:7b:05:d9:a8:59:54:a1:de:9b:c0:b9:36:bc:d2:12:91:1b:cb:fa:65:00:30:07:2d:17:d9:46\nValid until: Nov 01, 2042\n\u2022\nGTS LTSX\nKey: ECC 256\nSerial#: 01:f4:0a:99:c9:b7:a8:55:70:4f:4f:b7:9d\nSHA256 Fingerprint:\n35:47:74:27:62:e6:44:74:71:0b:df:d1:49:95:dc:8a:3f:68:18:ba:7f:18:4e:93:75:9c:c7:e3:50:8f:be:15\nValid until: Apr 01, 2029\n\u2022\nLTS32\nKey: ECC 256\nSerial#: 7f:da:0c:03:0c:f3:55:04:0f:25:52:cd:c6:64:25:6c\nSHA256 Fingerprint:\ndd:d7:0c:49:a4:12:9e:b1:4f:1c:17:64:8d:ed:ca:d5:e3:14:3a:9f:a9:f7:b4:6f:b2:3e:68:d1:67:af:81:e6\nValid until: Dec 31, 2032"
+        },
+        {
+          "number": "1.3.2",
+          "title": "Registration authorities",
+          "normative_status": "STATED",
+          "narrative_markdown": "See definition of \"Registration Authority\" in Appendix A Definitions.\nAll RA functions for the GTS CAs listed in this CP/CPS are performed by GTS or\nare within the scope of GTS's WebTrust audit."
+        },
+        {
+          "number": "1.3.3",
+          "title": "Subscribers",
+          "normative_status": "STATED",
+          "narrative_markdown": "See definition of \"Subscriber\" in Appendix A Definitions.\nAll Subscribers are required to enter into the Subscriber Agreement available in\nthe repository at https://pki.goog/repository."
+        },
+        {
+          "number": "1.3.4",
+          "title": "Relying parties",
+          "normative_status": "STATED",
+          "narrative_markdown": "See definition of \"Relying Party\" in Appendix A Definitions."
+        },
+        {
+          "number": "1.3.5",
+          "title": "Other participants",
+          "normative_status": "STATED",
+          "narrative_markdown": "Third-party CAs who cross-sign root or subordinate CAs for the GTS PKI."
+        },
+        {
+          "number": "1.4",
+          "title": "Certificate usage",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "1.4.1",
+          "title": "Appropriate certificate uses",
+          "normative_status": "STATED",
+          "narrative_markdown": "Appropriate Certificate uses under this CP/CPS are all uses for the purpose of\nauthentication using digital signatures, encryption and access control which are\nconsistent with the key usage extension fields of the respective Certificate and\nare not in violation of this CP/CPS, applicable law, or any agreement made\nbetween the Subscriber and GTS."
+        },
+        {
+          "number": "1.4.2",
+          "title": "Prohibited certificate uses",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificates are not proof of the trustworthiness or honesty of the Subscriber\nnor do they indicate the Subscriber's compliance with any law. By issuing a\ncertificate GTS merely confirms that it has used reasonable means to verify the\ninformation in the certificate before it was issued.\nCertificates issued under this CP/CPS are not intended and may not be used for\nany application requiring fail-safe performance such as (a) the operation of\nnuclear power facilities, (b) air traffic control systems, (c) aircraft\nnavigation systems, (d) weapons control systems, or (e) any other system whose\nfailure could lead to injury, death or environmental damage.\nGTS Certificates may not be used for man-in-the middle purposes or where their\nusage is prohibited by law."
+        },
+        {
+          "number": "1.5",
+          "title": "Policy administration",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "1.5.1",
+          "title": "Organization administering the document",
+          "normative_status": "STATED",
+          "narrative_markdown": "The GTS CA Policy Authority is responsible for the drafting, maintenance, and\ninterpretation of this CP/CPS."
+        },
+        {
+          "number": "1.5.2",
+          "title": "Contact person",
+          "normative_status": "STATED",
+          "narrative_markdown": "Google Trust Services LLC\n1600 Amphitheatre Parkway\nMountain View, CA 94043\nUSA\nGoogle Trust Services Europe Ltd\n70 SIR JOHN ROGERSON'S QUAY\nDUBLIN, D02R296\nIreland\nSubscribers, Relying Parties, Application Software Suppliers, and other third\nparties may contact us concerning service outages, security issues or any other\nmatter related to Certificates by using the contact form at\nhttps://pki.goog/contact/.\nCertificate Problem Reports and other requests for Certificate revocation e.g.\ndue to suspected Private Key compromises, Certificate misuse, or other types of\nfraud, compromise, misuse or inappropriate conduct must be submitted following\nthe process and instructions described in Section 4.9.3 of this CP/CPS."
+        },
+        {
+          "number": "1.5.3",
+          "title": "Person determining CP/CPS suitability for the policy",
+          "normative_status": "STATED",
+          "narrative_markdown": "The GTS CA Policy Authority determines the suitability and applicability of this\nCP/CPS."
+        },
+        {
+          "number": "1.5.4",
+          "title": "CP/CPS approval procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS may modify this CP/CPS at any time by posting a revised version in the\nRepository (https://pki.goog/repository/). New CP/CPS versions are approved by\nthe GTS CA Policy Authority and become effective upon posting."
+        },
+        {
+          "number": "1.6",
+          "title": "Definitions and acronyms",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "1.6.1",
+          "title": "Definitions",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Appendix A."
+        },
+        {
+          "number": "1.6.2",
+          "title": "Acronyms",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Appendix A."
+        },
+        {
+          "number": "1.6.3",
+          "title": "References",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Appendix A."
+        },
+        {
+          "number": "1.6.4",
+          "title": "Conventions",
+          "normative_status": "STATED",
+          "narrative_markdown": "By convention, this CP/CPS omits time and timezones when listing effective\nrequirements such as dates. Except when explicitly specified, the associated\ntime with a date shall be 00:00:00 UTC."
+        }
+      ],
+      "extracted_algorithms": [
+        "RSA-4096",
+        "RSA-2048"
+      ],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "2": {
+      "section_number": 2,
+      "title": "PUBLICATION AND REPOSITORY RESPONSIBILITIES",
+      "rfc3647_reference": "RFC 3647 \u00a74.2",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {},
+      "subsections": [
+        {
+          "number": "2.1",
+          "title": "Repositories",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS maintains a Repository on its website at https://pki.goog/repository/\nwhich comprises:\n\u2022 Its publicly trusted Root Certificates, non-constrained Subordinate CA\nCertificates and cross-certified CA Certificates.\n\u2022 Current and past versions of its CP/CPS, Subscriber Agreements, and Relying\nParty Agreements.\nGTS CA Certificates and Subscriber Certificates contain URLs to locations where\nCertificate-related information is published.\nWhen applicable, GTS makes the CRLs and OCSP services for its CAs publicly\navailable online and reachable 24 hours a day, 7 days a week. Revocation\nservices are designed to minimize downtime. CRLs signed by intermediate CAs are\nprovided in a partitioned format."
+        },
+        {
+          "number": "2.2",
+          "title": "Publication of information",
+          "normative_status": "STATED",
+          "narrative_markdown": "This CP/CPS is available in the repository at https://pki.goog/repository.\nWeb pages for Application Software Suppliers to test their software with\nSubscriber Certificates that chain up to each publicly trusted Root Certificate\nare listed at https://pki.goog/repository/."
+        },
+        {
+          "number": "2.3",
+          "title": "Time or frequency of publication",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA Certificates are published as soon as possible prior to their usage for\nissuing to Subscribers. This typically means within seven (7) days of creation.\nUpdates to this CP/CPS, the Subscriber Agreement and the Relying Party Agreement\nlocated at https://pki.goog/repository/ are published as soon as possible.\nThis typically means within seven (7) days of receipt or approval. GTS reviews\nand updates this CP/CPS at least once every 365 days.\nCRLs are published in accordance with Section 4.9.7. OCSP response updates are\npublished in accordance with Section 4.9.9."
+        },
+        {
+          "number": "2.4",
+          "title": "Access controls on repositories",
+          "normative_status": "STATED",
+          "narrative_markdown": "The Repository is publicly available. GTS operates physical and logical security\ncontrols to protect the Repository from unauthorized modification or deletion."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "3": {
+      "section_number": 3,
+      "title": "IDENTIFICATION AND AUTHENTICATION",
+      "rfc3647_reference": "RFC 3647 \u00a74.3",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "cabf_dcv_methods": [
+          "3.2.2.4.7",
+          "3.2.2.4.19",
+          "3.2.2.4.20",
+          "3.2.2.4.21",
+          "3.2.2.4.22",
+          "3.2.2.5.3",
+          "3.2.2.5.6",
+          "3.2.2.5.7",
+          "3.2.2.5.8"
+        ]
+      },
+      "control_provenance": {
+        "cabf_dcv_methods": [
+          {
+            "subsection": "3.2.2",
+            "source_text": "idation: \u2022 For each domain at least one of the following: \u2022 3.2.2.4.7 DNS Change \u2022 3.2.2.4.19 Agreed-Upon Change to Website - ACME \u2022 3.2.2.4.20 TLS U"
+          },
+          {
+            "subsection": "3.2.2",
+            "source_text": "ain at least one of the following: \u2022 3.2.2.4.7 DNS Change \u2022 3.2.2.4.19 Agreed-Upon Change to Website - ACME \u2022 3.2.2.4.20 TLS Using ALPN \u2022 3.2.2.4.21 D"
+          },
+          {
+            "subsection": "3.2.2",
+            "source_text": "Change \u2022 3.2.2.4.19 Agreed-Upon Change to Website - ACME \u2022 3.2.2.4.20 TLS Using ALPN \u2022 3.2.2.4.21 DNS Labeled with Account ID - ACME \u2022 3.2.2.4.22 DNS"
+          },
+          {
+            "subsection": "3.2.2",
+            "source_text": "Upon Change to Website - ACME \u2022 3.2.2.4.20 TLS Using ALPN \u2022 3.2.2.4.21 DNS Labeled with Account ID - ACME \u2022 3.2.2.4.22 DNS TXT Record with Persistent"
+          },
+          {
+            "subsection": "3.2.2",
+            "source_text": "sing ALPN \u2022 3.2.2.4.21 DNS Labeled with Account ID - ACME \u2022 3.2.2.4.22 DNS TXT Record with Persistent Value \u2022 For each IP at least one of the followin"
+          },
+          {
+            "subsection": "3.2.2",
+            "source_text": "istent Value \u2022 For each IP at least one of the following: \u2022 3.2.2.5.3 Reverse Address Lookup \u2022 3.2.2.5.6 ACME http-01 method for IP Addresses \u2022 3.2.2"
+          },
+          {
+            "subsection": "3.2.2",
+            "source_text": "one of the following: \u2022 3.2.2.5.3 Reverse Address Lookup \u2022 3.2.2.5.6 ACME http-01 method for IP Addresses \u2022 3.2.2.5.7 ACME tls-alpn-01 method for IP"
+          },
+          {
+            "subsection": "3.2.2",
+            "source_text": "s Lookup \u2022 3.2.2.5.6 ACME http-01 method for IP Addresses \u2022 3.2.2.5.7 ACME tls-alpn-01 method for IP Addresses \u2022 3.2.2.5.8 DNS TXT Record with Persis"
+          },
+          {
+            "subsection": "3.2.2",
+            "source_text": "sses \u2022 3.2.2.5.7 ACME tls-alpn-01 method for IP Addresses \u2022 3.2.2.5.8 DNS TXT Record with Persistent Value in the Reverse Namespace In addition, GTS"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "3.1",
+          "title": "Naming",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "3.1.1",
+          "title": "Types of names",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 7.1 for the types of names which may appear in GTS Certificates."
+        },
+        {
+          "number": "3.1.2",
+          "title": "Need for names to be meaningful",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "3.1.3",
+          "title": "Anonymity or pseudonymity of subscribers",
+          "normative_status": "STATED",
+          "narrative_markdown": "Subscribers are not permitted to include pseudonyms in the subject information\nof their Certificate applications."
+        },
+        {
+          "number": "3.1.4",
+          "title": "Rules for interpreting various name forms",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS may issue Certificates for Internationalized Domain Names (IDNs). GTS may\nperform checks to detect the use of IDNs in homoglyph impersonation attacks.\nGTS does not make any assertions about the reliability or validity of website\ncontent."
+        },
+        {
+          "number": "3.1.5",
+          "title": "Uniqueness of names",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "3.1.6",
+          "title": "Recognition, authentication, and role of trademarks",
+          "normative_status": "STATED",
+          "narrative_markdown": "Applicants are prohibited from requesting certificates that contain content that\ninfringes on the intellectual property and commercial rights of others. GTS does\nnot determine whether Applicants have intellectual property rights in the name\nused in a Certificate Application nor does GTS resolve any dispute concerning\nthe ownership of a domain name or trademark. GTS may reject any Certificate\nApplication and revoke any Certificate because of such a dispute."
+        },
+        {
+          "number": "3.2",
+          "title": "Initial identity validation",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "3.2.1",
+          "title": "Method to prove possession of private key",
+          "normative_status": "STATED",
+          "narrative_markdown": "Applicants must prove ownership of a private key by providing a PKCS #10\ncompliant Certificate Signing Request, or a cryptographically equivalent proof."
+        },
+        {
+          "number": "3.2.2",
+          "title": "Authentication of organization and domain identity",
+          "normative_status": "STATED",
+          "narrative_markdown": "If the countryName attribute of the subject is present, then GTS verifies the\ncountry associated with the Subject using at least one of the following:\n\u2022 A government agency in the jurisdiction of the Applicant's legal creation,\nexistence, or recognition;\n\u2022 A third party database that is periodically updated and considered a\nReliable Data Source;\n\u2022 A site visit by GTS or a third party who is acting as an agent for GTS;\n\u2022 A utility bill, bank statement, credit card statement, government-issued tax\ndocument, or other form of identification that GTS determines to be\nreliable.\nPrior to issuing a subscriber Certificate, GTS validates that the Applicant has\ncontrol using the following approved methods as defined in the BR at the time of\nvalidation:\n\u2022 For each domain at least one of the following:\n\u2022 3.2.2.4.7 DNS Change\n\u2022 3.2.2.4.19 Agreed-Upon Change to Website - ACME\n\u2022 3.2.2.4.20 TLS Using ALPN\n\u2022 3.2.2.4.21 DNS Labeled with Account ID - ACME\n\u2022 3.2.2.4.22 DNS TXT Record with Persistent Value\n\u2022 For each IP at least one of the following:\n\u2022 3.2.2.5.3 Reverse Address Lookup\n\u2022 3.2.2.5.6 ACME http-01 method for IP Addresses\n\u2022 3.2.2.5.7 ACME tls-alpn-01 method for IP Addresses\n\u2022 3.2.2.5.8 DNS TXT Record with Persistent Value in the Reverse Namespace\nIn addition, GTS may supplement its validation procedure with checks against\ninternal data sources.\nGTS does not issue Certificates for FQDNs that contain \"onion\" as the rightmost\nDomain Label."
+        },
+        {
+          "number": "3.2.3",
+          "title": "Authentication of individual identity",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not issue individually validated certificates to\nnatural persons."
+        },
+        {
+          "number": "3.2.4",
+          "title": "Non-verified subscriber information",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not include unverified subject information in\nCertificates."
+        },
+        {
+          "number": "3.2.5",
+          "title": "Validation of authority",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS uses a reliable method of communication with the Applicant or its\nrepresentative.\nThe authority of Applicants to request Certificates on behalf of an organization\nis verified during the validation of the Applicant's identity.\nGTS does not issue Organization Validated (OV) subscriber certificates for TLS."
+        },
+        {
+          "number": "3.2.6",
+          "title": "Criteria for interoperation",
+          "normative_status": "STATED",
+          "narrative_markdown": "All Cross-Certified Subordinate CA Certificates that identify a GTS CA as the\nSubject are listed in the Repository, provided that GTS has arranged for or\naccepted the establishment of the trust relationship."
+        },
+        {
+          "number": "3.3",
+          "title": "Identification and authentication for re-key requests",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "3.3.1",
+          "title": "Identification and authentication for routine re-key",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 4.7."
+        },
+        {
+          "number": "3.3.2",
+          "title": "Identification and authentication for re-key after revocation",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 4.7."
+        },
+        {
+          "number": "3.4",
+          "title": "Identification and authentication for revocation request",
+          "normative_status": "STATED",
+          "narrative_markdown": "Identification & authentication for revocation requests are detailed under\nSection 4.9 of this document.\nIdentification and authentication procedures are not required in cases where the\nrevocation request is made by GTS or where the request is made by reference to a\nrevocation reason that is independent of the requestor's identity."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "4": {
+      "section_number": 4,
+      "title": "CERTIFICATE LIFE-CYCLE OPERATIONAL REQUIREMENTS",
+      "rfc3647_reference": "RFC 3647 \u00a74.4",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "caa_identifying_domains": [
+          "pki.goog"
+        ],
+        "revocation_sla_hours": 24,
+        "certificate_suspension_allowed": false,
+        "private_key_escrow_allowed": false
+      },
+      "control_provenance": {
+        "caa_identifying_domains": [
+          {
+            "subsection": "4.2.1.1",
+            "source_text": "CAA \"issue\" or \"issuewild\" records permits GTS to issue: \u2022 pki.goog If GTS issues a certificate, it does so within the TTL of the CAA record, or 8"
+          }
+        ],
+        "revocation_sla_hours": [
+          {
+            "subsection": "4",
+            "source_text": "nal circumstances will a grace period be considered. ### **4.9.5. Time within which CA must process the revocation request** Within 24 hours after receiving a Certificate Problem Report, GTS will investigate the facts an"
+          }
+        ],
+        "certificate_suspension_allowed": [
+          {
+            "subsection": "4.9",
+            "source_text": "spension** GTS supports Certificate revocation. Certificate suspension is not supported. Certificates are revoked by adding their serial number to the appropriate CRL."
+          }
+        ],
+        "private_key_escrow_allowed": [
+          {
+            "subsection": "4.12.1",
+            "source_text": "y escrow and recovery policy and practices** Not applicable. GTS does not escrow Private Keys. ### **4.12.2. Session key encapsulation and recovery policy and practices** Not"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "4.1",
+          "title": "Certificate application",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "4.1.1",
+          "title": "Who can submit a certificate application",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificate applications can be submitted through the GTS ACME API or through\nproducts and services that integrate with the GTS ACME API and offer certificate\nrequest or management functions.\nIn accordance with Section 5.5.2, GTS maintains an internal database of all\npreviously revoked Certificates and previously rejected Certificate requests due\nto suspected phishing or other fraudulent usage or concerns. GTS uses this\ninformation to identify subsequent suspicious Certificate requests."
+        },
+        {
+          "number": "4.1.2",
+          "title": "Enrollment process and responsibilities",
+          "normative_status": "STATED",
+          "narrative_markdown": "Applicants can enroll by registering an ACME account using the GTS ACME API.\nTo obtain a Certificate, applicants must submit a certificate application\ncontaining the information below. For most Certificates, this application\nconsists of the Applicant's ACME Certificate request.\n\u2022 A Certificate request;\n\u2022 An executed Subscriber Agreement, which may be electronic;\n\u2022 Any other relevant information that GTS requests.\nBy executing the Subscriber Agreement, the Applicant warrants that the\ninformation included in the Certificate request is correct."
+        },
+        {
+          "number": "4.2",
+          "title": "Certificate application processing",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS performs the applicable Certificate validation procedures and verifies the\ncompleteness, accuracy and authenticity of the information provided by the\nApplicant prior to issuing a Certificate. The procedures include:\n\u2022 Verifying that the Applicant is permitted to obtain a Certificate under the\nrelevant stipulations of this CP/CPS.\n\u2022 Verifying that the Applicant has provided a well-formed, valid Certificate\nsigning request, containing a valid signature;\n\u2022 Obtaining a Public Key from the Applicant;\n\u2022 Verifying that the Applicant has executed the Subscriber Agreement;\n\u2022 Validating that the requested Certificate meets the naming requirements in\nSections 3.1.1 - 3.1.5;\n\u2022 Performing the relevant procedures set out in Section 3.2 to verify the\nApplicant's identity and authorization.\n\u2022 Selecting the appropriate issuing entity."
+        },
+        {
+          "number": "4.2.1",
+          "title": "Performing identification and authentication functions",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS performs identification and authentication functions during the certificate\napplication process.\nCertificate applications are not approved unless GTS has obtained all necessary\ninformation as specified in Section 4.1.2. If missing information cannot be\nreadily obtained from a trusted internal data source, GTS may ask the Applicant\nto provide the required information in an alternative form.\nCompleted validations and supporting evidence may be re-used for up to 200 days\nprior to issuing the Certificate."
+        },
+        {
+          "number": "4.2.1.1",
+          "title": "Certificate authority authorization",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS checks for CAA records for each dNSName in the subjectAltName extension of\nthe Certificate to be issued and follows the processing instructions as\nspecified in RFC 8659 and Section 3.2.2.8 of the TLS BRs.\nThe following Issuer Domain Name in CAA \"issue\" or \"issuewild\" records permits\nGTS to issue:\n\u2022 pki.goog\nIf GTS issues a certificate, it does so within the TTL of the CAA record, or 8\nhours, whichever is greater.\nA Certificate is not issued if an unrecognized property has the critical flag\nset.\nGTS may decide not to check for a CAA record for certificates for which a\nCertificate Transparency precertificate was created and logged in at least two\npublic logs, and for which CAA was checked.\nLookup failures during CAA checking are not considered permission to issue.\nGTS may decide to check for the existence of specific CAA parameters depending\non the policy of the certificate that will be issued.\nGTS may choose to limit issuance according to RFC 8657 and process the\naccounturi and validationmethods parameters."
+        },
+        {
+          "number": "4.2.2",
+          "title": "Approval or rejection of certificate applications",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS may elect not to issue any certificate at its discretion.\nGTS only accepts Certificate applications for which all required subscriber\ninformation has been provided and validated. All other applications are\nrejected.\nCertificate applications that contain a new gTLD are not approved while the gTLD\nis still under consideration by ICANN.\nApplications for subordinate CAs are not approved unless the CA in question will\nbe operated by GTS or an Affiliate and will be governed by this CP/CPS.\nGTS does not issue Certificates for internal names or reserved IP addresses."
+        },
+        {
+          "number": "4.2.3",
+          "title": "Time to process certificate applications",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.3",
+          "title": "Certificate issuance",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "4.3.1",
+          "title": "CA actions during certificate issuance",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificate issuance from a Root CA requires at least two authorized individuals\none of whom deliberately issues a direct command in order to perform the signing\noperation.\nSubscriber leaf certificates are processed in an automated fashion using the\nACME standard.\nPrior to signing a Certificate, GTS performs conformance linting using\nappropriate tooling. Linting is done over the precertificate and the issued\nCertificate. If linting reports a nonconformity, a report is generated and\nissuance is halted.\nGTS uses Linting tools that have been widely adopted by the industry -\nhttps://cabforum.org/resources/tools/."
+        },
+        {
+          "number": "4.3.2",
+          "title": "Notification to subscriber by the CA of issuance of certificate",
+          "normative_status": "STATED",
+          "narrative_markdown": "The issued Certificate is delivered via ACME as soon as possible."
+        },
+        {
+          "number": "4.4",
+          "title": "Certificate acceptance",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "4.4.1",
+          "title": "Conduct constituting certificate acceptance",
+          "normative_status": "STATED",
+          "narrative_markdown": "The Subscriber indicates acceptance of a certificate by downloading it from the\nACME provided location.\nBy accepting a certificate, the Subscriber agrees to be bound by the continuing\nresponsibilities, obligations and duties imposed by the Subscriber Agreement and\nthis CP/CPS."
+        },
+        {
+          "number": "4.4.2",
+          "title": "Publication of the certificate by the CA",
+          "normative_status": "STATED",
+          "narrative_markdown": "All Subscriber certificates are made available to Subscribers via ACME. They are\nalso submitted to Certificate Transparency logs following typical root program\nrequirements.\nGTS does not guarantee issuance of a final certificate for every precertificate."
+        },
+        {
+          "number": "4.4.3",
+          "title": "Notification of certificate issuance by the CA to other entities",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 4.4.2 above."
+        },
+        {
+          "number": "4.5",
+          "title": "Key pair and certificate usage",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.5.1",
+          "title": "Subscriber private key and certificate usage",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.5.2",
+          "title": "Relying party public key and certificate usage",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.6",
+          "title": "Certificate renewal",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "4.6.1",
+          "title": "Circumstance for certificate renewal",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificate renewal is the process whereby a new certificate with an updated\nvalidity period is created for an existing Key Pair.\nGTS does not offer Certificate renewal. To obtain a new certificate after a GTS\nissued Certificate has expired, the Applicant is asked to generate a new Key\nPair and request a new certificate in accordance with this CP/CPS."
+        },
+        {
+          "number": "4.6.2",
+          "title": "Who may request renewal",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.6.1."
+        },
+        {
+          "number": "4.6.3",
+          "title": "Processing certificate renewal requests",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.6.1."
+        },
+        {
+          "number": "4.6.4",
+          "title": "Notification of new certificate issuance to subscriber",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.6.1."
+        },
+        {
+          "number": "4.6.5",
+          "title": "Conduct constituting acceptance of a renewal certificate",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.6.1."
+        },
+        {
+          "number": "4.6.6",
+          "title": "Publication of the renewal certificate by the CA",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.6.1."
+        },
+        {
+          "number": "4.6.7",
+          "title": "Notification of certificate issuance by the CA to other entities",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.6.1."
+        },
+        {
+          "number": "4.7",
+          "title": "Certificate re-key",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "4.7.1",
+          "title": "Circumstance for certificate re-key",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS treats Certificate re-key requests as requests for the issuance of a new\nCertificate."
+        },
+        {
+          "number": "4.7.2",
+          "title": "Who may request certification of a new public key",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.7.1."
+        },
+        {
+          "number": "4.7.3",
+          "title": "Processing certificate re-keying requests",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.7.1."
+        },
+        {
+          "number": "4.7.4",
+          "title": "Notification of new certificate issuance to subscriber",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.7.1."
+        },
+        {
+          "number": "4.7.5",
+          "title": "Conduct constituting acceptance of a re-keyed certificate",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.7.1."
+        },
+        {
+          "number": "4.7.6",
+          "title": "Publication of the re-keyed certificate by the CA",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.7.1."
+        },
+        {
+          "number": "4.7.7",
+          "title": "Notification of certificate issuance by the CA to other entities",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.7.1."
+        },
+        {
+          "number": "4.8",
+          "title": "Certificate modification",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS does not modify previously issued subscriber Certificates. Any request for\nCertificate modification will be treated as a request for the issuance of a new\ncertificate."
+        },
+        {
+          "number": "4.8.1",
+          "title": "Circumstance for certificate modification",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.8."
+        },
+        {
+          "number": "4.8.2",
+          "title": "Who may request certificate modification",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.8."
+        },
+        {
+          "number": "4.8.3",
+          "title": "Processing certificate modification requests",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.8."
+        },
+        {
+          "number": "4.8.4",
+          "title": "Notification of new certificate issuance to subscriber",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.8."
+        },
+        {
+          "number": "4.8.5",
+          "title": "Conduct constituting acceptance of modified certificate",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.8."
+        },
+        {
+          "number": "4.8.6",
+          "title": "Publication of the modified certificate by the CA",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.8."
+        },
+        {
+          "number": "4.8.7",
+          "title": "Notification of certificate issuance by the CA to other entities",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. See Section 4.8."
+        },
+        {
+          "number": "4.9",
+          "title": "Certificate revocation and suspension",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS supports Certificate revocation. Certificate suspension is not supported.\nCertificates are revoked by adding their serial number to the appropriate CRL.\nIf the revoked certificates reference an OCSP URL, their status is also set to\nrevoked by the OCSP responder.\nTo optimise CRL service performance, GTS uses partitioned CRLs and includes\nappropriate CRL Distribution Point into the respective certificate.\nCertificates that have expired are not revoked."
+        },
+        {
+          "number": "4.9.1",
+          "title": "Circumstances for revocation",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS follows Sections 4.9.1.1 and 4.9.1.2 of the CABF TLS Baseline Requirements\nwhen revoking certificates."
+        },
+        {
+          "number": "4.9.2",
+          "title": "Who can request revocation",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificate revocation can be requested by:\n\u2022 The Subscriber;\n\u2022 Anyone in possession of, or with access to, the Private Key that corresponds\nto the Public Key in the Certificate;\n\u2022 Anyone who reasonably demonstrates the presence of a cause for revocation\npursuant to Section 4.9.1.;\n\u2022 Authorized GTS representatives who request revocation in accordance with the\nSubscriber Agreement."
+        },
+        {
+          "number": "4.9.3",
+          "title": "Procedure for revocation request",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS maintains capabilities to receive Certificate revocation requests 24/7.\nRevocation requests can be made over the ACME API in the following cases:\n\u2022 Using the ACME account key associated with the issuance\n\u2022 Proving control over all FQDNs in a Certificate\n\u2022 Signing the revocation request with the Private Key\nRevocation requests made by the Subscriber must be submitted using the\nappropriate GTS ACME API.\nAll other revocation requests must be submitted in English using the contact\nform available at https://pki.goog/contact.\nInformation on how to select revocation reason codes is provided in Section\n4.9.1.1 of the CABF TLS Baseline Requirements.\nThe revocationDate field of a CRL may be backdated to enter keyCompromise as the\nCRLReason in the reasonCode extension. In these cases, the revocationDate field\nis set to the date when the certificate is first considered to be compromised.\nWhere deemed appropriate, GTS may also forward the case to law enforcement."
+        },
+        {
+          "number": "4.9.4",
+          "title": "Revocation request grace period",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS does not typically grant revocation grace periods. Only in exceptional\ncircumstances will a grace period be considered."
+        },
+        {
+          "number": "4.9.5",
+          "title": "Time within which CA must process the revocation request",
+          "normative_status": "STATED",
+          "narrative_markdown": "Within 24 hours after receiving a Certificate Problem Report, GTS will\ninvestigate the facts and circumstances related to a Certificate Problem Report\nand provide a preliminary report on its findings to both the Subscriber and the\nentity who filed the Certificate Problem Report.\nIf revocation is needed, it is done following the CABF TLS Baseline Requirements\nSections 4.9.1.1 and 4.9.1.2."
+        },
+        {
+          "number": "4.9.6",
+          "title": "Revocation checking requirement for relying parties",
+          "normative_status": "STATED",
+          "narrative_markdown": "Relying Parties are encouraged to confirm the validity of each Certificate in\nthe certificate chain by checking the applicable CRL and/or OCSP responder\nbefore relying on a GTS Certificate."
+        },
+        {
+          "number": "4.9.7",
+          "title": "CRL issuance frequency",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS updates and issues new CRLs as specified by the CABF TLS Baseline\nRequirements."
+        },
+        {
+          "number": "4.9.8",
+          "title": "Maximum latency for CRLs (if applicable)",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.9.9",
+          "title": "On-line revocation/status checking availability",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS may provide revocation information via OCSP for active certificates. At its\ndiscretion, GTS may not provide OCSP when it is not required."
+        },
+        {
+          "number": "4.9.10",
+          "title": "On-line revocation checking requirements",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.9.11",
+          "title": "Other forms of revocation advertisements available",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not provide other forms of revocation advertisements."
+        },
+        {
+          "number": "4.9.12",
+          "title": "Special requirements related to key compromise",
+          "normative_status": "STATED",
+          "narrative_markdown": "In case of a compromise of the Subscriber's Private Key, the Subscriber must\nimmediately notify GTS of the Private Key compromise event. GTS will revoke the\nconcerned certificate, and publish a CRL to inform Relying Parties that the\ncertificate can no longer be trusted.\nThe Subscriber is responsible for investigating the circumstances of any such\ncompromise.\nThe acceptable methods that can be used by third parties as proof of key\ncompromise are the following:\n\u2022 Confirming the third party's possession of the Private Key by performing the\nprocedure described in Section 7.6 of RFC 8555 and signing the revocation\nrequest with the compromised Private Key.\n\u2022 Confirming the third party's possession of the Private Key by signing a\nchallenge provided by GTS using the compromised Private Key.\n\u2022 Submitting the Private Key itself."
+        },
+        {
+          "number": "4.9.13",
+          "title": "Circumstances for suspension",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not suspend Certificates."
+        },
+        {
+          "number": "4.9.14",
+          "title": "Who can request suspension",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not suspend Certificates."
+        },
+        {
+          "number": "4.9.15",
+          "title": "Procedure for suspension request",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not suspend Certificates."
+        },
+        {
+          "number": "4.9.16",
+          "title": "Limits on suspension period",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not suspend Certificates."
+        },
+        {
+          "number": "4.10",
+          "title": "Certificate status services",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "4.10.1",
+          "title": "Operational characteristics",
+          "normative_status": "STATED",
+          "narrative_markdown": "Revocation entries on a CRL or OCSP responses are not removed until after the\nexpiry date of the revoked certificate."
+        },
+        {
+          "number": "4.10.2",
+          "title": "Service availability",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS operates and maintains its CRL and OCSP services (when applicable) with\nresources sufficient to provide a response time of ten seconds or less under\nnormal operating conditions.\nCertificate status services are available 24x7, unless temporarily unavailable\ndue to maintenance or service failure. Additionally, GTS maintains 24x7 ability\nto respond to valid Certificate Problem Reports."
+        },
+        {
+          "number": "4.10.3",
+          "title": "Optional features",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.11",
+          "title": "End of subscription",
+          "normative_status": "STATED",
+          "narrative_markdown": "A subscriber's subscription ends when its certificate expires or when the\nCertificate is revoked. A subscription also ends when the applicable Subscriber\nAgreement expires and is not renewed."
+        },
+        {
+          "number": "4.12",
+          "title": "Key escrow and recovery",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.12.1",
+          "title": "Key escrow and recovery policy and practices",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not escrow Private Keys."
+        },
+        {
+          "number": "4.12.2",
+          "title": "Session key encapsulation and recovery policy and practices",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not support session key encapsulation or recovery."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "5": {
+      "section_number": 5,
+      "title": "FACILITY, MANAGEMENT, AND OPERATIONAL CONTROLS",
+      "rfc3647_reference": "RFC 3647 \u00a74.5",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "vulnerability_scan_frequency": "quarterly",
+        "physical_access_quorum": {
+          "min_persons": 2
+        }
+      },
+      "control_provenance": {
+        "vulnerability_scan_frequency": [
+          {
+            "subsection": "5.4.8",
+            "source_text": "ms, Security Support Systems and Network Boundary Controls. Scans are conducted at least quarterly. Comprehensive security reviews are conducted on the entire CA Infrastructure a"
+          }
+        ],
+        "physical_access_quorum": [
+          {
+            "subsection": "5.1.2",
+            "source_text": "s, either physical or logical, to GTS systems. GTS enforces two-person access for all physical access to CA servers. The GTS CA servers are located in"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "5.1",
+          "title": "Physical Security Controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "The GTS CA Infrastructure is located in and operated from secure Google\nfacilities. Detailed security procedures are in place and followed to prevent\nunauthorized access and entry into the areas of the facilities in which CA\nInfrastructure reside."
+        },
+        {
+          "number": "5.1.1",
+          "title": "Site location and construction",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA Infrastructure is located in a selected set of locations which have been\nevaluated for their physical security, as well as local legal considerations\nthat may affect CA operations.\nAll CA systems are operated from buildings which are solidly constructed to\nprevent unauthorized entry."
+        },
+        {
+          "number": "5.1.2",
+          "title": "Physical access",
+          "normative_status": "STATED",
+          "narrative_markdown": "Google has implemented appropriate physical security controls to restrict access\nto all hardware used for PKI services. Access to such hardware is limited to\nthose personnel performing in a trusted role as described in Section 5.2.1.\nAccess is controlled through the use of electronic access controls, mechanical\ncombination lock sets, deadbolts, or other security mechanisms. Such access\ncontrols are manually or electronically monitored for unauthorized intrusion at\nall times. Only authorized personnel are allowed access, either physical or\nlogical, to GTS systems.\nGTS enforces two-person access for all physical access to CA servers.\nThe GTS CA servers are located inside of a locked server room. Access to the\nserver room is controlled by badge readers with strictly controlled ACLs, only\ngranting entry to specific individuals. The private keys for the CAs are stored\nin hardware security modules (HSMs) that are validated to FIPS 140-2 Level 3 or\nhigher and that are physically tamper-evident and tamper-resistant."
+        },
+        {
+          "number": "5.1.3",
+          "title": "Power and air conditioning",
+          "normative_status": "STATED",
+          "narrative_markdown": "Google facilities that run CA Infrastructure are connected to a UPS system and\nemergency power generator. They are equipped with cooling systems to ensure\nreliable operations."
+        },
+        {
+          "number": "5.1.4",
+          "title": "Water exposures",
+          "normative_status": "STATED",
+          "narrative_markdown": "Google facilities that run CA Infrastructure are equipped with controls to\nprotect CA systems from damage resulting from water leakage."
+        },
+        {
+          "number": "5.1.5",
+          "title": "Fire prevention and protection",
+          "normative_status": "STATED",
+          "narrative_markdown": "Google facilities that run CA Infrastructure are equipped with fire detection\nalarms and protection equipment."
+        },
+        {
+          "number": "5.1.6",
+          "title": "Media storage",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "5.1.7",
+          "title": "Waste disposal",
+          "normative_status": "STATED",
+          "narrative_markdown": "Google takes reasonable steps to ensure that all media used for the storage of\ninformation such as keys, activation data or its files are sanitized or\ndestroyed before they are released for disposal."
+        },
+        {
+          "number": "5.1.8",
+          "title": "Off-site backup",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS maintains multiple facilities for its CA infrastructure which also hold\ncopies of the CA private keys for redundancy. All facilities have security\ncontrols which are equivalent across locations."
+        },
+        {
+          "number": "5.2",
+          "title": "Procedural controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "5.2.1",
+          "title": "Trusted roles",
+          "normative_status": "STATED",
+          "narrative_markdown": "All personnel involved in the operation of GTS CAs are considered to serve in a\ntrusted role. This scope explicitly includes any personnel who have access to or\ncontrol over cryptographic operations that affect the issuance, use, and\nmanagement of Certificates.\nPersonnel serving in a trusted role include, but are not limited to, individuals\nfrom several key teams. This includes engineering teams responsible for the\ndesign, development, and operation of the software and hardware infrastructure\nrequired for all CA operations. It also encompasses security and compliance\nteams, who ensure the CA systems adhere to internal policies and industry\nstandards through auditing and assessments. Additionally, detection and response\nteams are tasked with monitoring the infrastructure for security events and\nmitigating risks, and the CA Policy Authority holds ultimate decision-making\nauthority over the CA's policies and operational integrity."
+        },
+        {
+          "number": "5.2.2",
+          "title": "Number of persons required per task",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA Private Keys can only be backed up, stored, and recovered by personnel in\ntrusted roles using, at least, dual control in a physically secured environment."
+        },
+        {
+          "number": "5.2.3",
+          "title": "Identification and authentication for each role",
+          "normative_status": "STATED",
+          "narrative_markdown": "All personnel are vetted prior to appointing them to a Trusted Role and anyone\nperforming in a Trusted Role must authenticate themselves before accessing CA\nsystems or confidential information."
+        },
+        {
+          "number": "5.2.4",
+          "title": "Roles requiring separation of duties",
+          "normative_status": "STATED",
+          "narrative_markdown": "Audits of GTS infrastructure and Certificate issuance are performed by\nindividuals who are independent from operators who approve Certificate issuance.\nTo review their conformance with applicable policies and other requirements, GTS\nCAs undergo annual audits performed by a Qualified Auditor."
+        },
+        {
+          "number": "5.3",
+          "title": "Personnel controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "5.3.1",
+          "title": "Qualifications, experience, and clearance requirements",
+          "normative_status": "STATED",
+          "narrative_markdown": "Google has implemented policies to verify the identity and trustworthiness of\nits personnel. Furthermore, Google evaluates the performance of its personnel to\nensure that they perform their duties in a satisfactory manner."
+        },
+        {
+          "number": "5.3.2",
+          "title": "Background check procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "Google follows formal processes for selecting personnel and for performing\nbackground checks on individuals involved in the operation of GTS CAs."
+        },
+        {
+          "number": "5.3.3",
+          "title": "Training requirements and procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "All personnel who perform information verification duties receive\nskills-training that covers basic Public Key Infrastructure knowledge,\nidentification and authentication procedures (including this CP/CPS), common\nthreats to the information verification process including phishing and other\nsocial engineering attacks.\nThe skills-training is provided before personnel commence their role and GTS\nrequires them to pass an examination. GTS maintains records of these trainings\nand ensures that personnel maintain an appropriate skill level."
+        },
+        {
+          "number": "5.3.4",
+          "title": "Retraining frequency and requirements",
+          "normative_status": "STATED",
+          "narrative_markdown": "Google requires personnel in Trusted Roles to maintain skill levels consistent\nwith formal training and performance management requirements and to undergo\nre-training at least annually."
+        },
+        {
+          "number": "5.3.5",
+          "title": "Job rotation frequency and sequence",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "5.3.6",
+          "title": "Sanctions for unauthorized actions",
+          "normative_status": "STATED",
+          "narrative_markdown": "Google takes appropriate action to protect the security of both Google and GTS\nCAs. Where appropriate, this can include the suspension and termination of\nemployees in Trusted Roles if they performed unauthorized acts, abused their\nauthority or otherwise failed to comply with relevant policies."
+        },
+        {
+          "number": "5.3.7",
+          "title": "Independent Contractor Controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "Independent contractors must meet the same training requirements as Google\nemployees working in the same role. Identification and authentication functions\nare not performed by independent contractors."
+        },
+        {
+          "number": "5.3.8",
+          "title": "Documentation supplied to personnel",
+          "normative_status": "STATED",
+          "narrative_markdown": "Training and documentation is provided to Google employees as necessary for them\nto perform competently in their job role."
+        },
+        {
+          "number": "5.4",
+          "title": "Audit logging procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "5.4.1",
+          "title": "Types of events recorded",
+          "normative_status": "STATED",
+          "narrative_markdown": "Audit logs are generated for all events related to the security (physical and\nlogical) and services of the CA. Logs are automatically generated whenever\npossible. Where this is not possible, manual logging and record keeping methods\nmay be used. All security audit logs, both electronic and non-electronic, are\nretained and made available during compliance audits.\nAt a minimum, each audit record includes:\n\u2022 Date and time of entry;\n\u2022 Identity of the person (or machine) making the entry; and\n\u2022 Description of the entry."
+        },
+        {
+          "number": "5.4.2",
+          "title": "Frequency of processing log",
+          "normative_status": "STATED",
+          "narrative_markdown": "Audit logs are reviewed on an as-needed basis."
+        },
+        {
+          "number": "5.4.3",
+          "title": "Retention period for audit log",
+          "normative_status": "STATED",
+          "narrative_markdown": "Audit logs are retained for at least the period required by Section 5.4.3 of the\nCABF TLS Baseline Requirements."
+        },
+        {
+          "number": "5.4.4",
+          "title": "Protection of audit log",
+          "normative_status": "STATED",
+          "narrative_markdown": "Multiple copies of audit logs are stored in different locations and protected by\nappropriate physical and logical access controls."
+        },
+        {
+          "number": "5.4.5",
+          "title": "Audit log backup procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS maintains formal procedures to ensure that audit logs are backed up and\nretained to keep them available as necessary for the CA service and as\nstipulated by applicable requirements."
+        },
+        {
+          "number": "5.4.6",
+          "title": "Audit collection system (internal vs. external)",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "5.4.7",
+          "title": "Notification to event-causing subject",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "5.4.8",
+          "title": "Vulnerability assessments",
+          "normative_status": "STATED",
+          "narrative_markdown": "A formal vulnerability management lifecycle is maintained to ensure the\nidentification, risk-based prioritization, and remediation of security\nvulnerabilities. This lifecycle is supported by a variety of continuous and\nperiodic security activities designed to assess system integrity and identify\npotential weaknesses.\nRegular vulnerability scans are performed on the CA systems associated with the\nCertificate Systems, Security Support Systems and Network Boundary Controls.\nScans are conducted at least quarterly.\nComprehensive security reviews are conducted on the entire CA Infrastructure at\nleast annually and after significant infrastructure or application changes.\nThese iterative reviews are tailored to the scope of changes. Security reviews\nmay include code review, architecture review, configuration review, threat\nmodeling, and penetration testing.\nOn an annual basis, GTS performs a Risk Assessment that:\n\u2022 Identifies foreseeable internal and external threats that could result in\nunauthorized access, disclosure, misuse, alteration, or destruction of any\nCertificate Data or Certificate Management Processes;\n\u2022 Assesses the likelihood and potential damage caused by these threats, taking\ninto consideration the sensitivity of the Certificate Data and Certificate\nManagement Processes; and\n\u2022 Assesses the adequacy of the policies, procedures, information systems,\ntechnology, and other arrangements that GTS has in place to counter such\nthreats."
+        },
+        {
+          "number": "5.5",
+          "title": "Records archival",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "5.5.1",
+          "title": "Types of records archived",
+          "normative_status": "STATED",
+          "narrative_markdown": "Records to be archived are those specified in Section 5.4.1."
+        },
+        {
+          "number": "5.5.2",
+          "title": "Retention period for archive",
+          "normative_status": "STATED",
+          "narrative_markdown": "Archived records are retained for at least the period required by Section 5.5.2\nof the CABF TLS Baseline Requirements.\nKey generation ceremony scripts and associated records are retained at least for\nthe lifetime of the generated key pairs.\nGTS may archive log data and documentation for longer e.g. if it is necessary\nfor security or audit reasons or if it is required by law."
+        },
+        {
+          "number": "5.5.3",
+          "title": "Protection of archive",
+          "normative_status": "STATED",
+          "narrative_markdown": "Archived information is stored at multiple physical locations to protect it from\nloss."
+        },
+        {
+          "number": "5.5.4",
+          "title": "Archive backup procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "Backup and recovery procedures exist to ensure that archived information can be\nrestored if it has been lost or destroyed in one storage location."
+        },
+        {
+          "number": "5.5.5",
+          "title": "Requirements for time-stamping of records",
+          "normative_status": "STATED",
+          "narrative_markdown": "Archived records such as log files are time-stamped by the CA systems which\ngenerate them. Time-stamps need not be cryptography-based."
+        },
+        {
+          "number": "5.5.6",
+          "title": "Archive collection system (internal or external)",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "5.5.7",
+          "title": "Procedures to obtain and verify archive information",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "5.6",
+          "title": "Key changeover",
+          "normative_status": "STATED",
+          "narrative_markdown": "The procedure for providing a new CA Certificate to a Subject following a re-key\nis the same as the procedure for initially providing the CA Certificate."
+        },
+        {
+          "number": "5.7",
+          "title": "Compromise and disaster recovery",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "5.7.1",
+          "title": "Incident and compromise handling procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "The GTS CA infrastructure is operated from redundant production sites. If a\ndisaster causes an outage at one site, the CA service can be provided from an\nalternate location.\nGTS maintains an incident response plan and a disaster recovery plan, which set\nout the procedures necessary to ensure business continuity, to notify affected\nstakeholders, and to reasonably protect Application Software Suppliers,\nSubscribers, and Relying Parties in the event of a disaster, security\ncompromise, or business failure. GTS annually tests, reviews, and updates its\nbusiness continuity plan and its security plans and makes them available to its\nQualified Auditor upon request.\nGTS maintains a comprehensive and actionable plan for mass revocation events.\nThe plan is tested annually and lessons learned are incorporated into the plan\nto continually improve preparedness for mass revocation events over time."
+        },
+        {
+          "number": "5.7.2",
+          "title": "Recovery procedures if computing resources, software, and/or data are corrupted",
+          "normative_status": "STATED",
+          "narrative_markdown": "Redundant CA sites are physically separated. If software or data at one site is\ncorrupted, it can be restored from an alternate site via a secure connection.\nBackups of all relevant software and data are made on a regular basis. They are\nstored off-site and can be retrieved electronically when necessary."
+        },
+        {
+          "number": "5.7.3",
+          "title": "Recovery procedures after key compromise",
+          "normative_status": "STATED",
+          "narrative_markdown": "In the event that the Private Key of a GTS CA is compromised, GTS will:\n\u2022 Immediately cease using the compromised private key;\n\u2022 Immediately notify root programs of the compromise;\n\u2022 Revoke all CA certificates corresponding to the compromised private key in\naccordance Section 4.9.1.2 of the BRs;\n\u2022 Take commercially reasonable steps to notify all Subscribers of the\nRevocation; and\n\u2022 Take commercially reasonable steps to cause all Subscribers to cease using,\nfor any purpose, any such Certificates.\nOnce the compromised key material has been replaced and a secure operation of\nthe CA in question has been established, GTS may re-issue the revoked\ncertificates following the procedure for initially providing the certificates."
+        },
+        {
+          "number": "5.7.4",
+          "title": "Business continuity capabilities after a disaster",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS employs and contracts security personnel who will use all reasonable means\nto monitor the CA facility after a natural or other type of disaster so as to\nprotect sensitive materials and information against loss, additional damage, and\ntheft.\nTo confirm that it possesses appropriate disaster recovery capabilities, GTS\nperforms periodic tests of its business continuity and disaster recovery plans."
+        },
+        {
+          "number": "5.8",
+          "title": "CA or RA termination",
+          "normative_status": "STATED",
+          "narrative_markdown": "When it is necessary to terminate operation a GTS CA, the impact of the\ntermination is minimized as much as possible in light of the prevailing\ncircumstances. This includes:\n\u2022 Providing reasonable prior notice to all Subscribers;\n\u2022 Assisting with the orderly transfer of service, and operational records, to\na successor CA, if any;\n\u2022 Preserving all records for a minimum of one (1) year or as required by this\nCP/CPS, whichever is longer; and\n\u2022 Revoking all Certificates issued by GTS no later than at the time of\ntermination.\nIf commercially reasonable, prior notice of the termination of a GTS CA will be\ngiven at least 3 months before the termination date."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [
+        "FIPS 140-2 Level 3"
+      ],
+      "extracted_extensions": [],
+      "compliance_badges": [
+        "High Assurance HSM"
+      ]
+    },
+    "6": {
+      "section_number": 6,
+      "title": "TECHNICAL SECURITY CONTROLS",
+      "rfc3647_reference": "RFC 3647 \u00a74.6",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "fips_140_level": {
+          "standard": "FIPS 140-2",
+          "level": 3
+        },
+        "allowed_algorithms": [
+          "RSA-4096",
+          "RSA-3072",
+          "RSA-2048",
+          "ECDSA-P256",
+          "ECDSA-P384"
+        ],
+        "supported_key_types": [
+          "RSA",
+          "ECDSA"
+        ]
+      },
+      "control_provenance": {
+        "fips_140_level": [
+          {
+            "subsection": "6.2.1",
+            "source_text": "ated information leverage hardware security modules meeting FIPS 140-2 Level 3 or higher or Common Criteria EAL4+ security specifications. Cryptography levera"
+          }
+        ],
+        "allowed_algorithms": [
+          {
+            "subsection": "6.1.5",
+            "source_text": "GTS Root CA key pairs are either RSA keys whose encoded modulus size is 4096 bits, or ECDSA keys which are a valid point on the NIST P-384 or P-256 elliptic curve. GTS Subordinate CA key pairs are either RSA keys whose encoded modulus size"
+          }
+        ],
+        "supported_key_types": [
+          {
+            "subsection": "6.1.5",
+            "source_text": "GTS Root CA key pairs are either RSA keys whose encoded modulus size is 4096 bits, or ECDSA keys which are a valid point on the NIST P-384 or P-256 elliptic curve. GTS Subordinate CA key pairs are either RSA keys whose encoded modulus size"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "6.1",
+          "title": "Key Pair generation and installation",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.1.1",
+          "title": "Key Pair generation",
+          "normative_status": "STATED",
+          "narrative_markdown": "Key pairs for GTS CAs are generated on hardware security modules that meet the\nrequirements of section 6.2.1. They are generated during a ceremony that meets\nthe requirements of this CP/CPS.\nSubscriber key pairs are generated by the Subscriber."
+        },
+        {
+          "number": "6.1.2",
+          "title": "Private Key delivery to subscriber",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS never generates or has access to Subscriber Private Keys."
+        },
+        {
+          "number": "6.1.3",
+          "title": "Public Key delivery to certificate issuer",
+          "normative_status": "STATED",
+          "narrative_markdown": "Subscribers may provide their Public Key to GTS for certification via ACME."
+        },
+        {
+          "number": "6.1.4",
+          "title": "CA Public Key delivery to relying parties",
+          "normative_status": "STATED",
+          "narrative_markdown": "The Public Keys of GTS CAs are made available from the online Repository at\nhttps://pki.goog/repository/. Additionally, the Public Keys of GTS root CAs\nare delivered through their inclusion into the root stores of software,\noperating systems, and equipment manufacturers."
+        },
+        {
+          "number": "6.1.5",
+          "title": "Key sizes",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS Root CA key pairs are either RSA keys whose encoded modulus size is 4096\nbits, or ECDSA keys which are a valid point on the NIST P-384 or P-256 elliptic\ncurve.\nGTS Subordinate CA key pairs are either RSA keys whose encoded modulus size is\n2048 bits, or ECDSA keys which are a valid point on the NIST P-384 or P-256\nelliptic curve.\nThe following algorithms and key lengths are permissible for subscriber\ncertificates:\n| Type | Permissible values |\n| RSA | 2048, 3072, 4096 |\n| ECDSA | NIST P-256, P-384 |"
+        },
+        {
+          "number": "6.1.6",
+          "title": "Public Key parameters generation and quality checking",
+          "normative_status": "STATED",
+          "narrative_markdown": "The following additional requirements apply to RSA keys:\n\u2022 the public exponent must be an odd number equal to 3 or more,\n\u2022 the public exponent is in the range between 2^16 + 1 and 2^256 - 1,\n\u2022 the modulus is an odd number,\n\u2022 the modulus is not the power of a prime, and\n\u2022 the modulus has no factors smaller than 752.\nThe validity of all ECDSA keys is confirmed using either the ECC Full Public Key\nValidation Routine or the ECC Partial Public Key Validation Routine."
+        },
+        {
+          "number": "6.1.7",
+          "title": "Key usage purposes (as per X.509 v3. key usage field)",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 7, Certificate Profiles."
+        },
+        {
+          "number": "6.2",
+          "title": "Private Key protection and cryptographic module engineering controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS implements physical and logical safeguards to prevent unauthorized\nCertificate issuance. Protection of the Private Key outside the validated system\nor device specified in Section 6.2.7 consists of physical security, encryption,\nor a combination of both, implemented in a manner that prevents disclosure of\nthe Private Key.\nGTS encrypts its Private Keys with an algorithm and key-length that, according\nto the state of the art, are capable of withstanding cryptanalytic attacks for\nthe residual life of the encrypted key or key part."
+        },
+        {
+          "number": "6.2.1",
+          "title": "Cryptographic module standards and controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "All CA Private Keys used to sign certificates, CRLs, or any related information\nleverage hardware security modules meeting FIPS 140-2 Level 3 or higher or\nCommon Criteria EAL4+ security specifications. Cryptography leveraged to protect\nthis information is selected to withstand cryptanalytic attacks for the lifetime\nof the encrypted key.\nCA Private Keys are kept in a physically secure location, and are never stored\nunencrypted outside of hardware security modules."
+        },
+        {
+          "number": "6.2.2",
+          "title": "Private Key (n out of m) multi-person control",
+          "normative_status": "STATED",
+          "narrative_markdown": "All access to GTS Private Keys requires multiple persons performing in Trusted\nRoles, for both physical and logical access. This is true for all copies of\nPrivate Keys, including backups."
+        },
+        {
+          "number": "6.2.3",
+          "title": "Private Key escrow",
+          "normative_status": "STATED",
+          "narrative_markdown": "The Private Keys of GTS CAs are not escrowed."
+        },
+        {
+          "number": "6.2.4",
+          "title": "Private Key backup",
+          "normative_status": "STATED",
+          "narrative_markdown": "Backups of CA Private Keys are stored in a secure manner in accordance with\napplicable GTS policy."
+        },
+        {
+          "number": "6.2.5",
+          "title": "Private Key archival",
+          "normative_status": "STATED",
+          "narrative_markdown": "Private Keys belonging to GTS CAs are not archived by parties other than GTS."
+        },
+        {
+          "number": "6.2.6",
+          "title": "Private Key transfer into or from a cryptographic module",
+          "normative_status": "STATED",
+          "narrative_markdown": "Private Keys generated on behalf of a Subordinate CA are encrypted for transport\nto the Subordinate CA.\nAll transfers of Private Keys into or from a cryptographic module are performed\nin accordance with the procedures specified by the vendor of the relevant\ncryptographic module."
+        },
+        {
+          "number": "6.2.7",
+          "title": "Private Key storage on cryptographic module",
+          "normative_status": "STATED",
+          "narrative_markdown": "See 6.2.1"
+        },
+        {
+          "number": "6.2.8",
+          "title": "Method of activating Private Key",
+          "normative_status": "STATED",
+          "narrative_markdown": "Private Keys are activated in accordance with applicable instructions specified\nby the cryptographic module manufacturer"
+        },
+        {
+          "number": "6.2.9",
+          "title": "Method of deactivating Private Key",
+          "normative_status": "STATED",
+          "narrative_markdown": "Private Keys are deactivated in accordance with applicable instructions\nspecified by the cryptographic module manufacturer."
+        },
+        {
+          "number": "6.2.10",
+          "title": "Method of destroying Private Key",
+          "normative_status": "STATED",
+          "narrative_markdown": "Private Keys are destroyed in accordance with applicable instructions specified\nby the cryptographic module manufacturer. In addition GTS policy on destruction\nof highly confidential information is followed."
+        },
+        {
+          "number": "6.2.11",
+          "title": "Cryptographic Module Rating",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 6.2.1."
+        },
+        {
+          "number": "6.3",
+          "title": "Other aspects of Key Pair management",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.3.1",
+          "title": "Public Key archival",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "6.3.2",
+          "title": "Certificate operational periods and key pair usage periods",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificates are valid from the moment of signing, unless otherwise specified in\nthe Certificate validity structure, until the Certificate expiration time.\nLeaf Certificates are issued for a period of 93 days or less. SXG subscriber\ncertificates are issued for a period of 48 days or less. A day is measured as\n86,400 seconds."
+        },
+        {
+          "number": "6.4",
+          "title": "Activation data",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.4.1",
+          "title": "Activation data generation and installation",
+          "normative_status": "STATED",
+          "narrative_markdown": "Activation data used to activate GTS CA Private Keys is generated during a key\nceremony as described in section 6.1.1. The activation data is transferred to a\nperson performing in a trusted role to use it or store it. The delivery method\nmaintains the confidentiality and the integrity of the activation data."
+        },
+        {
+          "number": "6.4.2",
+          "title": "Activation data protection",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS CA activation data is protected from unauthorized disclosure via both\nlogical and physical access control mechanisms."
+        },
+        {
+          "number": "6.4.3",
+          "title": "Other aspects of activation data",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "6.5",
+          "title": "Computer security controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.5.1",
+          "title": "Specific computer security technical requirements",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS CA system information is protected from unauthorized access through a\ncombination of operating system controls, physical controls and network security\ncontrols. Network security controls are specified in Section 6.7.\nCA systems enforce multi-factor authentication for all accounts capable of\ndirectly causing Certificate issuance."
+        },
+        {
+          "number": "6.5.2",
+          "title": "Computer security rating",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "6.6",
+          "title": "Life cycle technical controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.6.1",
+          "title": "System development controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS uses software that has been formally tested for suitability and fitness for\npurpose. Hardware is procured through a managed process leveraging\nindustry-standard vendors.\nGTS performs linting multiple times throughout the Certificate issuance process.\n\u2022 Before constructing a precertificate, various checks are performed on the\ncustomer supplied data.\n\u2022 For each Certificate request, GTS creates simulated precertificates, which\nare issued by a testing CA. These precertificates are linted to ensure no\nerrors occurred.\n\u2022 GTS performs the same pre-issuance linting on publicly trusted\nprecertificates.\n\u2022 When the precertificate is submitted to CT logs. Linting is performed on\nSCTs to ensure compliance with root program CT policies.\n\u2022 All pre-issuance lints performed on the precertificates are performed on the\nfinal certificate during issuance, as well as additional post-issuance\nlinting to ensure the certificate is compliant and formed properly.\nIf there are errors discovered by a lint or check at any point during the\nissuance process. GTS is alerted and performs an investigation to determine what\naction needs to be taken.\nGTS may perform linting on the corpus of its unexpired, unrevoked Subscriber\ncertificates whenever it updates the linting software."
+        },
+        {
+          "number": "6.6.2",
+          "title": "Security management controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "Google has established an information security organization which implements and\noperates a framework of internal controls that comprises technical,\norganizational, and procedural measures. GTS follows applicable Google\nframeworks and controls."
+        },
+        {
+          "number": "6.6.3",
+          "title": "Life cycle security controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "System access is managed on an individual basis and at several levels including\nthe assignment of operating system privileges to the user accounts of\nindividuals performing in Trusted Roles."
+        },
+        {
+          "number": "6.7",
+          "title": "Network security controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS's certificate systems are protected by Google's security infrastructure and\na GTS-specific set of controls that implement the CA/Browser Forum's Network and\nCertificate System Security Requirements.\nGoogle has published its\nGoogle infrastructure security design overview (https://cloud.google.com/docs/security/infrastructure/design)\nto provide information on how security is provided through the entire\ninformation processing lifecycle at Google, and how it is used to protect GTS\nservices while meeting our security needs.\nIdentified vulnerabilities affecting Certificate Systems, Security Support\nSystems, and Network Boundary Controls are addressed in accordance with\napplicable laws, regulations and policy requirements. They are assessed and\nremediated within timelines that are commensurate to the risk they pose.\nTypically, critical and high-risk vulnerabilities are remediated within 30 days,\nmedium-risk vulnerabilities are remediated within 90 days, and low-risk\nvulnerabilities are remediated within 180 days."
+        },
+        {
+          "number": "6.8",
+          "title": "Time-stamping",
+          "normative_status": "STATED",
+          "narrative_markdown": "All logs contain synchronized time stamps."
+        }
+      ],
+      "extracted_algorithms": [
+        "RSA-4096",
+        "RSA-3072",
+        "RSA-2048",
+        "ECDSA-P256",
+        "ECDSA-P384"
+      ],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [
+        "FIPS 140-2 Level 3"
+      ],
+      "extracted_extensions": [],
+      "compliance_badges": [
+        "High Assurance HSM",
+        "M-of-N Quorum"
+      ]
+    },
+    "7": {
+      "section_number": 7,
+      "title": "CERTIFICATE, CRL, AND OCSP PROFILES",
+      "rfc3647_reference": "RFC 3647 \u00a74.7",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "csprng_serial_entropy_min_bits": 64,
+        "subscriber_max_validity_days": 93,
+        "root_ca_max_validity_days": 9132
+      },
+      "control_provenance": {
+        "csprng_serial_entropy_min_bits": [
+          {
+            "subsection": "7.1.2.7.2",
+            "source_text": "number greater than zero (0) and less than 2\u00b9\u2075\u2079 containing at least 64 bits of output from a CSPRNG. | | signature | See section 7.1.3.2 | | issuer | Byte-for-byte identical to th"
+          }
+        ],
+        "subscriber_max_validity_days": [
+          {
+            "subsection": "6.3.2",
+            "source_text": "validity structure, until the Certificate expiration time. Leaf Certificates are issued for a period of 93 days or less. SXG subscriber certificates are issued for a period of 48 days or less. A day"
+          }
+        ],
+        "root_ca_max_validity_days": [
+          {
+            "subsection": "7",
+            "source_text": "otBefore | One day prior to the time of signing | The time of signing | | notAfter | 2922 days (approx. 8 years) after notBefore | 9132 days (approx. 25 years) after notBefore | ### **7.1.2.1.2. Root CA extensions** Any"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "7.1",
+          "title": "Certificate profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificates conform to RFC 5280, Internet X.509 Public Key Infrastructure\nCertificate and CRL Profile. Certificate extensions and their criticality, as\nwell as cryptographic algorithm object identifiers, are populated according to\nthe IETF RFC 5280 standard. Moreover, GTS meets the technical requirements set\nforth in Section 6.1.5 and Section 6.1.6.\nWhere stipulations of RFC 5280 are in conflict with applicable requirements of\nthe CA/Browser Forum, the CA/Browser Forum requirements are followed."
+        },
+        {
+          "number": "7.1.1",
+          "title": "Version number(s)",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificates are of type X.509 v3."
+        },
+        {
+          "number": "7.1.2",
+          "title": "Certificate content and extensions",
+          "normative_status": "STATED",
+          "narrative_markdown": "This section specifies the additional requirements for certificate content and\nextensions for certificates.\nAll certificates GTS issues comply with one of the following certificate\nprofiles derived from RFC 5280. Except as explicitly noted, all normative\nrequirements imposed by RFC 5280 shall apply, in addition to the normative\nrequirements imposed by this document. See RFC 5280, Appendix B for further\ninformation."
+        },
+        {
+          "number": "7.1.2.1",
+          "title": "Root CA certificate profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "| Field | Content |\n| version | v3 |\n| serialNumber | A non-sequential number greater than zero (0) and less than 2\u00b9\u2075\u2079 containing at least 64 bits of output from a CSPRNG. |\n| signature | See section 7.1.3.2 |\n| issuer | Byte-for-byte identical to the encoded subject |\n| validity | See section 7.1.2.1.1 |\n| subject | Contains countryName , organizationName and commonName . |\n| subjectPublicKeyInfo | See section 7.1.3.1 |\n| extensions | See section 7.1.2.1.2 |\n| signatureAlgorithm | Byte-for-byte identical to the tbsCertificate.signature . |\nNote: The GlobalSign R4 root does not follow the current root CA certificate\nprofile as it predates today's standards."
+        },
+        {
+          "number": "7.1.2.1.1",
+          "title": "Root CA validity",
+          "normative_status": "STATED",
+          "narrative_markdown": "| Field | Minimum | Maximum |\n| notBefore | One day prior to the time of signing | The time of signing |\n| notAfter | 2922 days (approx. 8 years) after notBefore | 9132 days (approx. 25 years) after notBefore |"
+        },
+        {
+          "number": "7.1.2.1.2",
+          "title": "Root CA extensions",
+          "normative_status": "STATED",
+          "narrative_markdown": "Any extension not mentioned is always absent from the certificate.\n| Extension | Presence | Critical | Content |\n| basicConstraints | ALWAYS | Y | cA is TRUE, pathLenConstraint is not set |\n| keyUsage | ALWAYS | Y | keyCertSign and cRLSign are set, digitalSignature may be set, other bits are not set |\n| subjectKeyIdentifier | ALWAYS | N | 160-bit SHA-1 hash of subjectPublicKey [RFC 5280] |"
+        },
+        {
+          "number": "7.1.2.1.3",
+          "title": "Root CA authority key identifier",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "7.1.2.1.4",
+          "title": "Root CA basic constraints",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 7.1.2.1.2."
+        },
+        {
+          "number": "7.1.2.2",
+          "title": "Cross-certified subordinate CA certificate profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS issues cross-certified subordinate CA Certificates. The Certificate profile\nis identical to the subordinate TLS CA Certificate profile found in Section\n7.1.2.6."
+        },
+        {
+          "number": "7.1.2.3",
+          "title": "Technically constrained non-TLS subordinate CA certificate profile",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not issue technically constrained non-TLS subordinate\nCA Certificates."
+        },
+        {
+          "number": "7.1.2.4",
+          "title": "Technically constrained precertificate signing CA certificate profile",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not issue technically constrained precertificate\nsigning CA Certificates."
+        },
+        {
+          "number": "7.1.2.5",
+          "title": "Technically constrained TLS subordinate CA certificate profile",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not issue Technically constrained TLS subordinate CA\nCertificates."
+        },
+        {
+          "number": "7.1.2.6",
+          "title": "TLS subordinate CA certificate profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "Any field not mentioned is always absent from the Certificate.\n| Field | Content |\n| tbsCertificate | |\n`version` | v3\n`serialNumber` | A non-sequential number greater than zero (0) and less than 2\u00b9\u2075\u2079 containing at least 64 bits of output from a CSPRNG.\n`signature` | See section 7.1.3.2.\n`issuer` | Byte-for-byte identical to the `subject` field of the Issuing CA.\n`validity` |\n`notBefore` | Not earlier than one day before the time of signing; not later than the time of signing\n`notAfter` | Not earlier than the time of signing.\n`subject` | Contains `countryName`, `organizationName` and `commonName`\n`subjectPublicKeyInfo` | See section 7.1.3.1.\n`extensions` | See section 7.1.2.6.1.\nsignatureAlgorithm | Byte-for-byte identical to the tbsCertificate.signature.\nsignature |"
+        },
+        {
+          "number": "7.1.2.6.1",
+          "title": "TLS subordinate CA extensions",
+          "normative_status": "STATED",
+          "narrative_markdown": "Any extension not mentioned is always absent from the certificate.\n| Extension | Presence | Critical | Content |\n| authorityKeyIdentifier | ALWAYS | N | Identical to the subjectKeyIdentifier field of the Issuing CA. |\n| basicConstraints | ALWAYS | Y | cA is TRUE, pathLenConstraint field is set to 0. |\n| certificatePolicies | ALWAYS | N | Contains the DV certificate policyIdentifier ( 2.23.140.1.2.1 ). |\n| CRLDistributionPoints | ALWAYS | N | HTTP URL of the Issuing CA's CRL service for this certificate. |\n| keyUsage | ALWAYS | Y | keyCertSign and cRLSign are set, digitalSignature may be set, other bits are not set |\n| subjectKeyIdentifier | ALWAYS | N | 160-bit SHA-1 hash of subjectPublicKey [RFC 5280] |\n| extkeyUsage | ALWAYS | N | Includes id-kp-serverAuth and may include id-kp-clientAuth ; does not include other values [RFC 5280] |\n| authorityInformationAccess | ALWAYS | N | Contains the HTTP URL of the Issuing CA's certificate and may contain the HTTP URL of the Issuing CA's OCSP responder |"
+        },
+        {
+          "number": "7.1.2.7",
+          "title": "Subscriber (server) certificate profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "7.1.2.7.1",
+          "title": "Subscriber certificate types",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS issues Domain Validated (DV) TLS Subscriber certificates and Signed HTTP\nExchange (SXG) subscriber certificates. Differences between the two profiles are\ndescribed in the respective subsections below."
+        },
+        {
+          "number": "7.1.2.7.2",
+          "title": "Domain validated",
+          "normative_status": "STATED",
+          "narrative_markdown": "Any field not mentioned is always absent from the certificate or empty.\n| Field | Description |\n| version | v3 |\n| serialNumber | A non-sequential number greater than zero (0) and less than 2\u00b9\u2075\u2079 containing at least 64 bits of output from a CSPRNG. Unique per Issuing CA. |\n| signature | See Section 7.1.3.2. |\n| issuer | Byte-for-byte identical to the subject field of the Issuing CA. |\n| validity - notBefore | A value within 48 hours of the certificate signing operation. |\n| validity - notAfter | See section 6.3.2. |\n| subject | Either an empty sequence or contains the commonName only, where the value is derived from the subjectAltName extension according to Section 7.1.4.3. |\n| subjectPublicKeyInfo | See Section 7.1.3.1. |\n| extensions | See Section 7.1.2.7.6. |\n| signatureAlgorithm | Byte-for-byte identical to the tbsCertificate.signature . |"
+        },
+        {
+          "number": "7.1.2.7.3",
+          "title": "Individual validated",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not issue Individual validated certificates."
+        },
+        {
+          "number": "7.1.2.7.4",
+          "title": "Organization validated",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not issue Organization validated leaf certificates."
+        },
+        {
+          "number": "7.1.2.7.5",
+          "title": "Extended validation",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not issue Extended validation certificates."
+        },
+        {
+          "number": "7.1.2.7.6",
+          "title": "Subscriber certificate extensions",
+          "normative_status": "STATED",
+          "narrative_markdown": "Any extension not mentioned is always absent from the certificate."
+        },
+        {
+          "number": "7.1.2.7.6.1",
+          "title": "TLS extensions",
+          "normative_status": "STATED",
+          "narrative_markdown": "| Extension | Presence | Critical | Description |\n| authorityInformationAccess | ALWAYS | N | See section 7.1.2.7.7. |\n| authorityKeyIdentifier | ALWAYS | N | keyIdentifier is identical to the subjectKeyIdentifier field of the Issuing CA. |\n| certificatePolicies | ALWAYS | N | Contains the DV certificate policyIdentifier ( 2.23.140.1.2.1 ). |\n| extKeyUsage | ALWAYS | N | Includes id-kp-serverAuth and may include id-kp-clientAuth [RFC 5280] |\n| subjectAltName | ALWAYS | * | Marked critical if subject is empty, not marked critical otherwise. Contains at least one name and all names are of type dNSName or iPAddress . |\n| keyUsage | ALWAYS | Y | digitalSignature bit is always set, keyEncipherment bit may be set if the certificate's subjectPublicKeyInfo identifies an RSA public key. |\n| basicConstraints | MAY | Y | cA is FALSE if present. |\n| crlDistributionPoints | ALWAYS | N | Contains the HTTP URL of the Issuing CA's CRL service for this certificate. |\n| Signed Certificate Timestamp List | ALWAYS | N | Contains at least two SignedCertificateTimestamp [RFC 6962] for a PreCert LogEntryType that corresponds to the current certificate. |\n| subjectKeyIdentifier | MAY | N | Contains 160-bit SHA-1 hash of subjectPublicKey [RFC 5280] if present. |"
+        },
+        {
+          "number": "7.1.2.7.6.2",
+          "title": "SXG extensions",
+          "normative_status": "STATED",
+          "narrative_markdown": "| Extension | Presence | Critical | Description |\n| extKeyUsage | ALWAYS | N | Includes id-kp-serverAuth [RFC 5280] only. |\n| canSignHttpExchanges | ALWAYS | N | Contains the NULL value. |\n| Any other extension | * | * | Identical to the table in 7.1.2.7.6.1 |\nNote: canSignHttpExchanges is defined as OID 1.3.6.1.4.1.11129.2.1.22."
+        },
+        {
+          "number": "7.1.2.7.7",
+          "title": "Subscriber certificate authority information access",
+          "normative_status": "STATED",
+          "narrative_markdown": "| Access Method | OID | Access Location | Presence | Description |\n| id-ad-ocsp | 1.3.6.1.5.5.7.48.1 | uniformResourceIdentifier | OPTIONAL | A HTTP URL of the Issuing CA's OCSP responder. |\n| id-ad-caIssuers | 1.3.6.1.5.5.7.48.2 | uniformResourceIdentifier | ALWAYS | A HTTP URL of the Issuing CA's certificate. |"
+        },
+        {
+          "number": "7.1.2.7.8",
+          "title": "Subscriber certificate basic constraints",
+          "normative_status": "STATED",
+          "narrative_markdown": "See section 7.1.2.7.6."
+        },
+        {
+          "number": "7.1.2.7.9",
+          "title": "Subscriber certificate certificate policies",
+          "normative_status": "STATED",
+          "narrative_markdown": "See section 7.1.2.7.6."
+        },
+        {
+          "number": "7.1.2.7.10",
+          "title": "Subscriber certificate extended key usage",
+          "normative_status": "STATED",
+          "narrative_markdown": "See section 7.1.2.7.6."
+        },
+        {
+          "number": "7.1.2.7.11",
+          "title": "Subscriber certificate key usage",
+          "normative_status": "STATED",
+          "narrative_markdown": "See section 7.1.2.7.6."
+        },
+        {
+          "number": "7.1.2.7.12",
+          "title": "Subscriber certificate subject alternative name",
+          "normative_status": "STATED",
+          "narrative_markdown": "See section 7.1.2.7.6."
+        },
+        {
+          "number": "7.1.2.8",
+          "title": "OCSP responder certificate profile",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not issue OCSP responder certificates."
+        },
+        {
+          "number": "7.1.2.9",
+          "title": "Precertificate profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS uses directly issued precertificates only. The precertificate profile is the\nsame as the respective subscriber Certificate profile, except for the\ndifferences specified in section 7.1.2.9.1."
+        },
+        {
+          "number": "7.1.2.9.1",
+          "title": "Precertificate profile extensions - directly issued",
+          "normative_status": "STATED",
+          "narrative_markdown": "| Extension | Presence | Critical | Description |\n| Precertificate Poison | ALWAYS | Y | Contains an extnValue OCTET STRING of 0500 . |\n| Signed Certificate Timestamp List | NEVER | - | |\n| Any other extension | * | * | Identical to the table in section 7.1.2.7.6. |"
+        },
+        {
+          "number": "7.1.2.9.2",
+          "title": "Precertificate profile extensions - precertificate CA issued",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not issue precertificates with a precertificate CA."
+        },
+        {
+          "number": "7.1.2.9.3",
+          "title": "Precertificate poison",
+          "normative_status": "STATED",
+          "narrative_markdown": "See section 7.1.2.9.1."
+        },
+        {
+          "number": "7.1.2.9.4",
+          "title": "Precertificate authority key identifier",
+          "normative_status": "NOT_APPLICABLE",
+          "narrative_markdown": "Not applicable. GTS does not issue precertificates with a precertificate CA."
+        },
+        {
+          "number": "7.1.2.10",
+          "title": "Common CA fields",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "7.1.3",
+          "title": "Algorithm object identifiers",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS does not issue any subscriber Certificates or subordinate CA Certificates\nusing the SHA-1 hash algorithm."
+        },
+        {
+          "number": "7.1.3.1",
+          "title": "SubjectPublicKeyInfo",
+          "normative_status": "STATED",
+          "narrative_markdown": "The following requirements apply to the subjectPublicKeyInfo field within a\ncertificate or precertificate. No other encodings are permitted."
+        },
+        {
+          "number": "7.1.3.1.1",
+          "title": "RSA",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS follows the BRs for indicating usage of RSA."
+        },
+        {
+          "number": "7.1.3.1.2",
+          "title": "ECDSA",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS follows the BRs for P-256 and P-384 keys.\nGTS does not support P-521 keys."
+        },
+        {
+          "number": "7.1.3.2",
+          "title": "Signature AlgorithmIdentifier",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS conforms to all the requirements for the usage of the AlgorithmIdentifier\nand AlgorithmIdentifier-derived type in the context of signatures listed in\nthe BRs."
+        },
+        {
+          "number": "7.1.3.2.1",
+          "title": "RSA",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS uses the following signature algorithms and its corresponding encodings from\nthe BRs:\n\u2022 RSASSA-PKCS1-v1_5 with SHA-256\n\u2022 RSASSA-PKCS1-v1_5 with SHA-384\n\u2022 RSASSA-PKCS1-v1_5 with SHA-512"
+        },
+        {
+          "number": "7.1.3.2.2",
+          "title": "ECDSA",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS uses the appropriate signature algorithm and encoding based upon the signing\nkey as stated in the BRs for P-256 and P-384 signing keys.\nGTS does not sign with P-521 keys."
+        },
+        {
+          "number": "7.1.4",
+          "title": "Name forms",
+          "normative_status": "STATED",
+          "narrative_markdown": "This section details encoding rules that apply to all Certificates issued by\nGTS. Further restrictions may be specified within Section 7.1.2. These\nrestrictions do not supersede these requirements."
+        },
+        {
+          "number": "7.1.4.1",
+          "title": "Name encoding",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "7.1.4.2",
+          "title": "Subject attribute encoding",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "7.1.4.3",
+          "title": "Subscriber certificate Common Name attribute",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "7.1.4.4",
+          "title": "Other Subject Attributes",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "7.1.5",
+          "title": "Name constraints",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "7.1.6",
+          "title": "Certificate policy object identifier",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "7.1.6.1",
+          "title": "Reserved certificate policy identifiers",
+          "normative_status": "STATED",
+          "narrative_markdown": "Root CA certificates do not contain the certificatePolicies extension.\nSubscriber certificates include one or more of the following Object Identifiers,\ndepending on their type and the method of validation used.\n\u2022\nCABF TLS Baseline Requirements:\n\u2022 Domain Validated (DV) Certificates 2.23.140.1.2.1\n\u2022\nGTS Policies:\n\u2022 GTS Certificate Policy 1.3.6.1.4.1.11129.2.5.3\n\u2022 Signed HTTP Exchanges 1.3.6.1.4.1.11129.2.5.3.1"
+        },
+        {
+          "number": "7.1.7",
+          "title": "Usage of policy constraints extension",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "7.1.8",
+          "title": "Policy qualifiers syntax and semantics",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "7.1.9",
+          "title": "Processing semantics for the critical Certificate Policies extension",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "7.2",
+          "title": "CRL profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS issues CRLs in accordance with the profile specified below.\nGTS does not issue indirect CRLs.\n| Field | Content |\n| version | v2 |\n| signature | See section 7.1.3. |\n| issuer | Byte-for-byte identical to the subject field of the Issuing CA |\n| thisUpdate | Issue date of the CRL |\n| nextUpdate | For CRLs covering Subscriber Certificates, at most 10 days after the thisUpdate . For other CRLs, at most 12 months after the thisUpdate |\n| revokedCertificates | Certificates that have been revoked and the corresponding entry has yet to appear on at least one regularly scheduled CRL beyond the revoked Certificate's validity period. |\n| extensions | See the \"CRL Extensions\" table in section 7.2.2. |\n| signatureAlgorithm | Encoded value Byte-for-byte identical to the tbsCertList signature . |\n| signature | Signature covering the CRL signed by the associated CA. |"
+        },
+        {
+          "number": "7.2.1",
+          "title": "Version number(s)",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificate Revocation Lists are of type X.509 v2."
+        },
+        {
+          "number": "7.2.2",
+          "title": "CRL and CRL entry extensions",
+          "normative_status": "STATED",
+          "narrative_markdown": "Table: CRL Extensions\nAny other extension or field is always absent from the CRL.\n| Extension | Presence | Critical | Content |\n| authorityKeyIdentifier | ALWAYS | N | Identical to the subjectKeyIdentifier field of the Issuing CA. |\n| CRLNumber | ALWAYS | N | INTEGER greater than or equal to zero (0) and less than 2\u00b9\u2075\u2079, and follows a strictly increasing sequence |\n| IssuingDistributionPoint | * | Y | See section 7.2.2.1. |\nTable: revokedCertificates Component\n| Component | Presence | Content |\n| serialNumber | ALWAYS | Byte-for-byte identical to the serialNumber contained in the revoked certificate. |\n| revocationDate | ALWAYS | Date and time of revocation. The revocation date may be backdated if the reasonCode is keyCompromise . |\n| crlEntryExtensions | * | See the \"crlEntryExtensions Component\" table |\nTable: crlEntryExtensions Component\nAny other extension or field is always absent from the CRL.\n| CRL Entry Extension | Content |\n| reasonCode | When present (OID 2.5.29.21), not marked critical and indicates the most appropriate reason for revocation of the Certificate. Present unless the CRL entry is for a certificate not technically capable of causing issuance and the revocation reason is unspecified (0). |\nGTS supports all RFC 5280 reasonCodes listed in the BRs except for the\naffiliationChanged reasonCode.\nTools that GTS provides to the Subscriber allow for these options to be easily\nspecified when the Subscriber requests revocation of their certificate, with the\ndefault value being that no revocation reason is provided (i.e. the default\ncorresponds to the CRLReason \"unspecified (0)\" which results in no reasonCode\nextension being provided in the CRL). For revocation requests made via ACME, the\nreason code can be selected during the ACME workflow.\nThe privilegeWithdrawn reasonCode is not available to the Subscriber as a\nrevocation reason option, because the use of this reasonCode is determined by\nGTS and not the Subscriber.\nWhen GTS obtains verifiable evidence of Key Compromise for a certificate whose\nCRL entry does not contain a reasonCode extension or has a reasonCode\nextension with a non-keyCompromise reason, GTS may update the CRL entry to\nenter keyCompromise as the CRLReason in the reasonCode extension.\nAdditionally, GTS may update the revocation date in a CRL entry when it is\ndetermined that the private key of the certificate was compromised prior to the\nrevocation date that is indicated in the CRL entry for that certificate."
+        },
+        {
+          "number": "7.2.2.1",
+          "title": "CRL issuing distribution point",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS only uses partitioned CRLs for subscriber Certificates and follows the\nrequirements listed in the BRs.\nThe indirectCRL and onlyContainsAttributeCerts fields are set to FALSE."
+        },
+        {
+          "number": "7.3",
+          "title": "OCSP profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS provides an OCSP service for TLS certificates which conforms to the RFC 6960\nstandard.\nIf an OCSP response is for a Root CA or Subordinate CA Certificate, including\nCross-Certified Subordinate CA Certificates, and that certificate has been\nrevoked, then the revocationReason field within the RevokedInfo of the\nCertStatus is present.\nThe CRLReason indicated contains a value permitted for CRLs, as specified in\nSection 7.2.2."
+        },
+        {
+          "number": "7.3.1",
+          "title": "Version number(s)",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "7.3.2",
+          "title": "OCSP extensions",
+          "normative_status": "STATED",
+          "narrative_markdown": "The singleExtensions of OCSP responses does not contain the reasonCode (OID\n2.5.29.21) CRL entry extension."
+        }
+      ],
+      "extracted_algorithms": [
+        "ECDSA-P256",
+        "ECDSA-P384"
+      ],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "8": {
+      "section_number": 8,
+      "title": "COMPLIANCE AUDIT AND OTHER ASSESSMENTS",
+      "rfc3647_reference": "RFC 3647 \u00a74.8",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "audit_schemes": [
+          "WebTrust for CAs"
+        ],
+        "audit_frequency": "annual"
+      },
+      "control_provenance": {
+        "audit_schemes": [
+          {
+            "subsection": "8.2",
+            "source_text": "dit; \u2022 The ability to conduct an audit against the WebTrust Principles and Criteria for Certification Authorities; \u2022 Employs individuals who have proficiency in examining Public Key Infrastruct"
+          }
+        ],
+        "audit_frequency": [
+          {
+            "subsection": "8.1",
+            "source_text": "Compliance audits are conducted at least annually. Compliance audits of GTS CAs are performed by a public accounting firm that po"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "8.1",
+          "title": "Frequency or circumstances of assessment",
+          "normative_status": "STATED",
+          "narrative_markdown": "Compliance audits are conducted at least annually."
+        },
+        {
+          "number": "8.2",
+          "title": "Identity/qualifications of assessor",
+          "normative_status": "STATED",
+          "narrative_markdown": "Compliance audits of GTS CAs are performed by a public accounting firm that\npossesses the following qualifications and skills:\n\u2022 Independence from the subject of the audit;\n\u2022 The ability to conduct an audit against the WebTrust Principles and Criteria\nfor Certification Authorities;\n\u2022 Employs individuals who have proficiency in examining Public Key\nInfrastructure technology, information security tools and techniques,\ninformation technology and security auditing, and the third-party\nattestation function;\n\u2022 Is a licensed WebTrust practitioner;\n\u2022 Is bound by law, government regulation, or a professional code of ethics;\nand\n\u2022 Except in the case of an Internal Government Auditing Agency, maintains\nProfessional Liability/Errors & Omissions insurance with policy limits of at\nleast one million US dollars in coverage."
+        },
+        {
+          "number": "8.3",
+          "title": "Assessor's relationship to assessed entity",
+          "normative_status": "STATED",
+          "narrative_markdown": "Compliance audits of GTS CAs are performed by a public accounting firm that is\nindependent of the subject of the audit."
+        },
+        {
+          "number": "8.4",
+          "title": "Topics covered by assessment",
+          "normative_status": "STATED",
+          "narrative_markdown": "Annual compliance audits of GTS CAs include an assessment of the controls GTS\nhas implemented to ensure the secure operation of its CAs. In particular they\ncover an assessment of GTS's compliance with the applicable WebTrust Principles\nand Criteria for Certification Authorities as published by\nCPA Canada (https://webtrust.org).\nThe Audit Reports are published at (https://pki.goog/)."
+        },
+        {
+          "number": "8.5",
+          "title": "Actions taken as a result of deficiency",
+          "normative_status": "STATED",
+          "narrative_markdown": "If a material deficiency in the design or operation of a control is identified\nduring an audit, GTS's CA Policy Authority determines whether remediating\nactions are required and how these will be implemented. GTS seeks the input of\nits Qualified Auditor regarding the remediation plans it makes and implements\nthe remediation action within a commercially reasonable period of time."
+        },
+        {
+          "number": "8.6",
+          "title": "Communication of results",
+          "normative_status": "STATED",
+          "narrative_markdown": "The Audit Report is made publicly available no later than three months after the\nend of the audit period. GTS is not required to make publicly available any\ngeneral audit findings that do not impact the overall audit opinion. In the\nevent of a delay greater than three months, and if so requested by an\nApplication Software Supplier, GTS will provide an explanatory letter signed by\nits Qualified Auditor.\nThe Audit Report covers the relevant systems and processes used in the issuance\nof all Certificates that assert one or more of the policy identifiers listed in\nSection 7.1.6.1. The Audit Report states explicitly which CAs, certification\npractices, and locations it covers."
+        },
+        {
+          "number": "8.7",
+          "title": "Self-Audits",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS performs quarterly internal audits of the Certificates it issues, which\naudits comply with the requirements of Section 8.7 of the CABF TLS Baseline\nRequirements.\nGTS does not use Delegated Third Parties in the Certificate Management Process.\nAll third parties who are involved in performing or fulfilling the requirements\nof this CP/CPS are within the scope of GTS's audits."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "9": {
+      "section_number": 9,
+      "title": "OTHER BUSINESS AND LEGAL MATTERS",
+      "rfc3647_reference": "RFC 3647 \u00a74.9",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {},
+      "subsections": [
+        {
+          "number": "9.1",
+          "title": "Fees",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.1.1",
+          "title": "Certificate issuance or renewal fees",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS may charge Subscribers for the issuance, management and renewal of\nCertificates. GTS does not charge for the revocation of certificates it has\nissued."
+        },
+        {
+          "number": "9.1.2",
+          "title": "Certificate access fees",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.1.3",
+          "title": "Revocation or status information access fees",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS does not charge a fee as a condition of making the CRLs required by this\nCP/CPS available in a Repository or otherwise available to Relying Parties. GTS\nmay however charge a fee for providing customized CRLs, OCSP services, or other\nvalue-added revocation and status information services. GTS does not permit\naccess to revocation information, Certificate status information, or time\nstamping in its Repository by third parties that provide products or services\nthat utilize such Certificate status information without GTS's prior express\nwritten consent."
+        },
+        {
+          "number": "9.1.4",
+          "title": "Fees for other services",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS does not charge a fee for access to this CP/CPS. Any use made for purposes\nother than simply viewing the document, such as reproduction, redistribution,\nmodification, or creation of derivative works, shall be subject to a license\nagreement with GTS."
+        },
+        {
+          "number": "9.1.5",
+          "title": "Refund policy",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.2",
+          "title": "Financial responsibility",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.2.1",
+          "title": "Insurance coverage",
+          "normative_status": "STATED",
+          "narrative_markdown": "Google maintains general liability insurance coverage inclusive of GTS."
+        },
+        {
+          "number": "9.2.2",
+          "title": "Other assets",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.2.3",
+          "title": "Insurance or warranty coverage for end-entities",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.3",
+          "title": "Confidentiality of business information",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.3.1",
+          "title": "Scope of confidential information",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.3.2",
+          "title": "Information not within the scope of confidential information",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificates and revocation data are not considered confidential information.\nFurthermore information is not considered confidential if its disclosure is\nmandated pursuant to this CP/CPS."
+        },
+        {
+          "number": "9.3.3",
+          "title": "Responsibility to protect confidential information",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.4",
+          "title": "Privacy of personal information",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.4.1",
+          "title": "Privacy plan",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS follows the Google Privacy Policy available at:\nhttps://www.google.com/policies/privacy/"
+        },
+        {
+          "number": "9.4.2",
+          "title": "Information treated as private",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 9.4.1."
+        },
+        {
+          "number": "9.4.3",
+          "title": "Information not deemed private",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 9.4.1."
+        },
+        {
+          "number": "9.4.4",
+          "title": "Responsibility to protect private information",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 9.4.1."
+        },
+        {
+          "number": "9.4.5",
+          "title": "Notice and consent to use private information",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 9.4.1."
+        },
+        {
+          "number": "9.4.6",
+          "title": "Disclosure pursuant to judicial or administrative process",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 9.4.1."
+        },
+        {
+          "number": "9.4.7",
+          "title": "Other information disclosure circumstances",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 9.4.1."
+        },
+        {
+          "number": "9.5",
+          "title": "Intellectual property rights",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS and its licensors, own the intellectual property rights in the GTS CA\nservices, including the Certificates, trademarks used in providing Certificate\nservices and this CP/CPS.\nCertificate and revocation information are the exclusive property of GTS. GTS\ngrants permission to reproduce and distribute certificates on a non-exclusive\nand royalty-free basis, provided that they are reproduced and distributed in\nfull. GTS does not allow derivative works of its Certificates or products\nwithout prior written permission.\nPrivate and Public Keys remain the property of the Subscribers who rightfully\nhold them. All secret shares (distributed elements) of the GTS Private Keys are\nthe property of GTS."
+        },
+        {
+          "number": "9.6",
+          "title": "Representations and warranties",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.6.1",
+          "title": "CA representations and warranties",
+          "normative_status": "STATED",
+          "narrative_markdown": "By issuing a Certificate, GTS makes the certificate warranties listed in 9.6.1\nof the CABF TLS Baseline Requirements."
+        },
+        {
+          "number": "9.6.2",
+          "title": "RA representations and warranties",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.6.3",
+          "title": "Subscriber representations and warranties",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS requires, as part of the Subscriber Agreement, that the Applicant make the\ncommitments and warranties in BR Section 9.6.3 for the benefit of GTS and the\nCertificate Beneficiaries.\nThe Subscriber Agreement may include additional representations and warranties."
+        },
+        {
+          "number": "9.6.4",
+          "title": "Relying party representations and warranties",
+          "normative_status": "STATED",
+          "narrative_markdown": "Relying Parties represent and warrant that: (a) they have read, understand and\nagree to this CP/CPS; (b) they have verified both the relevant GTS CA's\ncertificate and any other certificates in the certificate chain using the\nrelevant CRL or OCSP; (c) they will not use a certificate if the certificate has\nexpired or been revoked; (d) they have sufficient information to make an\ninformed decision as to the extent to which they choose to rely on the\ninformation in a certificate; (e) they have studied the applicable limitations\non the usage of certificates and agree to GTS's limitations on liability related\nto the use of certificates; (f) they are solely responsible for deciding whether\nor not to rely on information in a certificate; and (g) they are solely\nresponsible for the legal and other consequences of their failure to perform the\nRelying Party obligations in this CP/CPS.\nRelying Parties also represent and warrant that they will take all reasonable\nsteps to minimize the risk associated with relying on a digital signature,\nincluding only relying on a certificate after considering:\n\u2022\nApplicable law and the legal requirements for identification of a party,\nprotection of the confidentiality or privacy of information, and\nenforceability of the transaction;\n\u2022\nThe intended use of the certificate as listed in the Certificate or this\nCP/CPS;\n\u2022\nThe data listed in the Certificate;\n\u2022\nThe economic value of the transaction or communication;\n\u2022\nThe potential loss or damage that would be caused by an erroneous\nidentification or a loss of confidentiality or privacy of information in the\napplication, transaction, or communication;\n\u2022\nThe Relying Party's previous course of dealing with the Subscriber;\n\u2022\nThe Relying Party's understanding of trade, including experience with\ncomputer-based methods of trade; and\n\u2022\nAny other indicia of reliability or unreliability pertaining to the\nSubscriber and/or the application, communication, or transaction.\nThe Relying Party Agreement may include additional representations and\nwarranties."
+        },
+        {
+          "number": "9.6.5",
+          "title": "Representations and warranties of other participants",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.7",
+          "title": "Disclaimers of warranties",
+          "normative_status": "STATED",
+          "narrative_markdown": "EXCEPT AS EXPRESSLY STATED IN SECTION 9.6.1 OF THIS CP/CPS, ALL CERTIFICATES AND\nANY RELATED SOFTWARE AND SERVICES ARE PROVIDED \"AS IS\" AND \"AS AVAILABLE.\" TO\nTHE MAXIMUM EXTENT PERMITTED BY LAW, GTS DISCLAIMS ALL OTHER WARRANTIES, BOTH\nEXPRESS AND IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY IMPLIED WARRANTY OF\nMERCHANTABILITY, ANY WARRANTY OF FITNESS FOR A PARTICULAR PURPOSE AND ANY\nWARRANTY OF ACCURACY OF INFORMATION PROVIDED WITH RESPECT TO CERTIFICATES ISSUED\nBY GTS, THE CRL, AND ANY PARTICIPANT'S OR THIRD PARTY'S PARTICIPATION IN THE GTS\nPKI, INCLUDING USE OF KEY PAIRS, CERTIFICATES, THE CRL OR ANY OTHER GOODS OR\nSERVICES PROVIDED BY GTS TO THE PARTICIPANT.\nEXCEPT AS EXPRESSLY STATED IN SECTION 9.6.1 OF THIS CP/CPS, GTS DOES NOT WARRANT\nTHAT ANY SERVICE OR PRODUCT WILL MEET ANY EXPECTATIONS OR THAT ACCESS TO\nCERTIFICATES WILL BE TIMELY OR ERROR-FREE.\nGTS does not guarantee the availability of any products or services and may\nmodify or discontinue any product or service offering at any time. A fiduciary\nduty is not created simply because an individual or entity uses GTS's services."
+        },
+        {
+          "number": "9.8",
+          "title": "Limitations of liability",
+          "normative_status": "STATED",
+          "narrative_markdown": "TO THE EXTENT PERMITTED BY APPLICABLE LAW, GTS SHALL NOT BE LIABLE FOR ANY\nDIRECT, INDIRECT, SPECIAL, INCIDENTAL, CONSEQUENTIAL, EXEMPLARY OR PUNITIVE\nDAMAGES, INCLUDING BUT NOT LIMITED TO DAMAGES FOR LOST DATA, LOST PROFITS, LOST\nREVENUE OR COSTS OF PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES, HOWEVER CAUSED\nAND UNDER ANY THEORY OF LIABILITY, INCLUDING BUT NOT LIMITED TO CONTRACT OR TORT\n(INCLUDING PRODUCTS LIABILITY, STRICT LIABILITY AND NEGLIGENCE), AND WHETHER OR\nNOT IT WAS, OR SHOULD HAVE BEEN, AWARE OR ADVISED OF THE POSSIBILITY OF SUCH\nDAMAGE AND NOTWITHSTANDING THE FAILURE OF ESSENTIAL PURPOSE OF ANY LIMITED\nREMEDY STATED HEREIN. GTS'S AGGREGATE LIABILITY UNDER THIS CP/CPS IS LIMITED TO\n$500."
+        },
+        {
+          "number": "9.9",
+          "title": "Indemnities",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS shall defend, indemnify, and hold harmless each Application Software\nSupplier for any and all claims, damages, and losses suffered by such\nApplication Software Supplier related to a Certificate issued by GTS, regardless\nof the cause of action or legal theory involved. This does not apply, however,\nto any claim, damages, or loss suffered by such Application Software Supplier\nrelated to a Certificate issued by GTS where such claim, damage, or loss was\ndirectly caused by such Application Software Supplier\u2019s software displaying as\nnot trustworthy a Certificate that is still valid, or displaying as trustworthy:\n(1) a Certificate that has expired, or (2) a Certificate that has been revoked\n(but only in cases where the revocation status is currently available from GTS,\nand the application software either failed to check such status or ignored an\nindication of revoked status)."
+        },
+        {
+          "number": "9.10",
+          "title": "Term and termination",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.10.1",
+          "title": "Term",
+          "normative_status": "STATED",
+          "narrative_markdown": "New versions of this CP/CPS supersede all previous versions and become effective\nupon publication in the Repository."
+        },
+        {
+          "number": "9.10.2",
+          "title": "Termination",
+          "normative_status": "STATED",
+          "narrative_markdown": "This CP/CPS and any amendments remain in effect until replaced by a newer\nversion."
+        },
+        {
+          "number": "9.10.3",
+          "title": "Effect of termination and survival",
+          "normative_status": "STATED",
+          "narrative_markdown": "Upon termination of this CP/CPS, Participants are nevertheless bound by its\nterms for all Certificates issued for the remainder of the validity periods of\nsuch Certificates."
+        },
+        {
+          "number": "9.11",
+          "title": "Individual notices and communications with participants",
+          "normative_status": "STATED",
+          "narrative_markdown": "Unless otherwise specified by agreement between the parties, Participants shall\nuse commercially reasonable methods to communicate with each other, taking into\naccount the criticality and subject matter of the communication."
+        },
+        {
+          "number": "9.12",
+          "title": "Amendments",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.12.1",
+          "title": "Procedure for amendment",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS may change this CP/CPS at any time in its sole discretion and without prior\nnotice to Subscribers or Relying Parties. The CP/CPS and any amendments thereto\nare available in the Repository. Amendments to this CP/CPS will be evidenced by\na new version number and date, except where the amendments are purely clerical."
+        },
+        {
+          "number": "9.12.2",
+          "title": "Notification mechanism and period",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS may provide additional notice (such as in the Repository or on a separate\nwebsite) in the event that it makes any material changes to its CP/CPS. GTS is\nresponsible for determining what constitutes a material change of the CP/CPS.\nGTS does not guarantee or set a notice-and-comment period."
+        },
+        {
+          "number": "9.12.3",
+          "title": "Circumstances under which OID must be changed",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.13",
+          "title": "Dispute resolution provisions",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.14",
+          "title": "Governing law",
+          "normative_status": "STATED",
+          "narrative_markdown": "This CP/CPS is governed by the laws of the State of California of the United\nStates of America, excluding (i) its choice of laws principles, and (ii) the\nUnited Nations Convention on Contracts for the International Sale of Goods. All\nParticipants hereby submit to the exclusive jurisdiction and venue of the\nfederal or state courts in Santa Clara County, California."
+        },
+        {
+          "number": "9.15",
+          "title": "Compliance with applicable law",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS shall issue Certificates and operate its PKI in accordance with all law\napplicable to its business and the Certificates it issues in every jurisdiction\nin which it operates. This CP/CPS is subject to applicable national, state,\nlocal and foreign laws, rules, regulations, ordinances, decrees, and orders\nincluding, but not limited to, restrictions on exporting or importing software,\nhardware, or technical information. GTS licenses its CAs in each jurisdiction\nthat it operates where licensing is required by the law of such jurisdiction for\nthe issuance of Certificates."
+        },
+        {
+          "number": "9.16",
+          "title": "Miscellaneous provisions",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.16.1",
+          "title": "Entire agreement",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.16.2",
+          "title": "Assignment",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS is free to assign its rights and obligations under this CP/CPS. Relying\nParties and Subscribers may not assign their rights (if any) or obligations\nunder this CP/CPS, by operation of law or otherwise, without GTS's prior written\napproval. Any such attempted assignment shall be void. Subject to the foregoing,\nthis CP/CPS shall be binding upon and inure to the benefit of the parties\nhereto, their successors and permitted assigns."
+        },
+        {
+          "number": "9.16.3",
+          "title": "Severability",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.16.4",
+          "title": "Enforcement (attorneys' fees and waiver of rights)",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS may seek indemnification and attorneys' fees from a party for damages,\nlosses, and expenses related to that party's conduct. GTS's failure to enforce a\nprovision of this CP/CPS does not waive GTS's right to enforce the same\nprovision later or right to enforce any other provision of this CPS. To be\neffective, waivers must be in writing and signed by GTS."
+        },
+        {
+          "number": "9.16.5",
+          "title": "Force majeure",
+          "normative_status": "STATED",
+          "narrative_markdown": "GTS shall not be liable for any default or delay in the performance of its\nobligations hereunder to the extent and while such default or delay is caused,\ndirectly or indirectly, by fire, flood, earthquake, elements of nature or acts\nof God, acts of war, terrorism, riots, civil disorders, rebellions or\nrevolutions in the United States, strikes, lockouts, or labor difficulties or\nany other similar cause beyond the reasonable control of GTS."
+        },
+        {
+          "number": "9.17",
+          "title": "Other provisions",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    }
+  },
+  "pma_signature": {
+    "status": "invalidated",
+    "needs_resigning": true,
+    "reason": "Parsed from companion source/ corpus without access to the issuing Policy Management Authority signing key. This object is not a signature; the owning PMA must sign before this document is treated as authenticated."
+  }
+}

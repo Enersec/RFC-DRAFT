@@ -1,0 +1,1975 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Enersec/RFC-DRAFT/main/schemas/jcp-jcps.schema.json",
+  "schema_version": "1.0.0",
+  "media_type": "application/pkix-cpcps+json",
+  "document_id": "cps-99a39c71c4ef",
+  "document_type": "CPS",
+  "governance_mode": "UNIFIED_UMBRELLA",
+  "title": "eMudhra Limited Certification Practice Statement (CPS)",
+  "version": "4.2.1",
+  "effective_date": "2026-10-07",
+  "state_digest_sha256": "549f40b6206dc7ede9e1c4c82d2c8f8a64951f4f9ab250b2a9aa1ee273d4e3af",
+  "issuer_organization": {
+    "legal_name": "eMudhra Limited",
+    "common_name": "eMudhra Limited",
+    "organizational_unit": "eMudhra Certifying Authority (India PKI - CCA)",
+    "country": "IN",
+    "state_or_province": "Karnataka",
+    "locality": "Bengaluru",
+    "postal_address": "3rd Floor, Sai Arcade, Outer Ring Road, Devarabeesanahalli, Bengaluru - 560103, Karnataka, India",
+    "pma_contact_email": "info@e-mudhra.com",
+    "problem_reporting_uri": "mailto:info@e-mudhra.com"
+  },
+  "policy_oids": [
+    "2.16.356.100.1.8.2",
+    "2.16.356.100.2.1",
+    "2.16.356.100.2.2",
+    "2.16.356.100.2.3",
+    "2.16.356.100.2.4.1",
+    "2.16.356.100.2.4.2",
+    "2.16.356.100.10.1"
+  ],
+  "parent_cp_oids": [
+    "2.16.356.100.1.8.2",
+    "2.16.356.100.2.1",
+    "2.16.356.100.2.2",
+    "2.16.356.100.2.3",
+    "2.16.356.100.2.4.1",
+    "2.16.356.100.2.4.2",
+    "2.16.356.100.10.1"
+  ],
+  "delegated_cps_refs": [],
+  "repository_endpoints": {
+    "cp_cps_repository_uri": "http://www.e-mudhra.com/repository",
+    "crl_distribution_points": [
+      "http://www.e-mudhra.com/repository/crl/eMudhraCA2022.crl"
+    ],
+    "ocsp_responder_uris": [
+      "http://ocsp.e-mudhra.com"
+    ],
+    "ca_issuers_aia_uris": [
+      "http://www.e-mudhra.com/repository/cacerts/eMudhraCA2022.crt"
+    ]
+  },
+  "has_explicit_hierarchy": true,
+  "ca_hierarchy": [
+    {
+      "ca_name": "Root Certifying Authority of India (RCAI - CCA India 2022)",
+      "tier": "Root",
+      "issuer_ca_name": "Root Certifying Authority of India (RCAI - CCA India 2022)",
+      "subject_dn": "CN=CCA India 2022, O=Controller of Certifying Authorities (Govt. of India), C=IN",
+      "common_name": "CCA India 2022",
+      "organization": "Controller of Certifying Authorities (Govt. of India)",
+      "organizational_unit": "Root Certifying Authority of India (RCAI)",
+      "country": "IN",
+      "state_or_province": "Delhi",
+      "locality": "New Delhi",
+      "key_algorithm": "RSA-4096",
+      "signature_hash": "SHA-256",
+      "is_offline": false,
+      "is_pqc_ready": false,
+      "policy_oid": "2.16.356.100.1.8.2"
+    },
+    {
+      "ca_name": "eMudhra CA 2022",
+      "tier": "Intermediate",
+      "issuer_ca_name": "Root Certifying Authority of India (RCAI - CCA India 2022)",
+      "subject_dn": "CN=eMudhra CA 2022, O=eMudhra Limited, C=IN",
+      "common_name": "eMudhra CA 2022",
+      "organization": "eMudhra Limited",
+      "organizational_unit": "Certifying Authority",
+      "country": "IN",
+      "state_or_province": "Karnataka",
+      "locality": "Bengaluru",
+      "key_algorithm": "RSA-2048",
+      "signature_hash": "SHA-256",
+      "max_validity_days": 3650,
+      "is_offline": false,
+      "is_pqc_ready": false,
+      "policy_oid": "2.16.356.100.1.8.2"
+    },
+    {
+      "ca_name": "eMudhra CA SPL 2022",
+      "tier": "Intermediate",
+      "issuer_ca_name": "Root Certifying Authority of India (RCAI - CCA India 2022)",
+      "subject_dn": "CN=eMudhra CA SPL 2022, O=eMudhra Limited, C=IN",
+      "common_name": "eMudhra CA SPL 2022",
+      "organization": "eMudhra Limited",
+      "organizational_unit": "Certifying Authority",
+      "country": "IN",
+      "state_or_province": "Karnataka",
+      "locality": "Bengaluru",
+      "key_algorithm": "ECDSA P-256",
+      "signature_hash": "SHA-256",
+      "max_validity_days": 3650,
+      "is_offline": false,
+      "is_pqc_ready": false,
+      "policy_oid": "2.16.356.100.1.8.2"
+    },
+    {
+      "ca_name": "eMudhra Issuing Sub-CA",
+      "tier": "Issuing",
+      "issuer_ca_name": "eMudhra CA 2022",
+      "subject_dn": "CN=eMudhra Sub-CA, O=eMudhra Limited, C=IN",
+      "common_name": "eMudhra Sub-CA",
+      "organization": "eMudhra Limited",
+      "organizational_unit": "Issuing Certifying Authority",
+      "country": "IN",
+      "state_or_province": "Karnataka",
+      "locality": "Bengaluru",
+      "key_algorithm": "RSA-2048",
+      "signature_hash": "SHA-256",
+      "max_validity_days": 3650,
+      "is_offline": false,
+      "is_pqc_ready": false,
+      "policy_oid": "2.16.356.100.1.8.2"
+    }
+  ],
+  "certificate_profiles": [
+    {
+      "profile_name": "eMudhra User Certificate Profile (Personal Class 2 / Class 3 DSC)",
+      "target_type": "Client",
+      "issuing_ca_name": "eMudhra Issuing Sub-CA",
+      "policy_oid": "2.16.356.100.1.8.2",
+      "key_algorithm": "ECDSA P-256",
+      "bit_length": "P-256",
+      "validity_days": 1095,
+      "key_usages": [
+        "DigitalSignature",
+        "NonRepudiation"
+      ],
+      "extended_key_usages": [
+        "ClientAuth",
+        "EmailProtection",
+        "DocumentSigning"
+      ]
+    },
+    {
+      "profile_name": "eMudhra eKYC Online eSign DSC Profile (One-Time Key)",
+      "target_type": "Client",
+      "issuing_ca_name": "eMudhra Issuing Sub-CA",
+      "policy_oid": "2.16.356.100.1.8.2",
+      "key_algorithm": "ECDSA P-256",
+      "bit_length": "P-256",
+      "validity_days": 1,
+      "key_usages": [
+        "DigitalSignature",
+        "NonRepudiation"
+      ],
+      "extended_key_usages": [
+        "DocumentSigning"
+      ]
+    },
+    {
+      "profile_name": "eMudhra SSL / TLS Server Certificate Profile",
+      "target_type": "Server",
+      "issuing_ca_name": "eMudhra Issuing Sub-CA",
+      "policy_oid": "2.16.356.100.1.8.2",
+      "key_algorithm": "RSA-2048",
+      "bit_length": "2048",
+      "validity_days": 730,
+      "key_usages": [
+        "DigitalSignature",
+        "KeyEncipherment"
+      ],
+      "extended_key_usages": [
+        "ServerAuth",
+        "ClientAuth"
+      ]
+    },
+    {
+      "profile_name": "eMudhra Code Signer & Document Signer Profile",
+      "target_type": "CodeSigning",
+      "issuing_ca_name": "eMudhra Issuing Sub-CA",
+      "policy_oid": "2.16.356.100.1.8.2",
+      "key_algorithm": "RSA-2048",
+      "bit_length": "2048",
+      "validity_days": 1095,
+      "key_usages": [
+        "DigitalSignature",
+        "NonRepudiation"
+      ],
+      "extended_key_usages": [
+        "CodeSigning",
+        "DocumentSigning"
+      ]
+    }
+  ],
+  "sections": {
+    "1": {
+      "section_number": 1,
+      "title": "INTRODUCTION",
+      "rfc3647_reference": "RFC 3647 \u00a74.1",
+      "normative_status": "STATED",
+      "narrative_markdown": "The term \u201cCertifying Authority\u201d or CA as used in this CPS, refers to EMUDHRA CA. as the entity that holds\nthe CA licence from the Controller of Certifying Authorities (CCA), Govt. of India.\nIndia PKI is a hierarchical PKI with a trust chain starting from the Root Certifying Authority of India (RCAI).\nRCAI is operated by the Office of Controller of Certifying Authorities, Government of India. Below RCAI\nthere are Certifying Authorities (CAs) licensed by CCA to issue Digital Signature Certificates under the\nprovisions of the IT Act. These are also called Licensed CAs. EMUDHRA CA is a Licensed CA under RCAI.",
+      "controls": {},
+      "subsections": [
+        {
+          "number": "1.1",
+          "title": "Overview of CPS",
+          "normative_status": "STATED",
+          "narrative_markdown": "India PKI CP defines certificate policies to facilitate interoperability among Subscribers and Relying Parties\nfor e-commerce and e-governance in India. The CP and Certifying Authorities (CAs) are governed by the\nController of Certifying Authorities (CCA). Certificates issued by CAs contain one or more registered\nCertificate Policy OID, which may be used by a Relying Party to decide whether a certificate can be trusted\nfor a particular purpose.\nThe Certification Practice Statement (CPS) of eMudhra CA details the practices and operational\nprocedures implemented to meet the assurance requirements. This CPS is consistent with the Internet\nEngineering Task Force (IETF) Public Key Infrastructure X.509 (IETF PKIX) RFC 3647, Internet X.509 Public\nKey Infrastructure Certificate Policy and Certification Practice Statement Framework. Controller of\nCertifying Authority issues a licence to operate as Certifying Authority subject to a successful compliance\naudit of the CA per the CPS. The CPS is also\n(i) intended to apply to and is a legally binding document between the CA, the Subscribers, the\napplicants, the Relying Parties, employees, and contractors; and\n(ii)  intended to serve as notice to all parties within the context of the CA CPS\nCPS refers to the various requirements specified under the following guidelines issued by CCA\n(i) The identity Verification Guidelines [CCA-IVG]: For the identity verification for different types\nof certificates like a personal, organizational person, SSL, encryption, code signing, system\ncertificate, etc.\n(ii) Interoperability Guidelines for DSC [CCA-IOG]: For the certificate profile including content and\nformat of the certificates, key usage, extended key usage, etc\n(iii) X.509 Certificate Policy for India PKI [CCA-CP]: Assurance Class, Certificate policy id, the\nvalidity of certificates, key size, algorithm, storage requirements, audit parameters, etc\n(iv) Guidelines for Issuance of SSL Certificates [CCA-SSL]: Additional requirements for the issuance\nof SSL certificates\n(v) e-Authentication guidelines [CCA-AUTH]: The security procedures for key generation, key\nprotection and audit logs, signature format, identity verification requirements, etc.\n(vi) Security Requirements for Crypto Devices [CCA-CRYPTO]: The crypto device management &\nsecurity requirements for holding Subscribers\u2019 private key\n(vii) CA Site Specification [CCA-CASITESP]: Requirements for the construction of the cryptographic\nsite and security requirements"
+        },
+        {
+          "number": "1.2",
+          "title": "Identification",
+          "normative_status": "STATED",
+          "narrative_markdown": "The contact details are mentioned in section 1.5.2 of this CPS.\nThe following are the levels of assurance defined in the Certificate Policy. Each level of assurance has an\nOID that can be asserted in certificates issued by CA if the certificate issuance meets the requirements for\nthat assurance level. The OIDs registered under the CCA are as follows:\nAssurance Level OID\nClass 1 2.16.356.100.2.1\nClass 2 2.16.356.100.2.2\nClass 3 2.16.356.100.2.3\neKYC - Single Factor 2.16.356.100.2.4.1\neKYC - Multi-Factor 2.16.356.100. 2.4.2\nThe OIDs allocated to CA and CPS are as given below\nSerial No. Product   OID\n1 eMudhra CA 2.16.356.100.1.8\n2 eMudhra CA CPS 2.16.356.100.1.8.2\nOID for document signer certificates\nDocument signer  2.16.356.100.10.1"
+        },
+        {
+          "number": "1.3",
+          "title": "PKI Participants",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "1.3.1",
+          "title": "PKI Authorities",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "1.3.1.1",
+          "title": "Controller of Certifying Authorities (CCA)",
+          "normative_status": "STATED",
+          "narrative_markdown": "In the context of the CPS, the CCA is responsible for:\n1. Developing and administering India PKI CP.\n2. Compliance analysis and approval of the licensed CAs CPS;\n3. Laying down guidelines for Identity Verification, Interoperability of DSCs, and Private Key storage\n4. Ensuring continued conformance of Licensed CAs with the CPS by examining compliance audit\nresults."
+        },
+        {
+          "number": "1.3.1.2",
+          "title": "CA",
+          "normative_status": "STATED",
+          "narrative_markdown": "The eMudhra CA is licensed by CCA as per Information Technology Act. The primary function of CA is to\nissue end-entity certificates.\neMudhra CA certificates are certified by the Root Certifying Authority of India (RCAI). In India's PKI\nhierarchy, the Root certificate is the trust anchor for CA certificates. The following are the CA Certificates\nissued to CA.\nSl\nNo\nCA Certificate Certified by\n1 eMudhra CA 2022  CCA India 2022\n2 eMudhra CA SPL 2022 CCA India 2022 SPL\nCA created Sub-CAs to issue Digital Signature Certificates. CA certifies Sub-CA certificates and these Sub-\nCAs issue end entity certificates.  Sub-CA suspends or revokes the end-entity Digital Signature Certificates.\nThe CA maintains the Certificate Revocation List (CRL) CA for the revoked and suspended Digital Signature\nCertificates in its repository. CRL is signed by issuing CA."
+        },
+        {
+          "number": "1.3.1.3",
+          "title": "Sub-CA",
+          "normative_status": "STATED",
+          "narrative_markdown": "Sub-CAs are created and maintained in CA Physical infrastructure to meet business branding\nrequirements. These Sub-CAs, which are part of the same legal entity as the CA, issue certificates to end\nentities or Subscribers.  The list of Sub-CAs is available at www.e-mudhra.com"
+        },
+        {
+          "number": "1.3.2",
+          "title": "PKI Services",
+          "normative_status": "STATED",
+          "narrative_markdown": "(i) Certificate Services: Based on the assurance level requirements, CA issues various classes of\nCertificates. The category of certificates includes individual, organizational person, and a special\ntypes of certificates. These special types of Certificates include System Certificates, Document\nSigner, Encryption, etc. The certificates are issued subject to the verification requirements\nspecified under CCA-IVG\n(ii) CRL Services: CA makes available CRL on the [www.e-mudhra.com] - freely downloadable by\nSubscribers and Relying Parties\n(iii) OCSP (Online Certificate Status Protocol) Validation Services: CA provides OCSP validation\nservices to Relying Parties for certificate status verification in real-time. The OCSP service of the\nCA is operated as per CCA-OCSP\n(iv) eSign online Digital Signature Services:    CA is empanelled as ESP to offer eSign online Digital\nSignature Service as per the CCA-EAUTH. e-KYC class of certificates will be issued as stated under\nCCA-CP.\n(v) Remote Key Storage-based Digital Signature and eSign Services: CA provides eSign services using\nsubscriber keys securely stored in HSMs, with activation and signing under the subscriber\u2019s sole\ncontrol, in accordance with CCA-EAUTH and eSign Remote API specifications.\neSign-Online Digital Signature Services is based on online Aadhaar eKYC or eKYC by CA. For  CA eKYC-\nbased eSign service or issuance of DSC,  applicants are required to create an eKYC account with CA.\neMudhra CA carries out  the verification based on  the following modes mentioned in  CCA-IVG\n1. Online Aadhaar eKYC,\n2. Off-line Aadhaar eKYC,\n3. PAN eKYC,\n4. Banking eKYC,\n5. Organizational KYC and\n6. Direct KYC by CA(for Foreign nationals).\neMudhra CA is also empanelled for providing eSign Services.   The DSCs are issued to applicants\nfor document signing provided through the eSign Service of CA. The applicants are electronically\nauthenticated to the eKYC services of CA or other specified eKYC services by CCA.CA provide a\ndirect interface to the applicant for providing authentication information and also for accessing\neKYC information retained in the CA eKYC database. CA issue short-validity Digital Signature\nCertificates of 30 minutes to eSign users directly. After the generation of DSC and signature\ncreation, ESP of CA ensures that the private keys are destroyed immediately. The subscriber's\nprivate key storage requirements are not applicable in this mode of DSC issuance.\nCA does not suspends or revokes eKYC classes of Digital Signature Certificates. However, the CA\nmaintains a null Certificate Revocation List (CRL) in its repository to satisfy the requirements of\nrelying party applications. CRL is signed by issuing CA. Similarly, re-key and renewal do not apply\nto eKYC classes of Digital Signature Certificates\nThe identity and address of the DSC applicant are obtained based on the authentication of the\nDSC applicant to the eKYC service. To retain the eKYC of the applicant by CA, the process of the\napplicant\u2019s identity verification is followed as specified under CCA-IVG. In the case of external\neKYC service, the response received from the eKYC provider will be accepted provided with eKYC\nprovider provides an eKYC response directly to CA up on the authentication by the applicant. The\nlist of approved eKYC providers is specified by CCA and listed in CCA-EAUTH.\nESP of CA facilitates DSC application form generation; key generation of DSC applicant based on\nthe authentication provided by the DSC applicant and ensures that the applicant\u2019s identity\ninformation and public key are properly bound.  Additionally, the CA records the process that was\nfollowed for the issuance of each certificate.   The process documentation and authentication\nrequirements are as specified in the CCA-eAUTH and CCA-IVG\nOnce the verification of the applicant is carried out and recorded in the CA eKYC database, the\nissuance of eKYC classes of DSC is implemented in an automated environment with the\nrequirement of authentication of the applicant to the eKYC database. Issuance of eKYC classes\nand Class1-3 of DSCs are carried out from separate certificate issuance systems.\nThe users of the Application Service Provider (ASP) interface with ESP of CA for Signature and DSC\nissuance through the ASP gateway. ASPs are registered with the ESP of CA after a verification\nprocess. CA verifies the source of the request and authenticates users directly for each certificate\nrequest received from ASP before DSC issuance.  . Certificates are electronically verified to ensure\nthat all the fields and extensions are properly populated.    The certificates are of one-time use\nand the issued certificates are achieved. The private keys of applicants are destroyed immediately\nafter certificate generation and signature function. The signatures along with the certificate are\ndelivered to the end entity Subscribers.\nIn the case of issuance of eKYC classes of DSC to the users of eSign Service, the requirements\nspecified above will override the requirements specified for Class 1-3 in the respective sections\nof this CPS\n(vi) Time Stamping Service: CA Provides Time Stamping Service as per CCA-TSP."
+        },
+        {
+          "number": "1.3.3",
+          "title": "Registration Authority (RA)",
+          "normative_status": "STATED",
+          "narrative_markdown": "The RA provide necessary assistance to the applicants during the Digital Signature Certificate (DSC)\nenrollment process without representing or acting on behalf of the subscriber"
+        },
+        {
+          "number": "1.3.4",
+          "title": "Subscribers",
+          "normative_status": "STATED",
+          "narrative_markdown": "A Subscriber is an entity whose name appears as the subject in a certificate, who asserts that it uses its\nkey and certificate as per the certificate policy asserted in the certificate, and who does not itself issue\ncertificates."
+        },
+        {
+          "number": "1.3.5",
+          "title": "Relying Parties",
+          "normative_status": "STATED",
+          "narrative_markdown": "A Relying Party is the entity that relies on the validity of the binding of the Subscriber's name to a public\nkey. The Relying Party is responsible for deciding whether or how to check the validity of the certificate\nby checking the appropriate certificate status information. The Relying Party can use the certificate to\nverify the integrity of a digitally signed message or to identify the creator of a message. A Relying Party\nmay use information in the certificate (such as certificate policy identifiers) to determine the suitability\nof the certificate for a particular use."
+        },
+        {
+          "number": "1.3.6",
+          "title": "Applicability",
+          "normative_status": "STATED",
+          "narrative_markdown": "eMudhra CA issues the following classes of certificates. The Assurance level and Applicability as defined\nunder India PKI CP are given below\nAssurance\nLevel\nAssurance Applicability\nClass 1 Class 1 certificates shall be issued for\nboth business personnel and private\nThis provides a basic level of assurance\nrelevant to environments where there\nindividuals' use. These certificates will\nconfirm that the information in the\napplication provided by the subscriber\ndoes not conflict with the information\nin well-recognized consumer\ndatabases.\nare risks and consequences of data\ncompromise, but they are not considered\nto be of major significance.\nClass 2\nThese certificates will be issued for\nboth business personnel and private\nindividuals use. These certificates will\nconfirm that the information in the\napplication provided by the subscriber\ndoes not conflict with the information\nin well-recognized consumer\ndatabases.\nThis level is relevant to environments\nwhere risks and consequences of data\ncompromise are moderate. This may\ninclude transactions having substantial\nmonetary value or risk of fraud, or\ninvolving access to private information\nwhere the likelihood of malicious access\nis substantial\nClass 3 This certificate will be issued to\nindividuals as well as organizations. As\nthese are high assurance certificates,\nprimarily intended for e-commerce\napplications, they shall be issued to\nindividuals only on their personal\n(physical) appearance before the\nCertifying Authorities.\nThis level is relevant to environments\nwhere threats to data are high or the\nconsequences of the failure of security\nservices are high. This may include very\nhigh-value transactions or high levels of\nfraud risk.\neKYC -\nSingle\nFactor\neKYC -Single Factor class of certificates\nshall be issued based on Single Factor\nauthentication of the subscriber to the\napplicable eKYC services. These\ncertificates  will confirm that the\ninformation in the Digital Signature\ncertificate provided by the subscriber is\nthe same as the information retained in\nthe eKYC databases of the subscriber\nThis level is relevant to environments\nwhere Single Factor authentication to\neKYC service is an acceptable method for\ncredential verification before issuance of\nDSC. Certificate holders' private keys are\ncreated on hardware and destroyed\nimmediately after one-time usage at this\nassurance level.\neKYC -\nMulti-\nFactor\neKYC Multi-Factor class of certificates\nshall be issued based on the Multi-\nFactor authentication of the subscriber\nto the applicable eKYC services. These\ncertificates will confirm that the\ninformation in the Digital Signature\ncertificate provided by the subscriber\nsame as the information retained in the\neKYC databases of the subscriber.\nThis level is relevant to environments\nwhere Multi-Factor authentication to\neKYC service is an acceptable method for\ncredential verification before issuance of\nDSC. Certificate holder's private keys are\ncreated on hardware and destroyed\nimmediately after one-time usage at this\nassurance level"
+        },
+        {
+          "number": "1.4",
+          "title": "Certificate Usage",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "1.4.1",
+          "title": "Appropriate Certificate Uses",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificate usage is governed by the IT Act of 2000 and the Interoperability Guidelines published by CCA."
+        },
+        {
+          "number": "1.4.2",
+          "title": "Prohibited Certificate Uses",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificate usage is governed by the IT Act of 2000 and the Interoperability Guidelines published by CCA."
+        },
+        {
+          "number": "1.5",
+          "title": "Policy Administration",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "1.5.1",
+          "title": "Organization administering the document",
+          "normative_status": "STATED",
+          "narrative_markdown": "This CPS is administered by CA and is revised with the approval of CCA."
+        },
+        {
+          "number": "1.5.2",
+          "title": "Contact Person",
+          "normative_status": "STATED",
+          "narrative_markdown": "Questions/Queries regarding this CPS may be directed to the CA at info@e-mudhra.com\nCA can be contacted at the following address:\neMudhra Limited\n3rd Floor, Sai Arcade, Outer Ring Road, Devarabeesanahalli,\nBengaluru - 560103 Karnataka, India.\nPhone: +91 80 4615 6902\nEmail: info@e-mudhra.com,\nWebsite: www.e-mudhra.com"
+        },
+        {
+          "number": "1.5.3",
+          "title": "Person Determining Certification Practice Statement Suitability for the Policy",
+          "normative_status": "STATED",
+          "narrative_markdown": "The determination of the suitability of a CPS will be based on an independent auditor\u2019s results and\nrecommendations."
+        },
+        {
+          "number": "1.5.4",
+          "title": "CPS Approval Procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "The CCA approves the CPS of the CA and the auditor\u2019s assessment will also be taken into account."
+        },
+        {
+          "number": "1.5.5",
+          "title": "Waivers",
+          "normative_status": "STATED",
+          "narrative_markdown": "There are no waivers to this CPS."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "2": {
+      "section_number": 2,
+      "title": "PUBLICATION & PKI REPOSITORY RESPONSIBILITIES",
+      "rfc3647_reference": "RFC 3647 \u00a74.2",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {},
+      "subsections": [
+        {
+          "number": "2.1",
+          "title": "PKI Repositories",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA maintains Hypertext Transfer Protocol (HTTP) or LDAP-based repositories that contain the following\ninformation:\n1. CA Certificates\na. Issued to their sub-CAs\n2. Certificate Revocation List (CRL)\na. Issued by the Licensed CA\nb. Issued by their sub-CAs\n3. Digital Signature Certificates issued by CA/sub-CA"
+        },
+        {
+          "number": "2.1.1",
+          "title": "Repository Obligations",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA maintains a repository and is available at http://www.e-mudhra.com/repository"
+        },
+        {
+          "number": "2.2",
+          "title": "Publication of Certificate Information",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "2.2.1",
+          "title": "Publication of CA Information",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 2.1."
+        },
+        {
+          "number": "2.2.2",
+          "title": "Interoperability",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 2.1."
+        },
+        {
+          "number": "2.3",
+          "title": "Time or Frequency of Publication",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA Certificates and CRLs are published as specified in this CPS in Section 4."
+        },
+        {
+          "number": "2.4",
+          "title": "Access Controls on PKI Repositories",
+          "normative_status": "STATED",
+          "narrative_markdown": "The PKI Repository information which is not intended for public dissemination or modification is\nprotected."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "3": {
+      "section_number": 3,
+      "title": "IDENTIFICATION & AUTHENTICATION",
+      "rfc3647_reference": "RFC 3647 \u00a74.3",
+      "normative_status": "STATED",
+      "narrative_markdown": "The requirements for identification and authentication are specified under Information Technology Act,\nRules and Guidelines issued thereunder. Before issuing a Certificate, the CA ensure that all Subject\ninformation in the Certificate conforms to the requirements that have been verified by following the\nprocedures prescribed in this CPS.",
+      "controls": {},
+      "subsections": [
+        {
+          "number": "3.1",
+          "title": "Naming",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "3.1.1",
+          "title": "Types of Names",
+          "normative_status": "STATED",
+          "narrative_markdown": "CAs issue certificates containing an X.500 Distinguished Name (DN) in the Issuer and Subject fields. Subject\nAlternative Name may also be used if marked non-critical. Further requirements for name forms are\nspecified in [CCA-IOG]."
+        },
+        {
+          "number": "3.1.2",
+          "title": "Need for Names to be Meaningful",
+          "normative_status": "STATED",
+          "narrative_markdown": "The certificates issued under this CPS take care of the following\n(i) Names used in the certificates identify the person or object to which they are assigned in\na meaningful way.\n(ii) The DNs and associated directory information trees reflect organizational structures.\n(iii) The common name represents the subscriber in a way that is easily understandable by\nhumans. For people, this will typically be a legal name. For equipment, this may be a model\nname and serial number, or an application process"
+        },
+        {
+          "number": "3.1.3",
+          "title": "Anonymity of Subscribers",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA does not issue subscriber certificates with anonymous identities."
+        },
+        {
+          "number": "3.1.4",
+          "title": "Rules for Interpreting Various Name Forms",
+          "normative_status": "STATED",
+          "narrative_markdown": "Rules for interpreting name forms will be by following applicable Standards."
+        },
+        {
+          "number": "3.1.5",
+          "title": "Uniqueness of Names",
+          "normative_status": "STATED",
+          "narrative_markdown": "Name uniqueness for interoperability or trustworthiness is enforced in association with a serial number\nor unique identifier."
+        },
+        {
+          "number": "3.1.6",
+          "title": "Recognition, Authentication & Role of Trademarks",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "3.1.7",
+          "title": "Name Claim Dispute Resolution Procedure",
+          "normative_status": "STATED",
+          "narrative_markdown": "The CA resolves any name collisions (in association with a serial number or unique identifier) brought to\nits attention that may affect interoperability or trustworthiness."
+        },
+        {
+          "number": "3.2",
+          "title": "Initial Identity Validation",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "3.2.1",
+          "title": "Method to Prove Possession of Private Key",
+          "normative_status": "STATED",
+          "narrative_markdown": "In all cases where the DSC applicant named in a certificate generates its keys, the DSC applicant is required\nto prove possession of the private key, which corresponds to the public key in the certificate request. This\nwill be performed by the DSC applicant using its private key to sign a value and provide that value to the\nissuing CA. The CA then validates the signature using the DSC applicant public key."
+        },
+        {
+          "number": "3.2.2",
+          "title": "Authentication of Organization user Identity",
+          "normative_status": "STATED",
+          "narrative_markdown": "Requests for certificates in the name of an organizational user are mandated to include the user name,\norganization name, address, and documentation providing the existence of the organization. CA verifies\nthe information relating to the authenticity of the requesting representative as per the requirements\nmentioned under CCA-IVG."
+        },
+        {
+          "number": "3.2.3",
+          "title": "Authentication of Individual Identity",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA follows the process of the applicant\u2019s identity verification as specified under CCA-IVG. CA provides a\nsoftware interface for key generation by DSC applicants and ensures that the applicant\u2019s identity\ninformation and public key are properly bound. Additionally, the CA records the process that was followed\nfor the issuance of each certificate. Process information depends upon the certificate level of assurance\nand is addressed in the applicable CPS. The process documentation and authentication requirements\ninclude the following:\n1. The identity of the person performing the identity verification;\n2. A signed declaration by that person on the application is that he or she verified the identity of\nthe applicant;\n3. The applicant is required to present one photo ID and also document as a proof of residential\naddress.\n4. Unique identifying numbers from the Identifier (ID) of the verifier and an ID of the applicant;\n5. The date and time of the verification; and\n6. A declaration of identity signed by the applicant using a handwritten signature or equivalent per\nIndian Laws.\n7. Identity is established by in-person proofing before CA or equivalent mechanisms like Aadhaar\nauthentication or online Video Verification. To confirm identities; the information provided by\nwhom is verified to ensure legitimacy."
+        },
+        {
+          "number": "3.2.3.1",
+          "title": "Authentication of Component Identities",
+          "normative_status": "STATED",
+          "narrative_markdown": "Requests are accepted from the human sponsor in the case of computing and communications\ncomponents (routers, firewalls, servers, etc.), which are named as the certificate subject. The human\nsponsor will be responsible for providing the following registration information:\n1. Equipment identification (e.g., serial number) or service name (e.g., Domain Name Service (DNS)\nname)\n2. Equipment public keys\n3. Contact information to enable CA to communicate with the sponsor when required\n4. Additional authentication requirements for the issuance of SSL certificates are mentioned under\nthe guidelines CCA-SSL"
+        },
+        {
+          "number": "3.2.4",
+          "title": "Non-verified Subscriber Information",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA does not include non-verified Information provided by DSC applicants in certificates."
+        },
+        {
+          "number": "3.2.5",
+          "title": "Validation of Authority",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificates that contain explicit or implicit organizational affiliation are issued only after ascertaining the\napplicant has the authorization to act on behalf of the organization in the asserted capacity. The\nprocedure followed by CA to establish the applicant\u2019s affiliation with the organization is as specified under\nCCA-IVG."
+        },
+        {
+          "number": "3.2.6",
+          "title": "Criteria for Interoperation",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificates are issued as per CCA-IOG to ensure interoperability."
+        },
+        {
+          "number": "3.3",
+          "title": "Identification and Authentication for Re-Key Requests",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "3.3.1",
+          "title": "Identification and Authentication for Routine Re-key",
+          "normative_status": "STATED",
+          "narrative_markdown": "The Subscribers have to undergo a fresh identity-proofing process for the period for which the certificate\nhas been issued. The maximum time for which initial identity-proofing can be relied upon for issuance of\na fresh certificate is as per the table below:\nAssurance Level Initial Identity Proofing\nClass 1 2 Years\nClass 2 2 Years\nClass 3 2 Years\nWhen the current Signing Key is used for identification and authentication purposes, the life of the new\ncertificate will not exceed the initial identity-proofing period specified in the table above."
+        },
+        {
+          "number": "3.3.2",
+          "title": "Identification and Authentication for Re-key after Revocation",
+          "normative_status": "STATED",
+          "narrative_markdown": "If a certificate has been revoked, the CA issues a fresh certificate to the subscriber after the initial\nregistration process described in Section 3.2 to obtain a new certificate."
+        },
+        {
+          "number": "3.4",
+          "title": "Identification and Authentication for Revocation Request",
+          "normative_status": "STATED",
+          "narrative_markdown": "Revocation requests are authenticated in the following manner.\n1. Electronic requests to revoke a certificate authenticated using that certificate's associated public\nkey, regardless of whether or not the private key has been compromised.\n2. In case the possession of the key is not with the subscriber, suspend/revoke the certificate after\nverifying the subscriber\u2019s identity.\n3. In the case where the subscriber is not in a position to communicate (death, unconscious state,\nmental disorder), revoke the certificate after verification"
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "4": {
+      "section_number": 4,
+      "title": "CERTIFICATE LIFE-CYCLE OPERATIONAL REQUIREMENTS",
+      "rfc3647_reference": "RFC 3647 \u00a74.4",
+      "normative_status": "STATED",
+      "narrative_markdown": "Communication among the CA, RA, and the subscriber are implemented with requisite security services\n(i.e., source authentication, integrity, non-repudiation, or confidentiality) applied to them commensurate\nwith the assurance level of the certificate being managed.\nPhysical documents are packaged and transported in a tamper-evident manner by a certified mail carrier\nto meet integrity and confidentiality requirements.\nWhen cryptography is used, CA implemented the mechanism, at least as strong as the certificates being\nmanaged, to secure web site using Secure Socket Layer (SSL) certificate and set it up with appropriate\nalgorithms and key sizes to satisfy the integrity and confidentiality requirements for certificate\nmanagement.\nBased on the content of communication, all, or none of the security services are enforced.",
+      "controls": {
+        "certificate_suspension_allowed": true
+      },
+      "control_provenance": {
+        "certificate_suspension_allowed": [
+          {
+            "subsection": "4.9.13",
+            "source_text": "on 4.9.7. #### **4.9.13. Circumstances for Suspension** The suspension will be permitted if a user\u2019s token holding a private key is temporarily unavailable to them. ###"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "4.1",
+          "title": "Certificate requests",
+          "normative_status": "STATED",
+          "narrative_markdown": "The applicant intending to obtain DSC from CA needs to submit a DSC application form filled with identity\ndetails, address, photo, and signature with duly attested supporting documents to CA. On receipt of the\nrequest and information in the prescribed format, CA carries out the verification of documents and Video\nand Mobile number verification if applicable. The detailed requirements for each category of DSC\napplicants are specified under CCA-IVG.\nA signed declaration by the person performing the identity verification is recorded on the DSC application\nform that he or she verified the identity of the applicant.\nUpon the approval of the CA trusted person for the DSC application request, the DSC is issued to the DSC\napplicant. The DSCs are published on the repository of the CA, on acceptance by the subscriber."
+        },
+        {
+          "number": "4.1.1",
+          "title": "Submission of Certificate Application",
+          "normative_status": "STATED",
+          "narrative_markdown": "The DSC applicant is required to submit the duly filled DSC application form along with the supporting\ndocuments to CA. The application forms for various types of certificates are available on the CA website\nat www.e-mudhra.com"
+        },
+        {
+          "number": "4.1.2",
+          "title": "Enrolment Process and Responsibilities",
+          "normative_status": "STATED",
+          "narrative_markdown": "For certificates, all end-user applicants undergo an enrolment process consisting of:\n\u2022 Completing and submitting a certificate application form and providing the required\ninformation,\n\u2022 Generating a key pair.\n\u2022 Delivering his/ her, or its public key to CA\n\u2022 Demonstrating to CA that the certificate applicant has possession of the private key\ncorresponding to the public key delivered to CA.\n\u2022 Manifesting assent to the relevant subscriber agreement."
+        },
+        {
+          "number": "4.2",
+          "title": "Certificate Application Processing",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA verifies the information in certificate applications is accurate based on the attested supporting\ndocuments, telephonic interaction, Video Verification, and other procedures specified under CCA-IVG."
+        },
+        {
+          "number": "4.2.1",
+          "title": "Performing Identification and Authentication Functions",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 3.2.3 and subsections thereof."
+        },
+        {
+          "number": "4.2.2",
+          "title": "Approval or Rejection of Certificate Applications",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificate Applications submitted to the CA for processing could result in either approval or denial."
+        },
+        {
+          "number": "4.3",
+          "title": "Certificate Issuance",
+          "normative_status": "STATED",
+          "narrative_markdown": "After a certificate applicant submits a certificate application, the CA verifies or refutes the information in\nthe certificate application. Upon successful verification based on all required authentication procedures\nfor various classes of certificates, forward the certificate application for approval. The applicant\u2019s request\nfor certificate issuance is reviewed by a trusted person which may result in approval or denial of the\ncertificate.\nThe responses received from publicly available databases, used to confirm Subscriber information, are\nprotected from unauthorized modification."
+        },
+        {
+          "number": "4.3.1",
+          "title": "CA Actions during Certificate Issuance",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA verifies the source of a certificate request before issuance. If the crypto medium is used for the key\ngeneration and storage, the details such as make, model, serial no, etc are also recorded. Certificates are\nchecked to ensure that all fields and extensions are properly populated. After generation, verification,\nand acceptance, CA publishes the certificate in the repository."
+        },
+        {
+          "number": "4.3.2",
+          "title": "Notification to Subscriber of Certificate Issuance",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA will notify the subject (End Entity Subscriber) of certificate issuance through email/SMS and internet\nlink."
+        },
+        {
+          "number": "4.4",
+          "title": "Certificate Acceptance",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "4.4.1",
+          "title": "Conduct Constituting Certificate Acceptance",
+          "normative_status": "STATED",
+          "narrative_markdown": "The DSC applicant must confirm acceptance of the certificate upon notification of issuance by the CA.\nNotification and link are sent to a subscriber for downloading the certificate. The content of the certificate\nwill be displayed to the subscriber along with the download option. Downloading the certificate\nconstitutes the subscriber\u2019s acceptance of the certificate."
+        },
+        {
+          "number": "4.4.2",
+          "title": "Publication of the Certificate by the CA",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 2.1."
+        },
+        {
+          "number": "4.4.3",
+          "title": "Notification of Certificate Issuance by the CA to Other Entities",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No Stipulation."
+        },
+        {
+          "number": "4.5",
+          "title": "Key Pair and Certificate Usage",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "4.5.1",
+          "title": "Subscriber Private Key and Certificate Usage",
+          "normative_status": "STATED",
+          "narrative_markdown": "Subscribers are liable to protect their private keys from access by any other party. For individual Signature\ncertificates, Subscribers are required to generate key pairs in FIPS 140-2 level 2 crypto devices.\nSubscribers are also required to use their private keys for the purposes as constrained by the extensions\n(such as key usage, extended key usage, certificate policies, etc.) in the certificates issued to them."
+        },
+        {
+          "number": "4.5.2",
+          "title": "Relying Party Public Key and Certificate Usage",
+          "normative_status": "STATED",
+          "narrative_markdown": "Relying Parties are required to use public key certificates and associated public keys for the purposes as\nconstrained by the extensions (such as key usage, extended key usage, certificate policies, etc.) in the\ncertificates."
+        },
+        {
+          "number": "4.6",
+          "title": "Certificate Renewal",
+          "normative_status": "STATED",
+          "narrative_markdown": "Renewing a certificate means creating a new certificate with the same name, for the time remaining, and\nother information as the old one, but with a new, extended validity period and a new serial number.\nCertificates are renewed by CA only if the public key has not reached the end of its validity period, the\nassociated private key has not been compromised, and the Subscriber name and attributes are\nunchanged."
+        },
+        {
+          "number": "4.6.1",
+          "title": "Circumstances for Certificate Renewal",
+          "normative_status": "STATED",
+          "narrative_markdown": "A certificate may be renewed if the public key has not reached the end of its validity period, the associated\nprivate key has not been revoked or compromised, and the Subscriber name and attributes are\nunchanged. Requests for renewal of certificates are not accepted by CA at present due to the constraint\npresent in the CCA-IVG."
+        },
+        {
+          "number": "4.6.2",
+          "title": "Who may Request Renewal In a normal scenario,",
+          "normative_status": "STATED",
+          "narrative_markdown": "A Subject may request the renewal of its certificate.\nA PKI Sponsor may request the renewal of a component certificate.\nA CA may request renewal of its subscriber certificates, e.g., when the CA re-keys."
+        },
+        {
+          "number": "4.6.3",
+          "title": "Processing Certificate Renewal Requests",
+          "normative_status": "STATED",
+          "narrative_markdown": "In the normal scenario, a certificate renewal will be using one of the following processes:\n1. The initial registration process as described in Section 3.2; or\n2. Identification & Authentication for Re-key as described in Section 3.3, except the old key can also\nbe used as the new key."
+        },
+        {
+          "number": "4.6.4",
+          "title": "Notification of New Certificate Issuance to Subscriber",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 4.3.2."
+        },
+        {
+          "number": "4.6.5",
+          "title": "Conduct Constituting Acceptance of a Renewal Certificate",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 4.4.1."
+        },
+        {
+          "number": "4.6.6",
+          "title": "Publication of the Renewal Certificate by the CA",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 4.4.2."
+        },
+        {
+          "number": "4.6.7",
+          "title": "Notification of Certificate Issuance by the CA to Other Entities",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 4.4.3."
+        },
+        {
+          "number": "4.7",
+          "title": "Certificate Re-Key",
+          "normative_status": "STATED",
+          "narrative_markdown": "Re-keying a certificate means that a new certificate is created that has the same characteristics and level\nas the old one, except that the new certificate has a new, different public key (corresponding to a new,\ndifferent private key) and a different serial number, and it may be assigned a different validity period. At\npresent, CA does not offer a certificate Re-Key option to Subscribers."
+        },
+        {
+          "number": "4.7.1",
+          "title": "Circumstances for Certificate Re-key",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA issue a new certificate to the Subject when the Subject has generated a new key pair and is entitled\nto a certificate subject to the requirements set forth under CCA-IVG."
+        },
+        {
+          "number": "4.7.2",
+          "title": "Who may Request Certification of a New Public Key",
+          "normative_status": "STATED",
+          "narrative_markdown": "A subscriber may request the re-key of its certificate.\nA PKI Sponsor may request a re-key of the component certificate."
+        },
+        {
+          "number": "4.7.3",
+          "title": "Processing Certificate Re-keying Requests",
+          "normative_status": "STATED",
+          "narrative_markdown": "A certificate re-key is achieved using one of the following processes:\n1. The initial registration process as described in Section 3.2; or\n2. Identification & Authentication for Re-key as described in Section 3.3."
+        },
+        {
+          "number": "4.7.4",
+          "title": "Notification of New Certificate Issuance to Subscriber",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 4.3.2."
+        },
+        {
+          "number": "4.7.5",
+          "title": "Conduct Constituting Acceptance of a Re-keyed Certificate",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 4.4.1."
+        },
+        {
+          "number": "4.7.6",
+          "title": "Publication of the Re-keyed Certificate by the CA",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 4.4.2."
+        },
+        {
+          "number": "4.7.7",
+          "title": "Notification of Certificate Issuance by the CA to Other Entities",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 4.4.3."
+        },
+        {
+          "number": "4.8",
+          "title": "Certificate Modification",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No Stipulation"
+        },
+        {
+          "number": "4.9",
+          "title": "Certificate Revocation and Suspension",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA authenticates the request for revocation before revocation. Subscribers are required to submit\nrevocation requests as specified under IT CA Rules. Electronic requests to revoke a certificate have to be\nauthenticated using that certificate's associated private key, regardless of whether or not the private key\nhas been compromised."
+        },
+        {
+          "number": "4.9.1",
+          "title": "Circumstances for Revocation of a Certificate",
+          "normative_status": "STATED",
+          "narrative_markdown": "A certificate is revoked when the binding between the subject and the subject\u2019s public key defined within\na certificate is no longer considered valid. Some of the circumstances that invalidate the binding are:\n\u2022 Identifying information or affiliation components of any name(s) in the certificate become invalid;\n\u2022 The Subject can be shown to have violated the stipulations of its agreement with CA;\n\u2022 The private key is suspected of compromise; or\n\u2022 The Subject or other authorized party (CPS) asks for the subscriber\u2019s certificate to be revoked.\n\u2022 The private key is lost\n\u2022 Subscriber is not in a position to use certificate (Death \u2013 a copy of Death certificate made available\nto CA)\nWhenever any of the above circumstances occur, CA revokes the certificate and places it on the CRL.\nRevoked certificates are included on all new publications of the certificate status information until the\ncertificates expire. CA ensures that the revoked certificate will appear on at least one CRL."
+        },
+        {
+          "number": "4.9.2",
+          "title": "Who Can Request Revocation of a Certificate",
+          "normative_status": "STATED",
+          "narrative_markdown": "A certificate subject, human supervisor of a human subject (for organizational user), Human Resources\n(HR) person for the human subject (for organizational user), PKI Sponsor for component, or CA, may\nrequest revocation of a certificate.\nFor CA certificates, authorized individuals representing CA may request the revocation of certificates."
+        },
+        {
+          "number": "4.9.3",
+          "title": "Procedure for Revocation Request",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA identifies the certificate to be revoked as mentioned in the request for revocation, the reason for\nrevocation, and verifies the authentication requirements (e.g., digitally or manually signed by the subject).\nCA may perform Telephonic verification and video verification to ensure the identity of the subscriber.\nUpon receipt of a revocation request, CA authenticates the request and then revokes the certificate."
+        },
+        {
+          "number": "4.9.4",
+          "title": "Revocation Request Grace Period",
+          "normative_status": "STATED",
+          "narrative_markdown": "There is no revocation grace period. Responsible parties must request revocation as soon as they identify\nthe need for revocation."
+        },
+        {
+          "number": "4.9.5",
+          "title": "Time within which CA must Process the Revocation Request",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA make its best efforts to process revocation request so that it is posted in the next CRL unless a\nrevocation request is received and approved within two hours of the next CRL generation."
+        },
+        {
+          "number": "4.9.6",
+          "title": "Revocation Checking Requirements for Relying Parties",
+          "normative_status": "STATED",
+          "narrative_markdown": "The use of revoked certificates could have damaging or catastrophic consequences in certain applications.\nThe matter of how often new revocation data should be obtained is a determination to be made by the\nRelying Party. If it is temporarily infeasible to obtain revocation information, then the Relying Party must\neither reject the use of the certificate, or make an informed decision to accept the risk, responsibility, and\nconsequences for using a certificate whose authenticity cannot be guaranteed to the standards of this\npolicy. Such use may occasionally be necessary to meet urgent operational requirements."
+        },
+        {
+          "number": "4.9.7",
+          "title": "CRL Issuance Frequency",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA issues CRLs periodically, even if there are no changes to be made, to ensure the timeliness of the\ninformation. Certificate status information may be issued more frequently than the issuance frequency\ndescribed below. CA ensures that superseded certificate status information is removed from the PKI\nRepository upon posting the latest certificate status information.\nCA publishes CRLs no later than the next scheduled update.\nCA issue CRLs at least once every 24 hours with a minimum validity of 7 days.\nIn addition, CA issues CRLs and posts the CRL immediately if a certificate is revoked for the reason of a\nkey compromise."
+        },
+        {
+          "number": "4.9.8",
+          "title": "Maximum Latency for CRLs",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA publishes CRLs immediately after generation. Furthermore, each CRL will be published no later than\nthe time specified in the nextUpdate field of the previously issued CRL. CAs issue CRLs at least once every\n24 hours, and the nextUpdate time in the CRL may be no later than 7 days after issuance time (i.e., the\nthisUpdate time)."
+        },
+        {
+          "number": "4.9.9",
+          "title": "Online Revocation Checking Availability",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA supports online certificate status checking. Client software using online certificate status checking\nneed not obtain or process CRLs.\nThe online revocation/status checking provided by CA meets or exceeds the requirements for CRL\nissuance stated in 4.9.7."
+        },
+        {
+          "number": "4.9.10",
+          "title": "Online Revocation Checking Requirements",
+          "normative_status": "STATED",
+          "narrative_markdown": "No stipulation beyond Section 7.3."
+        },
+        {
+          "number": "4.9.11",
+          "title": "Other Forms of Revocation Advertisements Available",
+          "normative_status": "STATED",
+          "narrative_markdown": "Other than the implementation of CRLs and online revocation status, no other forms of online revocation\nstatus will be provided by CA"
+        },
+        {
+          "number": "4.9.11.1",
+          "title": "Checking Requirements for Other Forms of Revocation Advertisements",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.9.12",
+          "title": "Special Requirements Related to Key Compromise",
+          "normative_status": "STATED",
+          "narrative_markdown": "None beyond those stipulated in Section 4.9.7."
+        },
+        {
+          "number": "4.9.13",
+          "title": "Circumstances for Suspension",
+          "normative_status": "STATED",
+          "narrative_markdown": "The suspension will be permitted if a user\u2019s token holding a private key is temporarily unavailable to them."
+        },
+        {
+          "number": "4.9.14",
+          "title": "Who can Request a Suspension",
+          "normative_status": "STATED",
+          "narrative_markdown": "A human subscriber, human supervisor of a human subscriber (organizational user), or Human Resources\n(HR) person for the human subscriber (organizational user), issuing CA, may request suspension of a\ncertificate."
+        },
+        {
+          "number": "4.9.15",
+          "title": "Procedure for Suspension Request",
+          "normative_status": "STATED",
+          "narrative_markdown": "The requester submitting a request to suspend a certificate should provide the information to identify\nthe certificate to be suspended, explain the reason for suspension, and allow the request to be\nauthenticated (e.g., digitally or manually signed).\nThe reason code CRL entry extension will be populated with \u201ccertificate Hold\u201d by CA. The Hold Instruction\nCode CRL entry extension will be absent."
+        },
+        {
+          "number": "4.9.16",
+          "title": "Limits on Suspension Period",
+          "normative_status": "STATED",
+          "narrative_markdown": "A certificate may only be suspended for up to 15 days. If the subscriber has not removed their certificate\nfrom hold (suspension) within that period, the certificate will be revoked for the reason of \u201cKey\nCompromise\u201d.\nTo mitigate the threat of an unauthorized person removing the certificate from hold, the subscriber\nidentity will be authenticated in person using the initial identity proofing process described in Section\n3.2.3."
+        },
+        {
+          "number": "4.10",
+          "title": "Certificate Status Services",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA supports the Online Certificate Status Protocol (OCSP) for obtaining the revocation status of X.509\ncertificates."
+        },
+        {
+          "number": "4.10.1",
+          "title": "Operational Characteristics",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.10.2",
+          "title": "Service Availability",
+          "normative_status": "STATED",
+          "narrative_markdown": "Relying Parties are bound to their obligations and the stipulations of this CPS irrespective of the\navailability of the online certificate status service."
+        },
+        {
+          "number": "4.10.3",
+          "title": "Optional Features",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.11",
+          "title": "End of Subscription",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "4.12",
+          "title": "Key Escrow and Recovery",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "4.12.1",
+          "title": "Key Escrow and Recovery Policy and Practices",
+          "normative_status": "STATED",
+          "narrative_markdown": "Under no circumstances end entity signature key will be escrowed by a third party."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "5": {
+      "section_number": 5,
+      "title": "FACILITY MANAGEMENT & OPERATIONAL CONTROLS",
+      "rfc3647_reference": "RFC 3647 \u00a74.5",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "physical_access_quorum": {
+          "min_persons": 2
+        }
+      },
+      "control_provenance": {
+        "physical_access_quorum": [
+          {
+            "subsection": "5.1.2.1",
+            "source_text": "ed in areas such as the perimeter, building, and CA room 6. Two-person physical access controls are required to both the cryptographic module and comp"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "5.1",
+          "title": "Physical Controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA operation premises are actively monitored with redundant power and notification methods. Sensitive\nareas within the facility, such as power and network connection are also controlled within the protected\nfacility.\nThe operation site has multiple tiers of security enforced through Photo ID badges, proximity cards, and\nbiometric access devices. All visitors are escorted by trusted persons and every visitor signs the visitor\u2019s\nlog.\nThe facility is continually staffed (24x7), either by trusted persons or by an on-site guard service during\nnon-business hours."
+        },
+        {
+          "number": "5.1.1",
+          "title": "Site Location & Construction",
+          "normative_status": "STATED",
+          "narrative_markdown": "The system components and operation of CA are contained within a physically protected environment to\ndeter, detect and prevent unauthorized use of, access to, or disclosure of sensitive information. The\nphysical security standards are modeled as per the physical and operational security guidelines\nmentioned in the Information Technology Act.\nCA\u2019s primary site consists of Five physical security tiers comprising of:\n\u2022 Tier 1: The common area in the vicinity of the CA operations set-up where in physical access check\nis performed. This is the area where common facilities are incorporated. The receiving and\ndispatch are carried out in this area. This is manned by physical security personnel and also\nenforces physical proximity access control restricting entries only to CA-authorized personnel.\nAny non-pre-authorized personnel is always escorted beyond this tier.\n\u2022 Tier 2: This is the first level where CA operations commence. Enables two-factor authentications\n(biometrics and physical proximity).\n\u2022 Tier 3+ (onwards):\no Enables two-factor authentications (biometrics and physical proximity). The receiving and\ndispatch are carried out in this area.\no Trusted personnel perform continuous monitoring, maintenance, or support to the CA\nfacility and the software/hardware running in it.\no Subsequent tiers are where the core CA operations are housed. Servers are installed in\nthis area.\no The internal tier is the place where Certificate issuance and revocation are done which\nhouses the Certificate Manager server. The Key Ceremony is also done here. The HSM\nmodule is housed in this area. This is secured with multi-person access control."
+        },
+        {
+          "number": "5.1.2",
+          "title": "Physical Access",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "5.1.2.1",
+          "title": "CA Physical Access",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA has implemented a mechanism to protect equipment from unauthorized access.\nThe physical security requirements laid down for the CA equipment are:\n1. No unauthorized access to the hardware is permitted\n2. All removable media and paper containing sensitive plain-text information are stored in secure\ncontainers\n3. All entries/exits are monitored either manually or electronically.\n4. access logs are maintained and inspected periodically\n5. Multiple layers of increasing security are provided in areas such as the perimeter, building, and\nCA room\n6. Two-person physical access controls are required to both the cryptographic module and\ncomputer system for CAs issuing Class 1, Class 2, and Class 3 certificates."
+        },
+        {
+          "number": "5.1.3",
+          "title": "Power and Air Conditioning",
+          "normative_status": "STATED",
+          "narrative_markdown": "CAs secure facilities are equipped with primary and backup power systems to ensure continuous,\nuninterrupted access to electric power and also these secure facilities are equipped with air conditioning\nsystems to control temperature and relative humidity.\nPKI Repositories are provided with Uninterrupted Power sufficient for a minimum of 24 hours of\noperation in the absence of commercial power, to support the continuity of operations."
+        },
+        {
+          "number": "5.1.4",
+          "title": "Water Exposures",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA locations are reasonably protected against floods and other damaging exposure to water."
+        },
+        {
+          "number": "5.1.5",
+          "title": "Fire Prevention & Protection",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA facility is equipped to prevent and extinguish fires. Appropriate procedures have also been\nimplemented to minimize the damage due to smoke and fire exposure. These measures also meet all\napplicable fire safety regulations."
+        },
+        {
+          "number": "5.1.6",
+          "title": "Media Storage",
+          "normative_status": "STATED",
+          "narrative_markdown": "All media containing production software and data, audit, archive, or backup information are stored\nwithin CA facilities and also in a secure off-site storage facility with appropriate physical and logical access\ncontrols designed to limit access to only authorized personnel and protect such media from accidental\ndamage (e.g., water, fire, and electromagnetic exposure)."
+        },
+        {
+          "number": "5.1.7",
+          "title": "Waste Disposal",
+          "normative_status": "STATED",
+          "narrative_markdown": "Sensitive documents and materials are shredded before disposal. Media used to collect or transmit\nsensitive information are rendered unreadable before disposal. Cryptographic devices are physically\ndestroyed or zeroed by following the manufacturer\u2019s guidance before disposal. Other wastes are disposed\nof by following the CA\u2019s normal waste disposal requirements."
+        },
+        {
+          "number": "5.1.8",
+          "title": "Off-Site backup",
+          "normative_status": "STATED",
+          "narrative_markdown": "Full system backups of the CAs sufficient to recover from system failure, are created on a periodic\nschedule, and incrementally backup copies are stored at an offsite location. Backups are performed and\nstored off-site not less than once every 7 days. The data is properly secured based on the classification of\ndata, which is defined by the Certifying Authority in the security policy."
+        },
+        {
+          "number": "5.2",
+          "title": "Procedural Controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "5.2.1",
+          "title": "Trusted Roles CA ensures that",
+          "normative_status": "STATED",
+          "narrative_markdown": "1. The person filling the role is trustworthy and properly trained.\n2. The functions are distributed among more than one person so any malicious activity would\nrequire collusion.\nCA operations are carried out by four roles which are listed below:\n1. CA Administrator \u2013 authorized to install, configure, and maintain the CA; establish and maintain\nuser accounts; configure profiles and audit parameters; and generate keys runnel for section\nsystem communication.\n2. CA Officer \u2013 authorized to verify and approve certificates or certificate revocations.\n3. Audit Administrator \u2013 authorized to view and maintain audit logs.\n4. System Administrator \u2013 authorized to perform system backup and recovery.\nThe following sections define these and other trusted roles."
+        },
+        {
+          "number": "5.2.1.1",
+          "title": "CA Administrator",
+          "normative_status": "STATED",
+          "narrative_markdown": "The administrator is responsible for:\n1. Installation, configuration, and maintenance of the CA;\n2. Establishing and maintaining CA system accounts;\n3. Configuring certificate profiles or templates and audit parameters, and;\n4. Generating and backing up CA keys.\nAdministrators will not issue certificates to Subscribers."
+        },
+        {
+          "number": "5.2.1.2",
+          "title": "CA Officer",
+          "normative_status": "STATED",
+          "narrative_markdown": "The CA officer is responsible for issuing certificates, that is:\n1. Registering new Subscribers and requesting the issuance of certificates;\n2. Verifying the identity of Subscribers and the accuracy of the information included in certificates;\n3. Approving and executing the issuance of certificates, and;\n4. Requesting, approving, and executing the revocation of certificates."
+        },
+        {
+          "number": "5.2.1.3",
+          "title": "Audit Administrator",
+          "normative_status": "STATED",
+          "narrative_markdown": "The Audit Administrator is responsible for:\n1. Reviewing, maintaining, and archiving audit logs;\n2. Performing or overseeing internal compliance audits to ensure that the CA is operating as per its\nCPS;"
+        },
+        {
+          "number": "5.2.1.4",
+          "title": "System Administrator",
+          "normative_status": "STATED",
+          "narrative_markdown": "The System Administrator is responsible for the routine operation of the CA equipment and operations\nsuch as system backups and recovery or changing recording media."
+        },
+        {
+          "number": "5.2.1.5",
+          "title": "Registration Authority",
+          "normative_status": "STATED",
+          "narrative_markdown": "The RA optionally supports applicants in completing the subscriber identity verification process, ensuring\nthe required information and documentation are properly provided to the Certifying Authority (CA)"
+        },
+        {
+          "number": "5.2.1.6",
+          "title": "PKI Sponsor",
+          "normative_status": "STATED",
+          "narrative_markdown": "A PKI Sponsor fills the role of a Subscriber for non-human system components that are named public key\ncertificate subjects. The PKI Sponsor works with the CAs to register components (routers, firewalls,\netc.) as per Section 3.2.3.1 and is responsible for meeting the obligations of Subscribers as defined\nthroughout this document."
+        },
+        {
+          "number": "5.2.2",
+          "title": "Number of Persons Required per Task",
+          "normative_status": "STATED",
+          "narrative_markdown": "Separate individuals are identified for each trusted role to ensure the integrity of the CA operations. Two\nor more persons are required to perform the following tasks for CAs that issue Class 1, Class 2, or Class 3\ncertificates:\n1. CA key generation;\n2. CA signing key activation; and\n3. CA private key backup.\nIn addition, sensitive CA operations like operations of the cryptographic units and certificate manager\nrequire the m-out-of-n control to handle the operations of these sensitive functions. Also, split control is\nimplemented to ensure segregation between physical and logical access to systems. Personnel having\nsecret shares do not have physical access and vice-versa. All roles are assigned to multiple persons to\nsupport the continuity of operations."
+        },
+        {
+          "number": "5.2.3",
+          "title": "Identification and Authentication for Each Role",
+          "normative_status": "STATED",
+          "narrative_markdown": "All personnel seeking to become trusted persons are required to be on the payroll of CA. Thorough\nbackground checks are carried out before engaging such personnel for CA Operations. The Certifying\nAuthority follow the procedures approved by management for the background check and there are\ndocumented for audit purpose.\nCA ensures that personnel has achieved trusted status and approval has been given before such personnel\nis:\n\u2022 Issued access devices and granted access to the required facilities\n\u2022 Issued electronic credentials to access and perform specific functions on CA\u2019s IT systems."
+        },
+        {
+          "number": "5.2.4",
+          "title": "Roles Requiring Separation of Duties",
+          "normative_status": "STATED",
+          "narrative_markdown": "Role separation is enforced either by the CA equipment, procedurally or by both means. Individuals may\nassume more than one role, except:\n1. Individuals who assume an Officer role will not assume CA Administrator or Audit Administrator\nrole;\n2. Individuals who assume an Audit Administrator role will not assume any other role on the CA;\nand\n3. Under no circumstances any of the four roles will perform its compliance audit function.\nNo individual will be assigned more than one identity."
+        },
+        {
+          "number": "5.3",
+          "title": "Personnel Controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "5.3.1",
+          "title": "Qualifications, Experience, and Clearance Requirements",
+          "normative_status": "STATED",
+          "narrative_markdown": "All persons filling trusted roles will be selected based on trustworthiness, and integrity, and are subject\nto a background investigation. Personnel will be appointed to trusted roles (CA trusted roles) based on:\n1. Having completed an appropriate training program;\n2. Having demonstrated the ability to perform their duties;\n3. Being trustworthy;\n4. Having no other duties that would interfere or conflict with their duties for the trusted role;\n5. Having not been previously relieved of duties for reasons of negligence or non-performance of\nduties;\n6. Having not been denied a security clearance, or had a security clearance revoked for cause;\n7. Having not been convicted of an offense; and\n8. Being appointed in writing by an appointing authority."
+        },
+        {
+          "number": "5.3.2",
+          "title": "Background Check Procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "All persons filling trusted roles (including CA trusted roles) should have completed a favorable background\ninvestigation. The scope of the background check includes the following areas covering the past five years:\n1. Employment;\n2. Education (Regardless of the date of award, the highest educational degree is verified);\n3. Place of residence (3 years);\n4. Law Enforcement; and\n5. References\nThe results of these checks will not be released except as required in Sections 9.3 and 9.4\nThe background will be verified every three years."
+        },
+        {
+          "number": "5.3.3",
+          "title": "Training Requirements",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA ensures that all personnel performing duties concerning the operation of a CA receive comprehensive\ntraining. Training will be conducted in the following areas:\n1. CA security principles and mechanisms\n2. All PKI software versions in use on the CA system\n3. All PKI duties they are expected to perform\n4. Disaster recovery and business continuity procedures.\n5. Subscriber verification requirements"
+        },
+        {
+          "number": "5.3.4",
+          "title": "Retraining Frequency and Requirements",
+          "normative_status": "STATED",
+          "narrative_markdown": "Training (awareness) is conducted to make the trusted personnel aware of any significant change to the\noperations, and the executions of such a plan are documented. Such changes are CA software or hardware\nupgrade, changes in automated security systems, and relocation of equipment.\nPeriodic security awareness and any new technology changes training is provided on an ongoing basis,\nbased on the newer versions or releases of the products."
+        },
+        {
+          "number": "5.3.5",
+          "title": "Job Rotation Frequency and Sequence",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "5.3.6",
+          "title": "Sanctions for Unauthorized Actions",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA will take appropriate administrative and disciplinary actions against personnel who violate this policy.\nThe action taken will be documented."
+        },
+        {
+          "number": "5.3.7",
+          "title": "Documentation Supplied to Personnel",
+          "normative_status": "STATED",
+          "narrative_markdown": "All the relevant documents relating to CA operation required for trusted personnel to perform their duties\nsuch as Certificate Policy, the applicable CPS, Verification Guidelines, user Manuals, Administrator\nManual, policies or contracts, etc are made available to CA personnel. CA maintains the documents\nidentifying all personnel who received training and the level of training completed."
+        },
+        {
+          "number": "5.4",
+          "title": "Audit Logging Procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "Audit log files are generated for all events relating to the security of the CAs. The security audit logs are\neither automatically collected or if not possible, a logbook, paper form, or other physical mechanism is\nused. All security audit logs, both electronic and non-electronic, are retained and made available during\ncompliance audits. The security audit logs for each auditable event defined in this section are maintained\nas per Section 5.5.2."
+        },
+        {
+          "number": "5.4.1",
+          "title": "Types of Events Recorded",
+          "normative_status": "STATED",
+          "narrative_markdown": "All security auditing capabilities of the CA operating system and the CA applications required by this CPS\nare enabled. Each audit record includes the following (either recorded automatically or manually for each\nauditable event):\n1. The type of event,\n2. The date and time the event occurred,\n3. Success or failure where appropriate, and\n4. The identity of the entity and/or operator that caused the event.\nThe following events are audited:\nAuditable Event CA\nSECURITY AUDIT\nAny changes to the Audit parameters, e.g., audit frequency, type of event audited\nAny attempt to delete or modify the Audit logs\nIDENTITY-PROOFING\nSuccessful and unsuccessful attempts to assume a role\nThe value of the maximum number of authentication attempts is changed\nThe number of unsuccessful authentication attempts exceeds the maximum\nauthentication attempts during user login\nAn Administrator unlocks an account that has been locked as a result of unsuccessful\nauthentication attempts\nAn Administrator changes the type of authenticator, e.g., from a password to a\nbiometric\nLOCAL DATA ENTRY\nAll security-relevant data that is entered into the system\nAuditable Event CA\nREMOTE DATA ENTRY\nAll security-relevant messages that are received by the system\nDATA EXPORT AND OUTPUT\nAll successful and unsuccessful requests for confidential and security-relevant\ninformation\nKEY GENERATION\nWhenever the Component generates a key (not mandatory for single session or one-\ntime use symmetric keys)\nPRIVATE KEY LOAD AND STORAGE\nThe loading of Component private keys\nAll the access to certificate subject Private Keys retained within the CA for key\nrecovery purposes\nTRUSTED PUBLIC KEY ENTRY, DELETION, AND STORAGE\nAll changes to the trusted Component Public Keys, including additions and deletions\nPRIVATE AND SECRET KEY EXPORT\nThe export of private and secret keys (keys used for a single session or message are\nexcluded)\nCERTIFICATE REGISTRATION\nAll certificate requests\nCERTIFICATE REVOCATION\nAll certificate revocation requests\nCERTIFICATE STATUS CHANGE APPROVAL\nThe approval or rejection of a certificate status change request\nCONFIGURATION\nAny security-relevant changes to the configuration of the Component\nACCOUNT ADMINISTRATION\nRoles and users are added or deleted\nThe access control privileges of a user account or a role are modified\nCERTIFICATE PROFILE MANAGEMENT\nAll changes to the certificate profile\nAuditable Event CA\nCERTIFICATE STATUS PROVIDER MANAGEMENT\nAll changes to the CSP profile (e.g. OCSP profile)\nREVOCATION PROFILE MANAGEMENT\nAll changes to the revocation profile\nCERTIFICATE REVOCATION LIST PROFILE MANAGEMENT\nAll changes to the certificate revocation list profile\nMISCELLANEOUS\nAppointment of an individual to a Trusted Role\nDesignation of personnel for multiparty control\nInstallation of the Operating System\nInstallation of the PKI Application\nInstallation of hardware cryptographic modules\nRemoval of hardware cryptographic modules\nDestruction of cryptographic modules\nSystem Start-up\nLogon attempts to PKI Application\nReceipt of hardware/software\nAttempts to set passwords\nAttempts to modify passwords\nBackup of the internal CA database\nRestoration from the backup of the internal CA database\nFile manipulation (e.g., creation, renaming, moving)\nPosting of any material to a PKI Repository\nAccess to the internal CA database\nAll certificate compromise notification requests\nLoading tokens with certificates\nShipment of Tokens\nZeroizing Tokens\nRe-key of the Component\nAuditable Event CA\nCONFIGURATION CHANGES\nHardware\nSoftware\nOperating System\nPatches\nSecurity Profiles\nPHYSICAL ACCESS / SITE SECURITY\nPersonnel Access to room housing Component\nAccess to the Component\nKnown or suspected violations of physical security\nANOMALIES\nSoftware error conditions\nSoftware check integrity failures\nReceipt of improper messages\nMisrouted messages\nNetwork attacks (suspected or confirmed)\nEquipment failure\nElectrical power outages\nUninterruptible Power Supply (UPS) failure\nObvious and significant network service or access failures\nViolations of Certificate Policy\nViolations of Certification Practice Statement\nResetting the Operating System clock"
+        },
+        {
+          "number": "5.4.2",
+          "title": "Frequency of Processing Audit Logs",
+          "normative_status": "STATED",
+          "narrative_markdown": "Audit logs are examined for key security and operational events at least every week. In addition, CA\nreviews its audit logs as required in the event of any suspicious or unusual activity based on irregularities\nand incidents within CA systems.\nThe processing of audit logs includes a review of the audit logs and a recording of significant events in an\naudit log summary. It includes a verification that the log has not been tampered with, a brief inspection\nof all log entries, and a detailed investigation of any irregularities in the logs. Actions taken based on audit\nlog reviews are recorded."
+        },
+        {
+          "number": "5.4.3",
+          "title": "Retention Period for Audit Logs",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 2."
+        },
+        {
+          "number": "5.4.4",
+          "title": "Protection of Audit Logs",
+          "normative_status": "STATED",
+          "narrative_markdown": "System configuration and procedures are implemented together to ensure that:\n1. Only authorized people have read access to the logs;\n2. Only authorized people may archive audit logs; and,\n3. Audit logs are not modified.\nAfter back-up and archiving, the audit logs are allowed by the system to be over-written."
+        },
+        {
+          "number": "5.4.5",
+          "title": "Audit Log Backup Procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "Audit logs and audit summaries are archived as per Section 5.5.1."
+        },
+        {
+          "number": "5.4.6",
+          "title": "Audit Collection System (internal vs. external)",
+          "normative_status": "STATED",
+          "narrative_markdown": "Automated audit data is generated and recorded at the application, network, and operating system levels.\nManually generated audit data is recorded by CA personnel.\nAudit processes are invoked at system start-up and cease only at system shutdown. In the case of failure\nof the audit collection system, CA operations are suspended until the problem is remedied."
+        },
+        {
+          "number": "5.4.7",
+          "title": "Notification to Event-Causing Subject",
+          "normative_status": "STATED",
+          "narrative_markdown": "This CPS imposes no requirement to provide notice (that an event was audited) to the individual,\norganization, device, or application that caused the event."
+        },
+        {
+          "number": "5.4.8",
+          "title": "Vulnerability Assessments",
+          "normative_status": "STATED",
+          "narrative_markdown": "Events in the audit log are recorded, in part, to monitor system vulnerabilities. A vulnerability assessment\nis performed, reviewed, and revised following an examination of these monitored events."
+        },
+        {
+          "number": "5.5",
+          "title": "Records Archival",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "5.5.1",
+          "title": "Types of Records Archived",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA retains an archive of information and actions that are material to each certificate application and the\ncreation, Issuance, revocation, expiration, and renewal of each certificate issued by the CA. These records\ninclude all relevant evidence regarding:\nData to Be Archived\nCertification Practice Statement\nContractual obligations\nSystem and equipment configuration\nModifications and updates to the system or configuration\nCertificate requests\nRevocation requests\nSubscriber identity authentication data as per Section 3.2.3\nDocumentation of receipt and acceptance of certificates\nDocumentation of receipt of Tokens\nAll certificates issued or published\nRecord of Component CA Re-key\nAll CRLs and CRLs issued and/or published\nAll Audit Logs\nAll Audit Log Summaries\nOther data or applications to verify archive contents\nCompliance audit reports"
+        },
+        {
+          "number": "5.5.2",
+          "title": "Retention Period for Archive",
+          "normative_status": "STATED",
+          "narrative_markdown": "Records associated with certificates are archived for 7 years from the date of expiry of the certificate."
+        },
+        {
+          "number": "5.5.3",
+          "title": "Protection of Archive",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA protects its archived records so that only authorized persons can access the archived data. CA protects\nthe archive against unauthorized viewing, modification, deletion, or tampering, by storage within a\ntrustworthy system. The media holding the archive data and the systems required to process the archive\ndata are maintained to ensure that the archive data can be accessed for the period"
+        },
+        {
+          "number": "5.5.4",
+          "title": "Archive Backup Procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA creates backup copies of archives compiled as and when the archives are created. Backup copies of\nthe archive and copies of paper-based records are maintained in an off-site disaster recovery/ warehouse\nfacility. CA has implemented a process to scan and digitize the physical documents to ensure tracking and\neasy retrieval."
+        },
+        {
+          "number": "5.5.5",
+          "title": "Requirements for Time-Stamping of Records",
+          "normative_status": "STATED",
+          "narrative_markdown": "Archived records are time-stamped such that the order of events can be determined.\nCertificates, CRLs, other revocation databases, and usage entries contain time and date information\nprovided by System time, which is synchronized with IST (NPLI)."
+        },
+        {
+          "number": "5.5.6",
+          "title": "Archive Collection System (internal or external)",
+          "normative_status": "STATED",
+          "narrative_markdown": "The archive collection system is internal to the CA."
+        },
+        {
+          "number": "5.5.7",
+          "title": "Procedures to Obtain & Verify Archive Information",
+          "normative_status": "STATED",
+          "narrative_markdown": "Only CA-trusted personnel is permitted to access the archived data. Additionally, the archive information\nmay be made available to the CCA upon request."
+        },
+        {
+          "number": "5.6",
+          "title": "Key Changeover",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA keys are changed periodically as stipulated by the IT Act and the key changes are processed as per key\ngeneration specified in this CPS. If CA private key is used to sign CRLs, then the key will be retained and\nprotected.\nCA provides reasonable notice to the subscriber\u2019s Relying Parties of any change to a new key pair used by\nCA to sign digital certificates under its trust hierarchy. The Subscribers are issued a digital certificate for a\nspecified period. The Subscribers generate a new private-public key pair and submit the public key along\nwith the new application to the CA for generating a new Certificate, preferably before the existing\ncertificate expires.\nThe following table provides the lifetimes for certificates and associated private keys.\nKey 2048 Bit Keys\nPrivate Key Certificate\nIntermediate CA 10 years 10 years\nSub-CA 10 years 10 years\nTime Stamping 3 years 3 years\nCode Signer 3 years 3 years\nOCSP Responder 1 year 1 year\nHuman Subscriber Signature 3 years* 3 years\nHuman Subscriber Encryption Always 3 years\nSSL 2 years 2 years\nDevice/System 3 years 3 years\n*Subject to technical feasibility."
+        },
+        {
+          "number": "5.7",
+          "title": "Compromise and Disaster Recovery",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "5.7.1",
+          "title": "Incident and Compromise Handling Procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "If a CA detects a potential hacking attempt or other forms of compromise, it will perform an investigation\nto determine the nature and the degree of damage. If the CA key is suspected of compromise, the\nprocedures outlined in Section 5.7.3 will be followed. Otherwise, the scope of potential damage will be\nassessed to determine if the CA needs to be rebuilt, only some certificates need to be revoked, and/or\nthe CA key needs to be declared compromised.\nCA will inform CCA if any of the following cases occur:\n1. Suspected or detected compromise of the CA system;\n2. Physical or electronic attempts to penetrate the CA system;\n3. Denial of service attacks on the CA system; or\n4. Any incident preventing CA from issuing a CRL within 24 hours of the time specified in the next\nupdate field of its currently valid CRL. A CA will make all efforts to restore the capability to issue\nCRL as quickly as possible."
+        },
+        {
+          "number": "5.7.2",
+          "title": "Computing Resources, Software, and/or Data are corrupted",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA have a Disaster Recovery Centre as per the guidelines of the IT Act. The disaster recovery site will be\nmade operational using the latest available backup data.\nIf CA equipment is damaged or rendered inoperative, but the signature keys are not destroyed, CA makes\nall efforts to establish the operation as quickly as possible, giving priority to the ability to generate CRL or\nmake use of the Disaster Recovery facility for CRL generation.\nIf both primary and Disaster recovery sites cannot be used to establish revocation capability in a\nreasonable time frame, the CA may request for revocation of its certificate(s) to CCA."
+        },
+        {
+          "number": "5.7.3",
+          "title": "Private Key Compromise Procedures",
+          "normative_status": "STATED",
+          "narrative_markdown": "If CA signature keys are compromised, lost, or suspected to be compromised:\nCCA will be notified at the earliest feasible time so that RCAI can revoke the CA certificate;\n1. A CA key pair will be generated by CA by following the procedures outlined in this applicable CPS;\n2. New CA certificates will be requested as per  the initial registration process set elsewhere in this\nCP;\n3. If the CA can obtain accurate information on the certificates it has issued and that are still valid\n(i.e., not expired or revoked), the CA may re-issue (i.e., renew) those certificates with the not\nAfter the date in the certificate as in original certificates; and\n4. The CA will also investigate what caused the compromise or loss, and what measures must be\ntaken to preclude recurrence."
+        },
+        {
+          "number": "5.7.4",
+          "title": "Business Continuity Capabilities after a Disaster",
+          "normative_status": "STATED",
+          "narrative_markdown": "In the case of a disaster whereby CA installation is physically damaged and all copies of the CA Signing Key\nare destroyed as a result, the CA will request that its certificates be revoked. The CA will follow steps 1\nthrough 4 in Section 5.7.3 above."
+        },
+        {
+          "number": "5.8",
+          "title": "CA Termination",
+          "normative_status": "STATED",
+          "narrative_markdown": "In the event of termination, CA will revoke all certificates issued.\nCA will archive all audit logs and other records before termination.\nCA will destroy all its private keys upon termination."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": [
+        "M-of-N Quorum"
+      ]
+    },
+    "6": {
+      "section_number": 6,
+      "title": "TECHNICAL SECURITY CONTROLS",
+      "rfc3647_reference": "RFC 3647 \u00a74.6",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "key_ceremony_quorum_m_of_n": {
+          "min_persons": 2
+        },
+        "allowed_algorithms": [
+          "RSA-2048",
+          "ECDSA-P256"
+        ],
+        "supported_key_types": [
+          "RSA",
+          "ECDSA"
+        ]
+      },
+      "control_provenance": {
+        "key_ceremony_quorum_m_of_n": [
+          {
+            "subsection": "6.2.2",
+            "source_text": "ontrol** Use of a CA private signing key requires action by at least two persons. #### **6.2.3. Private Key Escrow** CA creates a backup of its signature keys."
+          }
+        ],
+        "allowed_algorithms": [
+          {
+            "subsection": "6.1.5",
+            "source_text": "The key length and hash algorithms used by CA and subscriber certificates are given below Cryptographic Function Cryptographic Algorithm Signature 2048-bit RSA or ECDSA with -p256 curve parameter Hashing SHA-256"
+          }
+        ],
+        "supported_key_types": [
+          {
+            "subsection": "6.1.5",
+            "source_text": "The key length and hash algorithms used by CA and subscriber certificates are given below Cryptographic Function Cryptographic Algorithm Signature 2048-bit RSA or ECDSA with -p256 curve parameter Hashing SHA-256"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "6.1",
+          "title": "Key Pair Generation and Installation",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.1.1",
+          "title": "Key Pair Generation",
+          "normative_status": "STATED",
+          "narrative_markdown": "The following table provides the requirements for key pair generation for the various entities.\nEntity FIPS 140-1/2 Level  Hardware or Software Generated in Entity\nModule\nCA 3 Hardware Yes\nSub-CA 3 Hardware Yes\nTime Stamp Authority 3 Hardware Yes\nCode Signing 2 Hardware Yes\nOCSP Responder 3 Hardware Yes\nHuman Subscriber\nSignature\n1 for Class 1\n2 for Class 2 & 3\nSoftware for Class 1\nHardware for Class 2 & 3\nYes\nHuman Subscriber\nEncryption\n1 for Class 1\n2 for Class 2 & 3\nSoftware for Class 1\nHardware for Class 2 & 3\nNo Requirement\nSSL 2 for Class 3 Software for Class 2\nHardware for Class 3\nYes\nDevice/System 2 for Class 3 Software for Class 2\nHardware for Class 3\nYes\nDocument Signer 2 for Class 3 Software for Class 2\nHardware for Class 3\nYes\nMultiparty controls are used by CA for key pair generation, as specified in Section 5.2.2.\nCA creates a verifiable audit trail for CA key pair generation as per the security requirements Procedures\nthat are followed and the same will be documented. The process is validated by an Auditor."
+        },
+        {
+          "number": "6.1.2",
+          "title": "Private Key Delivery to Subscriber",
+          "normative_status": "STATED",
+          "narrative_markdown": "The subscriber private key is generated by the end subscriber and hence there is no delivery to the end\nSubscribers. In the case of hardware-based tokens or smart cards, pre-formatted tokens are sent to the\nSubscribers and the associated PIN is sent by an out-of-band process. The end user then uses the token\nand the client software provided to him to generate and store the private key and also initiates an online\nsession with the CA server for certificate generation."
+        },
+        {
+          "number": "6.1.3",
+          "title": "Public Key Delivery to Certificate Issuer",
+          "normative_status": "STATED",
+          "narrative_markdown": "End-user Subscribers generate a PKCS#10 request containing their public key and send it to the CA. This\nis accomplished using the client software which initiates an online session with the CA server and delivers\nthe signed certificates to the subscriber. The online session is secured by SSL."
+        },
+        {
+          "number": "6.1.4",
+          "title": "CA Public Key Delivery to Relying Parties",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA makes its Public Keys available to Relying Parties in the repository available at www.e-mudhra.com"
+        },
+        {
+          "number": "6.1.5",
+          "title": "Key Sizes",
+          "normative_status": "STATED",
+          "narrative_markdown": "The key length and hash algorithms used by CA and subscriber certificates are given below\nCryptographic Function Cryptographic Algorithm\nSignature 2048-bit RSA or ECDSA with -p256 curve parameter\nHashing SHA-256"
+        },
+        {
+          "number": "6.1.6",
+          "title": "Public Key Parameters Generation and Quality Checking",
+          "normative_status": "STATED",
+          "narrative_markdown": "RSA and ECC keys are generated as per FIPS 186-2."
+        },
+        {
+          "number": "6.1.7",
+          "title": "Key Usage Purposes (as per X.509 v3 key usage field)",
+          "normative_status": "STATED",
+          "narrative_markdown": "Key usages are covered in certificate profiles defined in CCA-IOG."
+        },
+        {
+          "number": "6.2",
+          "title": "Private Key Protection and Cryptographic Module Engineering Controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.2.1",
+          "title": "Cryptographic Module Standards and Controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "The relevant standard for cryptographic modules is FIPS PUB 140-2, Security Requirements for\nCryptographic Modules. The additional requirements for cryptographic modules are covered in CCA-\nCRYPTO\nThe table in Section 6.1.1 summarizes the minimum requirements for cryptographic modules; higher\nlevels may be used."
+        },
+        {
+          "number": "6.2.2",
+          "title": "Private Key Multi-Person Control",
+          "normative_status": "STATED",
+          "narrative_markdown": "Use of a CA private signing key requires action by at least two persons."
+        },
+        {
+          "number": "6.2.3",
+          "title": "Private Key Escrow",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA creates a backup of its signature keys. These are stored in encrypted form and under the sole custody\nof CA.\nThe end entity private keys used solely for decryption are escrowed before the generation of the\ncorresponding certificates. The subscriber can keep the escrowed keys."
+        },
+        {
+          "number": "6.2.4",
+          "title": "Private Key Backup",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.2.4.1",
+          "title": "Backup of CA Private Signature Key",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA private signature keys are backed up under the same multi-person control as the original signature\nkey. The number of backup copies is limited to three and securely stored under the same multi-person\ncontrol as the operational key."
+        },
+        {
+          "number": "6.2.4.2",
+          "title": "Backup of Subscriber Private Signature Key",
+          "normative_status": "STATED",
+          "narrative_markdown": "The CA is never in possession of the Subscriber's private signing keys."
+        },
+        {
+          "number": "6.2.5",
+          "title": "Private Key Archival",
+          "normative_status": "STATED",
+          "narrative_markdown": "At the end of the validity period, CA private key will be destroyed and will not be archived."
+        },
+        {
+          "number": "6.2.6",
+          "title": "Private Key Transfer into or from a Cryptographic Module",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA key pairs are generated and secured by hardware cryptographic modules. CA ensures that The CA\nprivate keys are backed up securely and transferred in an encrypted form."
+        },
+        {
+          "number": "6.2.7",
+          "title": "Private Key Storage on Cryptographic Module",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA stores Private Keys in the hardware cryptographic module and keys are not accessible without an\nauthentication mechanism that complies with the FIPS 140-2 rating of the cryptographic module."
+        },
+        {
+          "number": "6.2.8",
+          "title": "Method of Activating Private Key",
+          "normative_status": "STATED",
+          "narrative_markdown": "The user must be authenticated to the cryptographic module before the activation of any private key(s).\nAcceptable means of authentication include but are not limited to pass-phrases, Personal Identification\nNumbers (PINs), or biometrics. Entry of activation data is protected from disclosure (i.e., the data should\nnot be displayed while it is entered)."
+        },
+        {
+          "number": "6.2.9",
+          "title": "Methods of Deactivating Private Key",
+          "normative_status": "STATED",
+          "narrative_markdown": "The cryptographic module that has been activated is never left unattended or otherwise available for\nunauthorized access. After use, cryptographic modules are deactivated. After deactivation, the use of the\ncryptographic modules-based CA key pair requires the presence of the trusted roles with the activation\ndata to reactivate said CA key pair."
+        },
+        {
+          "number": "6.2.10",
+          "title": "Method of Destroying Private Key",
+          "normative_status": "STATED",
+          "narrative_markdown": "Private signature keys will be destroyed when they are no longer needed, or when the certificates to\nwhich they correspond expire or are revoked. Destroying private keys inside cryptographic modules\nrequires destroying the key(s) inside the HSM using the \u2018zeroization\u2019 function of the cryptographic\nmodules in a manner that any information cannot be used to recover any part of the private key. All the\nprivate key back-ups are destroyed in a manner that any information cannot be used to recover any part\nof the private key. If the functions of cryptographic modules are not accessible to destroy the key\ncontained inside, then the cryptographic modules will be physically destroyed. The destruction operation\nis realized in a physically secure environment"
+        },
+        {
+          "number": "6.2.11",
+          "title": "Cryptographic Module Rating",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 6.2.1."
+        },
+        {
+          "number": "6.3",
+          "title": "Other Aspects of Key Management",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.3.1",
+          "title": "Public Key Archival",
+          "normative_status": "STATED",
+          "narrative_markdown": "The public key is archived as part of the certificate archival."
+        },
+        {
+          "number": "6.3.2",
+          "title": "Certificate Operational Periods/Key Usage Periods",
+          "normative_status": "STATED",
+          "narrative_markdown": "See Section 5.6"
+        },
+        {
+          "number": "6.4",
+          "title": "Activation Data",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.4.1",
+          "title": "Activation Data Generation and Installation",
+          "normative_status": "STATED",
+          "narrative_markdown": "The activation data used to unlock private keys is protected from disclosure by a combination of\ncryptographic and physical access control mechanisms. Activation data holders are responsible for their\naccountability and protection.\nWhen they are not used, activation data are always stored in a safe for which access is controlled by\nholders in limited roles."
+        },
+        {
+          "number": "6.4.2",
+          "title": "Activation Data Protection",
+          "normative_status": "STATED",
+          "narrative_markdown": "The activation data used to unlock private keys is protected from disclosure.\nAfter a predetermined number of failed login attempts, a facility to lock the account temporarily has been\nprovided.\nThe activation data written on paper is stored securely in a safe."
+        },
+        {
+          "number": "6.4.3",
+          "title": "Other Aspects of Activation Data",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA changes the activation data whenever the HSM is re-keyed or returned from maintenance. Before\nsending a cryptographic module for maintenance, all sensitive information contained in the cryptographic\nmodule is destroyed.\nSubscribers are responsible to ensure the protection of their activation data"
+        },
+        {
+          "number": "6.5",
+          "title": "Computer Security Controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.5.1",
+          "title": "Specific Computer Security Technical Requirements",
+          "normative_status": "STATED",
+          "narrative_markdown": "The following computer security functions are provided by the operating system, or through a\ncombination of the operating system, software, and physical safeguards.\n1. Require authenticated logins for trusted roles\n2. Provide Discretionary Access Control\n3. Provide a security audit capability\n4. Require a trusted path for identification and authentication\n5. Provide domain isolation for process\n6. Provide self-protection for the operating system\nCA computer systems are configured with minimum required accounts and network services.\nCA has implemented a combination of physical and logical security controls to ensure that the CA\nadministration is not carried out with less than two-person control."
+        },
+        {
+          "number": "6.5.2",
+          "title": "Computer Security Rating",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No Stipulation."
+        },
+        {
+          "number": "6.6",
+          "title": "Life-Cycle Technical Controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "6.6.1",
+          "title": "System Development Controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "The system development controls for the CA are as follows:\n1. Hardware and software are purchased in such a way as to reduce the likelihood that any particular\ncomponent was tampered with.\n2. All hardware must be shipped or delivered via controlled methods that provide a continuous\nchain of accountability, from the purchase location to the location of the operation\n3. The hardware and software are dedicated to performing the PKI activities. There are no other\napplications; hardware devices, network connections, or component software installed which are\nnot part of the PKI operation.\n4. Proper care is taken to prevent malicious software from being loaded onto the equipment. Only\napplications required to perform the PKI operations are obtained from sources authorized by\nlocal policy.\n5. CA hardware and software are scanned for malicious code on first use and periodically thereafter."
+        },
+        {
+          "number": "6.6.2",
+          "title": "Security Management Controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "The configuration of the CA system as well as any modification and upgrade are documented and\ncontrolled. There is a mechanism for detecting an unauthorized modification to the CA software or\nconfiguration. A formal configuration management methodology is used for the installation and ongoing\nmaintenance of the CA system. The CA software, when first loaded, is verified as being supplied by the\nvendor, with no modifications, and is the version intended for use."
+        },
+        {
+          "number": "6.6.3",
+          "title": "Life Cycle Security Controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "Capacity demands are monitored and projections of future capacity requirements are made to ensure that\nadequate processing power and storage are available."
+        },
+        {
+          "number": "6.7",
+          "title": "Network Security Controls",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA employs appropriate security measures to ensure that they are guarded against denial of service and\nintrusion attacks. Such measures include the use of hardware firewalls, hardware filtering routers, and\nintrusion detection systems. Unused network ports and services are turned off. Protocols that provide\nnetwork security attack vector(s) are not permitted through the boundary control devices.\nAny boundary control devices used to protect the network on which PKI equipment is hosted will deny all\nbut the necessary services to the PKI equipment even if those services are enabled for other devices on\nthe network."
+        },
+        {
+          "number": "6.8",
+          "title": "Time Stamping",
+          "normative_status": "STATED",
+          "narrative_markdown": "All CA components are regularly synchronized with a time service such as Indian Standard Time Service.\nTime derived from the time service is used for establishing the time of:\n1. Initial validity time of a Subscriber\u2019s Certificate\n2. Revocation of a Subscriber\u2019s Certificate\n3. Posting of CRL updates\n4. OCSP\nAsserted times are accurate to within three minutes. Electronic or manual procedures are used to\nmaintain the system time. Clock adjustments are auditable events as listed in Section 5.4.1."
+        }
+      ],
+      "extracted_algorithms": [
+        "RSA-2048",
+        "ECDSA-P256"
+      ],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": [
+        "M-of-N Quorum"
+      ]
+    },
+    "7": {
+      "section_number": 7,
+      "title": "CERTIFICATE, CRL, AND OCSP PROFILES",
+      "rfc3647_reference": "RFC 3647 \u00a74.7",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "subordinate_ca_max_validity_days": 3650
+      },
+      "control_provenance": {
+        "subordinate_ca_max_validity_days": [
+          {
+            "subsection": "5.6",
+            "source_text": "Intermediate CA 10 years 10 years"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "7.1",
+          "title": "Certificate Profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "Certificate profiles are listed under CCA-IOG, Annexure III - Reference Certificate Profiles. The CA\nCertificates issued under this CPS conform to  X-509 Version 3 digital Certificate.\nThe End User Certificate Profile (issued for personal use) and CA certificate profiles are listed below\n1. CA Certificate Profile\nCA CERTIFICATE -BASIC FIELDS\nVersion  Version 3\nSerial number  A positive number of maximum Length 20 bytes and unique to\neach certificate issued by issuer CA\nSignature Algorithm  SHA256 with RSA Encryption (null parameters)\nIssuer DN  Subject DN of the issuing CA\nValidity  Validity expressed in UTC Time for certificates valid through 2049\nSubject DN  The X.500 distinguished name of the entity associated with the\npublic key certified in the subject public key field of the certificate\n(Common Name (CN), House Identifier, Street Address, State /\nProvince, Postal Code, Organisational Unit (OU), Organisation (O),\nCountry (C) )\nSubject Public Key  rsaEncryption {1 2 840 113549 1 1 1}, 2048 RSA Key modulus,\npublic exponent\nSignature  Issuer CA\u2019s signature\nEXTENSIONS\nauthorityKeyIdentifier  Identifies the CA certificate that must be used to verify the CA\ncertificate. It contains subjectKeyIdentifier  of the issuing CA\ncertificate\nsubjectKeyIdentifier the unique value associated with the Public key\nbasicConstraints CA Boolean = True, pathLenConstraints 1\nkeyUsage keyCertSign and cRLSign\ncertificatePolicies  The value must contain the OID representing the  India PKI\ncertificate policy the certificate is valid for. (Policy\nIdentifier=2.16.356.100.2)\ncRLDistributionPoints location of CRL information\nauthorityInfoAccess  location of OCSP Responder (only required if OCSP is needed to\ncheck the revocation status of CA Certificate)\n2. User Certificate Profile(personal)\nEND ENTITY CERTIFICATE -BASIC FIELDS\nVersion  Version 3\nSerial number  A positive number of maximum Length 20 bytes and unique to each\ncertificate issued by an issuer CA\nSignature Algorithm  SHA256 with RSA Encryption (null parameters)\nor\nECDSA with SHA256 {1 2 840 10045 4 3 2}\nIssuer DN  Subject DN of the issuing CA\nValidity  Validity expressed in UTC Time for certificates valid through 2049\nSubject DN  The X.500 distinguished name of the entity associated with the public key\ncertified in the subject public key field of the certificate ( Common Name,\nSerial Number, State or Province Name, Postal Code, Telephone number,\nPseudonym, Organisation, Country)\nSubject Public Key  rsaEncryption {1 2 840 113549 1 1 1}, 2048 RSA Key modulus, public\nexponent      OR\necPublicKey { 1.2.840.10045.2.1}, namedCurve, { 1.2.840.10045.3.1.7}\n(NIST curve P-256)\nSignature  Issuer CA\u2019s signature\nEXTENSIONS\nauthorityKeyIdentifier  Identifies the CA certificate that must be used to verify the subscriber\u2019s\ncertificate.  Issuing CA SubjectkeyIndetifier\nsubjectKeyIdentifier Octet String of unique value associated with the Public key\nbasicConstraints CA=False\nkeyUsage DigitalSignature, nonRepudiation(optional)\nExtended Key Usage Document Signing: {1.3.6.1.4.1.311.10.3.12}\ncertificatePolicies  The value must contain the OID representing the  India PKI certificate\npolicy the certificate is valid for. ( (Policy Identifier=2.16.356.100.2.4.1 or\n2.16.356.100.2.4.2 )\ncRLDistributionPoints location of CRL information"
+        },
+        {
+          "number": "7.2",
+          "title": "CRL Profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "The CRL profiles are listed below."
+        },
+        {
+          "number": "7.2.1",
+          "title": "Full and Complete CRL",
+          "normative_status": "STATED",
+          "narrative_markdown": "A CA makes a full and complete CRL available to the OCSP Responders as specified below. This CRL is provided\nto the Relying Parties and published on the repository.\nField Value\nVersion V2 (1)\nIssuer Signature Algorithm sha256WithRSAEncryption {1 2 840 113549 1 1 11}\nIssuer Distinguished Name Per the requirements in [CCA-IOG]\nthisUpdate expressed in UTC Time until 2049\nnextUpdate expressed in UTC Time until 2049 (>= thisUpdate + CRL\nissuance frequency)\nRevoked certificates list 0 or more 2-tuple of certificate serial number and\nrevocation date (in Generalized Time)\nIssuer\u2019s Signature sha256 WithRSAEncryption {1 2 840 113549 1 1 11}\nCRL Extension Value\nCRL Number c=no; monotonically increasing integer (never repeated)\nAuthority Key Identifier c=no; Octet String (same as in the Authority Key Identifier\nfield in certificates issued by the CA)\nCRL Entry Extension Value\nReason Code c=no; optional"
+        },
+        {
+          "number": "7.2.2",
+          "title": "Distribution Point-Based Partitioned CRL",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA issues only full and complete CRL signed by CA"
+        },
+        {
+          "number": "7.3",
+          "title": "OCSP Profile",
+          "normative_status": "STATED",
+          "narrative_markdown": "OCSP requests and responses are as per RFC 2560 as listed below."
+        },
+        {
+          "number": "7.3.1",
+          "title": "OCSP Request Format",
+          "normative_status": "STATED",
+          "narrative_markdown": "Requests sent to Issuer CA OCSP Responders are not required to be signed. The following table lists the fields\nthat are expected by the OCSP Responder.\nField Value\nVersion V1 (0)\nRequester Name DN of the requestor (required)\nRequest List List of certificates as specified in RFC 2560\nRequest Extension Value\nNone None\nRequest Entry Extension Value\nNone None"
+        },
+        {
+          "number": "7.3.2",
+          "title": "OCSP Response Format",
+          "normative_status": "STATED",
+          "narrative_markdown": "See RFC2560 for detailed syntax. The following table lists which fields are populated by the OCSP Responder.\nField Value\nResponse Status As specified in RFC 2560\nResponse Type id-pkix-ocsp-basic {1 3 6 1 5 5 7 48 1 1}\nVersion V1 (0)\nResponder ID Octet String (same as subject key identifier in Responder\ncertificate)\nProduced At Generalized Time\nList of Responses Each response will contain the certificate id; certificate\nstatus1, thisUpdate, nextUpdate2,\nResponder Signature sha256 WithRSAEncryption {1 2 840 113549 1 1 11}\nCertificates Applicable certificates issued to the OCSP Responder\nResponse Extension Value\nNonce c=no; Value in the nonce field of request (required, if\npresent in request)\nResponse Entry Extension Value\nNone None"
+        }
+      ],
+      "extracted_algorithms": [
+        "RSA-2048",
+        "ECDSA-P256"
+      ],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "8": {
+      "section_number": 8,
+      "title": "COMPLIANCE AUDIT AND OTHER ASSESSMENTS",
+      "rfc3647_reference": "RFC 3647 \u00a74.8",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {
+        "audit_frequency": "annual"
+      },
+      "control_provenance": {
+        "audit_frequency": [
+          {
+            "subsection": "8.1",
+            "source_text": "Annual compliance audit by CCA empanelled Auditor is carried out of CAs infrastructure"
+          }
+        ]
+      },
+      "subsections": [
+        {
+          "number": "8.1",
+          "title": "Frequency or Circumstances of Assessments",
+          "normative_status": "STATED",
+          "narrative_markdown": "Annual compliance audit by CCA empanelled Auditor is carried out of CAs infrastructure apart from half\nyearly internal audit"
+        },
+        {
+          "number": "8.2",
+          "title": "Identity and Qualifications of Assessor",
+          "normative_status": "STATED",
+          "narrative_markdown": "CCA empanels auditors based on their competence in the field of compliance audits, qualifications, and\nthorough familiarity with requirements of the IT Act, CP, and CPS. The auditors perform such compliance\naudits as per the terms of empanelment and also under the guidance of CCA"
+        },
+        {
+          "number": "8.3",
+          "title": "Assessor\u2019s Relationship to Assessed Entity",
+          "normative_status": "STATED",
+          "narrative_markdown": "The auditor is independent of the entity being audited. The office of CCA determines whether an auditor\nmeets this requirement."
+        },
+        {
+          "number": "8.4",
+          "title": "Topics Covered by Assessment",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA has a compliance audit mechanism in place to ensure that the requirements of this CPS are enforced."
+        },
+        {
+          "number": "8.5",
+          "title": "Actions Taken as a Result of Deficiency",
+          "normative_status": "STATED",
+          "narrative_markdown": "The office of CCA may determine that a CA is not complying with its obligations outlined in this CPS or the\napplicable CP. When such a determination is made, the office of CCA may suspend the operation of CA,\nor may revoke the CA certificate, or may direct that other corrective actions be taken which allow the\noperation to continue.\nWhen the auditor finds a discrepancy between how the CA is designed or is being operated or maintained,\nand the requirements of this CP, or the applicable CPS, the auditor take the following actions:\n1. The auditor notes the discrepancy;\n2. The auditor notifies the audited CA; and\n3. The auditor notifies the office of CCA."
+        },
+        {
+          "number": "8.6",
+          "title": "Communication of Results",
+          "normative_status": "STATED",
+          "narrative_markdown": "On completion of the audit by an empanelled auditor, Auditor submits an Audit Report, including\nidentification of corrective measures taken or being taken by CA, to the office of CCA and a copy to CA.\nThe report identifies the version of the CPS used for the assessment."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    },
+    "9": {
+      "section_number": 9,
+      "title": "OTHER BUSINESS AND LEGAL MATTERS",
+      "rfc3647_reference": "RFC 3647 \u00a74.9",
+      "normative_status": "STATED",
+      "narrative_markdown": "",
+      "controls": {},
+      "subsections": [
+        {
+          "number": "9.1",
+          "title": "Fees",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.1.1",
+          "title": "Certificate Issuance and Renewal Fees",
+          "normative_status": "STATED",
+          "narrative_markdown": "The fees for various types of certificates are made available on the CA website at\nhttps://www.emudhradigital.com/price-list.jsp  and will be updated from time to time."
+        },
+        {
+          "number": "9.1.2",
+          "title": "Certificate Access Fees",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA is not charging any fees to Relying Parties or other public for accessing the certificate information from the\nrepository. The certificate search facility is provided free of cost at its website (www.e-mudhra.com)."
+        },
+        {
+          "number": "9.1.3",
+          "title": "Revocation Status Information Access Fees",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA does not charge a fee for access to any revocation status information through CRL. CA may charge a fee for\nproviding certificate status information via OCSP."
+        },
+        {
+          "number": "9.1.4",
+          "title": "Fees for Other Services",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation"
+        },
+        {
+          "number": "9.1.5",
+          "title": "Refund Policy",
+          "normative_status": "STATED",
+          "narrative_markdown": "The refund policy and other payment terms are governed as per the terms in the subscriber agreement. In\ncase the application is rejected the full amount would be refunded to the subscriber."
+        },
+        {
+          "number": "9.2",
+          "title": "Financial Responsibility",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.2.1",
+          "title": "Insurance Coverage",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA maintain reasonable levels of insurance coverage to address all foreseeable liability obligations to PKI\nParticipants described in Section 1.3 of this CPS"
+        },
+        {
+          "number": "9.2.2",
+          "title": "Other Assets",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA also maintains reasonable and sufficient financial resources to maintain operations, fulfill duties, and\naddress commercially reasonable liability obligations to PKI Participants described in Section 1.3 of this CPS."
+        },
+        {
+          "number": "9.2.3",
+          "title": "Insurance or Warranty Coverage for End-Entities",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA offers no protection to end entities that extends beyond the protections provided in this CPS"
+        },
+        {
+          "number": "9.3",
+          "title": "Confidentiality of Business Information",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA maintain the confidentiality of confidential business information that is marked or labeled as confidential,\nor by its nature reasonably is understood to be confidential, and treat such information with the same degree\nof care and security as the CA treats its own most confidential information."
+        },
+        {
+          "number": "9.4",
+          "title": "Privacy of Personal Information",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA stores, process, and disclose personally identifiable information as per the provisions of the IT Act 2000 &\nRules made thereunder."
+        },
+        {
+          "number": "9.5",
+          "title": "Intellectual Property Rights",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA will not knowingly violate any intellectual property rights held by others."
+        },
+        {
+          "number": "9.5.1",
+          "title": "Property Rights in Certificates and Revocation Information",
+          "normative_status": "STATED",
+          "narrative_markdown": "CAs claim all Intellectual Property Rights in and to the Certificates and revocation information that they issue.\nHowever, permission to reproduce and distribute Certificates and revocation information on a nonexclusive\nroyalty-free, worldwide basis, may be granted provided that the recipient agrees to distribute them at no cost."
+        },
+        {
+          "number": "9.5.2",
+          "title": "Property Rights in the CPS",
+          "normative_status": "STATED",
+          "narrative_markdown": "This CPS is based on the proforma CPS published by the Office of CCA for Licensed CAs and as amended from\ntime to time. All Intellectual Property Rights in this CPS\nof CA are owned by the CA."
+        },
+        {
+          "number": "9.5.3",
+          "title": "Property Rights in Names",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA may claim all rights, if any, in any trademark, service mark, or trade name of its services under the law for\nthe time being in force."
+        },
+        {
+          "number": "9.5.4",
+          "title": "Property Rights in Keys",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA may claim property rights to the keys used (e.g., CA key pair, OCSP Responder key pair, time stamp authority\nkey pair, etc.) under the law for the time being in force\nSubject to any agreements between CA and its customers, ownership of and property rights in key pairs\ncorresponding to Certificates of Subscribers is specified in this CPS."
+        },
+        {
+          "number": "9.6",
+          "title": "Representations and Warranties",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.6.1",
+          "title": "CA Representations and Warranties",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.6.1.1",
+          "title": "CA",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA represents and warrants as per provisions of IT Act, 2000 & Rules made thereunder that;\n1. signing private key is protected and no unauthorized person ever has access to that private key;\n2. Each Subscriber has been required to represent and warrant that all information supplied by the\nSubscriber in connection with, and/or contained in the Certificate is true.\n3. Only verified information appears in the certificate"
+        },
+        {
+          "number": "9.6.2",
+          "title": "Subscriber",
+          "normative_status": "STATED",
+          "narrative_markdown": "A Subscriber is required to sign a document (e.g., a subscriber agreement) containing the requirements the\nSubscriber to meet respecting the protection of the private key and use of the certificate before being issued\nthe certificate.\nIn signing the document described above, each Subscriber should agree to the following:\n1. The subscriber is to accurately represent itself in all communications with the CA conducted.\n2. The data contained in any certificates about the Subscriber is accurate.\n3. The Subscriber should  protect its private key at all times, as per  this CPS, as stipulated in the certificate\nacceptance agreements, and local  procedures\n4. The Subscriber lawfully holds the private key corresponding to the public key identified in the\nSubscriber\u2019s certificate.\n5. The Subscriber should abide by all the terms, conditions, and restrictions levied on the use of their\nprivate keys and certificates.\n6. Subscribers are to promptly notify the appropriate CA upon suspicion of the loss or compromise of\ntheir private keys.  Such notification is made directly or indirectly through mechanisms consistent with\nthis CPS.\n7. The subscriber should follow the duties as mentioned in the IT Act."
+        },
+        {
+          "number": "9.6.3",
+          "title": "Relying Party",
+          "normative_status": "STATED",
+          "narrative_markdown": "Parties who rely upon the certificates issued under a policy defined in this document to :\n1. Use the certificate for the purpose for which it was issued, as indicated in the certificate\ninformation (e.g., the key usage extension);\n2. Check each certificate for validity, using procedures described in RFC 5280, before reliance;\n3. Preserve original signed data, the applications necessary to read and process that data, and the\ncryptographic applications needed to verify the digital signatures on that data for as long as it\nmay be necessary to verify the signature on that data.  Note:  data format changes associated\nwith application upgrades will often invalidate digital signatures and should be avoided."
+        },
+        {
+          "number": "9.6.4",
+          "title": "Representations and Warranties of Other Participants",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.7",
+          "title": "Disclaimers of Warranties",
+          "normative_status": "STATED",
+          "narrative_markdown": "To the extent permitted by applicable law and any other related agreements, CA disclaims all warranties other\nthan any express warranties contained in such agreements or outlined in this CPS."
+        },
+        {
+          "number": "9.8",
+          "title": "Limitations of Liabilities",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA limit liabilities as long as CA meets the liability requirements stated in the IT Act, 2000 and the Rules made\nthereunder. CA is responsible for verification of any Subscriber to whom it has issued a certificate and to all\nRelying Parties who reasonably rely on such certificate in compliance with this CPS, for damages suffered by\nsuch persons that are caused by the failure of the CA to comply with the terms of its CPS or its Subscriber\nAgreement, and sustained by such persons as a result of the use of or reliance on the certificate.\nThe verification requirements for certificate issuance by CA are as specified under the IT Act 2000 and Rules\nmade thereunder and reasonable effort by CA. CA cannot guarantee the activities or conduct of the\nSubscribers.\nCA will not be liable for any indirect, exemplary, special, punitive, incidental, or consequential losses, damages,\nclaims, liabilities, charges, costs, expenses, or injuries (including without limitation loss of use, data, revenue,\nprofits, business and for any claims of Subscribers or Users or other third parties including Relying Parties).\nCA will not be liable for any delay, default, failure, or breach Fof its obligations under the Subscribers\nAgreement, Relying Party Terms & Conditions, and Registration Authority Agreement\nAll liability is limited to actual and legally provable damages. CA's liability is as per the IT Act 2000, and other\ngoverning Indian laws and Agreements. If the liability is not dealt with under the provisions of IT ACT 2000, the\nfollowing caps limit CA\u2019s damages concerning specific certificates.\nClass  Liability Caps/per Certificate\nClass 1  Indian Rupees Ten Thousand\nClass 2  Indian Rupees One Lakh\nClass 3  Indian Rupees One Lakh\neKYC - Single Factor Indian Rupees  -one thousand\neKYC - multi Factor Indian Rupees  -one thousand"
+        },
+        {
+          "number": "9.9",
+          "title": "Indemnities Indemnification by Subscribers",
+          "normative_status": "STATED",
+          "narrative_markdown": "To the extent permitted by applicable law, the subscriber agreement requires Subscribers to indemnify CA for:\n1. False and misrepresentation of fact by the subscriber on the subscriber\u2019s certificate application,\n2. Suppression of a material fact on the certificate application, if the omission was made negligently or\nwith intent to deceive any party,\n3. The subscriber\u2019s failure to protect the subscriber\u2019s private key, to use a trustworthy system, or to\notherwise take the precautions necessary to prevent the compromise, loss, disclosure, modification,\nor unauthorized use of the subscriber\u2019s private key, or\n4. The subscriber\u2019s use of a name (including without limitation within a common name, domain name,\nor e-mail address) infringes upon the Intellectual Property Rights of a third party.\nIndemnification by Relying Parties\nTo the extent permitted by applicable law, relying party agreement requires, Relying Parties to indemnify CA\nfor:\n1. The relying party\u2019s failure to perform the representations and warranties as outlined in section 9.6.3\nof this CPS.\n2. The relying party\u2019s reliance on a certificate that is not reasonable under the circumstances, or\n3. The relying party\u2019s failure to check the status of such certificate to determine if the certificate is\nexpired or revoked."
+        },
+        {
+          "number": "9.10",
+          "title": "Term and Termination",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.10.1",
+          "title": "Term",
+          "normative_status": "STATED",
+          "narrative_markdown": "The CPS becomes effective upon approval by the Office of CCA. Amendments to this CPS become\neffective upon ratification by approval by CCA and publication by CA at https://www.e-\nmudhra.com/repository/cps/e-Mudhra_CPS.pdf. There is no specified term for this CPS."
+        },
+        {
+          "number": "9.10.2",
+          "title": "Termination",
+          "normative_status": "STATED",
+          "narrative_markdown": "While this CPS may be amended from time to time, it will remain in force until replaced by a newer version or\nexplicitly terminated by CCA."
+        },
+        {
+          "number": "9.10.3",
+          "title": "Effect of Termination and Survival",
+          "normative_status": "STATED",
+          "narrative_markdown": "Upon termination of this CPS, CA is nevertheless bound by its terms for all Certificates issued for the remainder\nof the validity periods of such Certificates. Sections 5.5 and 9.0 of this CPS will survive the termination or\nexpiration of this CPS."
+        },
+        {
+          "number": "9.11",
+          "title": "Individual Notices and Communications with Participants",
+          "normative_status": "STATED",
+          "narrative_markdown": "Unless otherwise specified by agreement between the parties, CA uses commercially reasonable methods to\ncommunicate, taking into account the criticality and subject matter of the communication."
+        },
+        {
+          "number": "9.12",
+          "title": "Amendments",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.12.1",
+          "title": "Procedure for Amendment",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA will review this CPS at least once every year. Additional reviews may be enacted at any time at the discretion\nof the CCA.\nIf the Office of CCA wishes to recommend amendments or corrections to this CPS, such modifications will be\nsubmitted to CCA for approval.\nCA will use reasonable efforts to notify Subscribers and Relying Parties of changes."
+        },
+        {
+          "number": "9.12.2",
+          "title": "Notification Mechanism and Period",
+          "normative_status": "STATED",
+          "narrative_markdown": "Errors and anticipated changes to this CPS resulting from reviews are published online at https://www.e-\nmudhra.com/repository/cps/.\nThis CPS and any subsequent changes are made publicly available within seven days of approval."
+        },
+        {
+          "number": "9.12.3",
+          "title": "Circumstances under Which OID Must be Changed",
+          "normative_status": "STATED",
+          "narrative_markdown": "CCA determines the requirement for changing the Certificate Policy OIDs."
+        },
+        {
+          "number": "9.13",
+          "title": "Dispute Resolution Provisions",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.13.1",
+          "title": "Disputes among Licensed CAs and Customers",
+          "normative_status": "STATED",
+          "narrative_markdown": "Unless the provision for dispute resolution under the IT Act is invoked, any dispute based on the contents of\nthis CPS, between CA and one of its customers who has availed specific services will be resolved according to\nprovisions in the applicable agreement between the parties.\nAny dispute based on the contents of this CPS, between/among CAs, will be resolved by CCA."
+        },
+        {
+          "number": "9.13.2",
+          "title": "Alternate Dispute Resolution Provisions",
+          "normative_status": "STATED",
+          "narrative_markdown": "No stipulations."
+        },
+        {
+          "number": "9.14",
+          "title": "Governing Law",
+          "normative_status": "STATED",
+          "narrative_markdown": "The laws of India and more particularly the Information Technology Act, 2000, The Information Technology\n(Certifying Authorities) Rules, 2000 and Information Technology (Certifying Authority) Regulations, 2001, and\nthe guidelines issued and clarifications made from time to time by the Controller of Certifying Authorities,\nMinistry of Electronics and Information Technology govern the construction, validity, enforceability, and\nperformance of actions per this CPS."
+        },
+        {
+          "number": "9.15",
+          "title": "Compliance with Applicable Law",
+          "normative_status": "STATED",
+          "narrative_markdown": "This CPS is subject to applicable national, state, local and rules, regulations, ordinances, decrees, and orders\nincluding, but not limited to, restrictions on exporting or importing software, hardware, or technical\ninformation."
+        },
+        {
+          "number": "9.16",
+          "title": "Miscellaneous Provisions",
+          "normative_status": "STATED",
+          "narrative_markdown": "See child subsections."
+        },
+        {
+          "number": "9.16.1",
+          "title": "Entire Agreement",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        },
+        {
+          "number": "9.16.2",
+          "title": "Assignment",
+          "normative_status": "STATED",
+          "narrative_markdown": "Except where specified by other contracts, no party may assign or delegate this CPS or any of its rights or duties\nunder this CPS, without the prior written consent of CCA. Further, the Office of CCA at its discretion may assign\nand delegate this CPS to any party of its choice."
+        },
+        {
+          "number": "9.16.3",
+          "title": "Severability",
+          "normative_status": "STATED",
+          "narrative_markdown": "If any provision of this CPS is held to be invalid by a court of competent jurisdiction, then the remaining\nprovisions will nevertheless remain in full force and effect."
+        },
+        {
+          "number": "9.16.4",
+          "title": "Waiver of Rights",
+          "normative_status": "STATED",
+          "narrative_markdown": "No waiver of any breach or default or any failure to exercise any right hereunder is construed as a waiver of\nany subsequent breach or default or relinquishment of any future right to exercise such right. The headings in\nthis CPS are for convenience only and cannot be used in interpreting this CPS."
+        },
+        {
+          "number": "9.16.5",
+          "title": "Force Majeure",
+          "normative_status": "STATED",
+          "narrative_markdown": "CA is not liable for any failure or delay in its performance under this CPS due to causes that are beyond its\nreasonable control, including, but not limited to, an act of God, an act of civil or military authority, fire,\nepidemic, flood, earthquake, riot, war, and failure of equipment, failure of telecommunications lines, lack of\nInternet access, sabotage, and governmental action."
+        },
+        {
+          "number": "9.17",
+          "title": "Other Provisions",
+          "normative_status": "NO_STIPULATION",
+          "narrative_markdown": "No stipulation."
+        }
+      ],
+      "extracted_algorithms": [],
+      "extracted_key_lengths": [],
+      "extracted_validities": [],
+      "extracted_fips_levels": [],
+      "extracted_extensions": [],
+      "compliance_badges": []
+    }
+  },
+  "pma_signature": {
+    "status": "invalidated",
+    "needs_resigning": true,
+    "reason": "Parsed from companion source/ corpus without access to the issuing Policy Management Authority signing key. This object is not a signature; the owning PMA must sign before this document is treated as authenticated."
+  }
+}

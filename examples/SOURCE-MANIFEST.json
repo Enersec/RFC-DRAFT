@@ -1,0 +1,68 @@
+{
+  "description": "Binding from each committed JCP/JCPS vector to the SHA-256 digest of the source file it was parsed from, its authoritative upstream CA repository/download URI, and the vector's state_digest_sha256. Digests are lowercase hexadecimal SHA-256. source_sha256 is over the raw committed source bytes. state_digest_sha256 is the RFC 8785 JCS digest recorded in the vector (the document minus state_digest_sha256 and pma_signature).",
+  "vectors": [
+    {
+      "vector": "01-isrg-lets-encrypt-v6.2.jcps.json",
+      "source": "01-isrg-lets-encrypt-v6.2.md",
+      "repository_uri": "https://letsencrypt.org/repository/",
+      "direct_download_uri": "https://raw.githubusercontent.com/letsencrypt/cp-cps/v6.2/CP-CPS.md",
+      "fetch_note": "ISRG GitHub tag v6.2 (CC BY-NC-SA 4.0); committed snapshot reflects exact v6.2 Markdown text at ingestion time.",
+      "source_sha256": "6b9d47618c079c4119a726bf136a25c206a7d22e03897c775084417ebaabcade",
+      "state_digest_sha256": "5a7f724b560bd8e95a9398e7f6d5cd2ecae63a4c869e4d8a889b6665de1381f7"
+    },
+    {
+      "vector": "02-digicert-public-trust-v7.09.jcps.json",
+      "source": "02-digicert-public-trust-v7.09.pdf",
+      "repository_uri": "https://www.digicert.com/legal-repository/legal-repository-archived-policies",
+      "direct_download_uri": null,
+      "fetch_note": "Published via DigiCert's client-rendered Legal Repository archive portal (Public Trust CP/CPS v7.09).",
+      "source_sha256": "2380e3721390d112356d2de25580eed9f017703d531e973464f8171d9b5f833a",
+      "state_digest_sha256": "841e9ee3b3a85d3a01cd21e2182ece27581811eebb94390da04e69ac71e9bd1f"
+    },
+    {
+      "vector": "03-google-trust-services-tls-v6.10.jcps.json",
+      "source": "03-google-trust-services-tls-v6.10.html",
+      "repository_uri": "https://pki.goog/archive/#cp-cps-tls",
+      "direct_download_uri": null,
+      "fetch_note": "Published via Google Trust Services archive portal; live HTML responses inject per-request CSP nonces, so the committed snapshot preserves deterministic source_sha256.",
+      "source_sha256": "b3ce4df064a83afff647e70b8bf10cff1c35aa4bbfe144658519597ee922bbbf",
+      "state_digest_sha256": "225b5ee38b59dca899aa8298a0776d0e8f852d8b0daa59743548f01de4de356c"
+    },
+    {
+      "vector": "04-sslcom-cp-cps-v1.34-pqc.jcps.json",
+      "source": "04-sslcom-cp-cps-v1.34-pqc.pdf",
+      "repository_uri": "https://www.ssl.com/repository/",
+      "direct_download_uri": "https://legal.ssl.com/documents/SSLcom-CP-CPS-v1.34.pdf",
+      "fetch_note": "Direct immutable versioned PDF endpoint from SSL.com repository.",
+      "source_sha256": "4588a2a1a118ba3fc26a24a6e745102769f7f3842522a7f68ab487de051f4ab9",
+      "state_digest_sha256": "1f35dfafc514adc02e9a0035e0cedff13f83e267c1c2984f3b2c1e931a4a973e"
+    },
+    {
+      "vector": "05-emudhra-india-pki-cps-v4.2.1.jcps.json",
+      "source": "05-emudhra-india-pki-cps-v4.2.1.pdf",
+      "repository_uri": "http://www.e-mudhra.com/repository",
+      "direct_download_uri": "https://emudhradigital.com/Downloads/e-Mudhra_CPS.pdf",
+      "fetch_note": "Direct PDF endpoint from eMudhra repository (CPS v4.2.1).",
+      "source_sha256": "4b8969439e5fbf65590a92ca037ed4a60a7eb71f37211d3937e3f6dbbfde3bae",
+      "state_digest_sha256": "549f40b6206dc7ede9e1c4c82d2c8f8a64951f4f9ab250b2a9aa1ee273d4e3af"
+    },
+    {
+      "vector": "06-pkistudio-pma-signed-demo-v1.0.jcps.json",
+      "source": "PKIStudio_Demo_CA_CP_CPS_v1_0.md",
+      "repository_uri": null,
+      "direct_download_uri": null,
+      "fetch_note": "First-party synthetic demonstration CP/CPS authored in-repository under Revised BSD.",
+      "source_sha256": "2e06b1eeb34e428521554355dafc113c859654e7cc41f3e9e3132147b423be24",
+      "state_digest_sha256": "c2ed19ed9ce3043661b75376833798800ec3fd98b868077e3da0c9b17c544959"
+    },
+    {
+      "vector": "07-fpki-fbca-cert-policy-v3.9.jcps.json",
+      "source": "07-fpki-fbca-cert-policy-v3.9.pdf",
+      "repository_uri": "https://www.idmanagement.gov/fpki/",
+      "direct_download_uri": "https://www.idmanagement.gov/docs/fpki-x509-cert-policy-fbca.pdf",
+      "fetch_note": "Direct U.S. Federal PKI Policy Authority (FPKIPA) FBCA Certificate Policy v3.9 PDF.",
+      "source_sha256": "3032f27897ef6032fec88a14118370f5ede3b2d9f08782235b1d4aff7f14f93c",
+      "state_digest_sha256": "60dd6c32ff8f4e49804ce3d97779dc044b4ea4617b6ee0da110829cb31e089a8"
+    }
+  ]
+}

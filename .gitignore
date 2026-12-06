@@ -1,0 +1,21 @@
+# Python / Editor artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local build / verification scratch outputs
+.refcache/
+xml2rfc.log
+idnits.log
+draft-plevy-lamps-rfc3647-json-*.xml
+draft-plevy-lamps-rfc3647-json-*.txt
+draft-plevy-lamps-rfc3647-json-*.html
+source/_fetched/
+
+# OS artifacts
+.DS_Store
+Thumbs.db

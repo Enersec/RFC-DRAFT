@@ -1,0 +1,461 @@
+{
+  "registry_id": "iana-jcp-jcps-controls",
+  "version": "1.1.0",
+  "specification": "draft-plevy-lamps-rfc3647-json",
+  "absent_means": "not_stated",
+  "extension_names": "reverse-dns-or-absolute-uri",
+  "description": "Controls registry version 1.1.0 for application/pkix-cpcps+json (informative machine-readable companion to the initial contents of the IANA JCP/JCPS Control Keys registry). Covers all nine RFC 3647 sections across operational/legal policy governance and cryptographic technology profiles. A missing key means the CP/CPS did not state that parameter; producers MUST NOT substitute defaults. Unregistered keys MUST be collision-resistant reverse-DNS names or absolute RFC 3986 URIs (RFC 6648); x- prefixes are non-conforming. Durations and thresholds are integers with fixed units.",
+  "controls": [
+    {
+      "key": "applicable_certificate_uses",
+      "rfc3647_section": "1",
+      "rfc3647_subsection": "1.4.1",
+      "summary": "Authorized certificate use cases or trust-ecosystem profiles explicitly permitted by this policy.",
+      "type": "array",
+      "min_items": 1,
+      "items_type": "string",
+      "allowed_values": [
+        "server_auth",
+        "client_auth",
+        "code_signing",
+        "email_protection",
+        "time_stamping",
+        "ocsp_signing",
+        "document_signing",
+        "iot_device",
+        "piv_smartcard",
+        "ca_cross_certification"
+      ]
+    },
+    {
+      "key": "prohibited_certificate_uses",
+      "rfc3647_section": "1",
+      "rfc3647_subsection": "1.4.2",
+      "summary": "Certificate applications or operational contexts explicitly prohibited by this policy.",
+      "type": "array",
+      "min_items": 1,
+      "items_type": "string",
+      "item_min_length": 1
+    },
+    {
+      "key": "external_ra_delegation_allowed",
+      "rfc3647_section": "1",
+      "rfc3647_subsection": "1.3.2",
+      "summary": "Whether subscriber registration or validation duties may be delegated to external Registration Authorities.",
+      "type": "boolean"
+    },
+    {
+      "key": "repository_publication_frequency_hours",
+      "rfc3647_section": "2",
+      "rfc3647_subsection": "2.3",
+      "summary": "Stated maximum interval, in hours, between policy or revocation repository updates.",
+      "type": "integer",
+      "unit": "hours",
+      "minimum": 1
+    },
+    {
+      "key": "repository_access_control",
+      "rfc3647_section": "2",
+      "rfc3647_subsection": "2.4",
+      "summary": "Access-control posture governing the CA CP/CPS and certificate status repository.",
+      "type": "string",
+      "allowed_values": ["public", "authenticated_relying_parties", "mixed"]
+    },
+    {
+      "key": "cabf_dcv_methods",
+      "rfc3647_section": "3",
+      "rfc3647_subsection": "3.2.2",
+      "summary": "CA/Browser Forum Baseline Requirements domain or IP validation methods the CA states it uses.",
+      "type": "array",
+      "min_items": 1,
+      "items_type": "string",
+      "item_pattern": "^3\\.2\\.2\\.[45]\\.[1-9][0-9]*(\\.[1-9][0-9]*)*$"
+    },
+    {
+      "key": "multi_perspective_corroboration",
+      "rfc3647_section": "3",
+      "rfc3647_subsection": "3.2.2",
+      "summary": "True only when the CA states that it uses multi-perspective issuance corroboration.",
+      "type": "boolean"
+    },
+    {
+      "key": "subject_identity_proofing_methods",
+      "rfc3647_section": "3",
+      "rfc3647_subsection": "3.2.3",
+      "summary": "Stated authentication and identity-proofing methods used for individual, device, or enterprise subscribers.",
+      "type": "array",
+      "min_items": 1,
+      "items_type": "string",
+      "allowed_values": [
+        "domain_control_automated",
+        "organization_registry_verification",
+        "in_person_attended",
+        "in_person_antecedent",
+        "remote_biometric_or_video",
+        "government_id_credential",
+        "enterprise_directory_binding",
+        "hardware_attestation"
+      ]
+    },
+    {
+      "key": "organization_identity_validation_required",
+      "rfc3647_section": "3",
+      "rfc3647_subsection": "3.2.2",
+      "summary": "Whether organizational identity and authority verification is mandatory prior to certificate issuance.",
+      "type": "boolean"
+    },
+    {
+      "key": "rekey_proof_of_possession_required",
+      "rfc3647_section": "3",
+      "rfc3647_subsection": "3.3.1",
+      "summary": "Whether subscriber certificate renewal or routine re-key requires cryptographic proof of possession or fresh I&A.",
+      "type": "boolean"
+    },
+    {
+      "key": "caa_identifying_domains",
+      "rfc3647_section": "4",
+      "rfc3647_subsection": "4.2",
+      "summary": "DNS CAA issuer-domain-name values (RFC 8659) the CA states that it recognizes.",
+      "type": "array",
+      "min_items": 1,
+      "items_type": "string",
+      "item_min_length": 1
+    },
+    {
+      "key": "revocation_sla_hours",
+      "rfc3647_section": "4",
+      "rfc3647_subsection": "4.9.5",
+      "alternate_subsections": ["4.9.1", "4.9.1.1"],
+      "summary": "Stated maximum time, in hours, within which the CA must process a revocation request or certificate problem report (RFC 3647 Section 4.9.5; CABF-BR Section 4.9.1.1).",
+      "type": "integer",
+      "unit": "hours",
+      "minimum": 0
+    },
+    {
+      "key": "certificate_suspension_allowed",
+      "rfc3647_section": "4",
+      "rfc3647_subsection": "4.9.13",
+      "summary": "Whether the CA states that certificate suspension is offered. Omitted when the document is silent.",
+      "type": "boolean"
+    },
+    {
+      "key": "crl_issuance_max_hours",
+      "rfc3647_section": "4",
+      "rfc3647_subsection": "4.9.7",
+      "summary": "Stated maximum interval, in hours, between CRL publications for active issuing CAs.",
+      "type": "integer",
+      "unit": "hours",
+      "minimum": 1
+    },
+    {
+      "key": "ocsp_update_max_hours",
+      "rfc3647_section": "4",
+      "rfc3647_subsection": "4.9.9",
+      "summary": "Stated maximum age or update interval, in hours, for OCSP responder status information (RFC 6960).",
+      "type": "integer",
+      "unit": "hours",
+      "minimum": 1
+    },
+    {
+      "key": "key_compromise_reporting_sla_hours",
+      "rfc3647_section": "4",
+      "rfc3647_subsection": "4.9.4",
+      "alternate_subsections": ["4.9.3", "4.9.12"],
+      "summary": "Maximum permitted grace period, in hours, for a subscriber or RA to request revocation or report suspected private key compromise (RFC 3647 Section 4.9.4 or Section 4.9.12).",
+      "type": "integer",
+      "unit": "hours",
+      "minimum": 0
+    },
+    {
+      "key": "physical_access_quorum",
+      "rfc3647_section": "5",
+      "rfc3647_subsection": "5.1.2",
+      "summary": "Multi-person physical access quorum required to enter sensitive cryptographic zones or HSM cages.",
+      "type": "quorum"
+    },
+    {
+      "key": "trusted_role_quorum",
+      "rfc3647_section": "5",
+      "rfc3647_subsection": "5.2.2",
+      "summary": "Trusted-role multi-person control. Either an M-of-N split (1 <= m <= n <= 255) or a minimum headcount. Prose strings are not a valid shape.",
+      "type": "quorum"
+    },
+    {
+      "key": "background_checks_required",
+      "rfc3647_section": "5",
+      "rfc3647_subsection": "5.3.2",
+      "summary": "Whether background and trustworthiness vetting checks are mandatory before appointing personnel to trusted roles.",
+      "type": "boolean"
+    },
+    {
+      "key": "security_training_frequency",
+      "rfc3647_section": "5",
+      "rfc3647_subsection": "5.3.4",
+      "alternate_subsections": ["5.3.3"],
+      "summary": "Stated retraining cadence for mandatory security and PKI operational training of trusted personnel (RFC 3647 Section 5.3.4).",
+      "type": "string",
+      "allowed_values": ["annual", "semi-annual", "quarterly", "monthly", "weekly", "continuous"]
+    },
+    {
+      "key": "audit_log_retention_days",
+      "rfc3647_section": "5",
+      "rfc3647_subsection": "5.4.3",
+      "summary": "Minimum retention period, in days, for CA operational security and certificate lifecycle audit logs.",
+      "type": "integer",
+      "unit": "days",
+      "minimum": 1
+    },
+    {
+      "key": "vulnerability_scan_frequency",
+      "rfc3647_section": "5",
+      "rfc3647_subsection": "5.4.8",
+      "alternate_subsections": ["6.7"],
+      "summary": "Stated cadence of vulnerability or penetration scanning. Emitted on the section that states it (5.4.8, or Section 6.7 when the CPS places the scans there).",
+      "type": "string",
+      "allowed_values": ["annual", "semi-annual", "quarterly", "monthly", "weekly", "continuous"]
+    },
+    {
+      "key": "records_archival_retention_years",
+      "rfc3647_section": "5",
+      "rfc3647_subsection": "5.5.2",
+      "summary": "Minimum retention period, in years, for archived PKI governance records, issuance evidence, and revocation artifacts.",
+      "type": "integer",
+      "unit": "years",
+      "minimum": 1
+    },
+    {
+      "key": "disaster_recovery_rto_hours",
+      "rfc3647_section": "5",
+      "rfc3647_subsection": "5.7.4",
+      "alternate_subsections": ["5.7.1"],
+      "summary": "Stated maximum Recovery Time Objective (RTO), in hours, for restoring critical revocation or issuance business-continuity services after a disaster (RFC 3647 Section 5.7.4).",
+      "type": "integer",
+      "unit": "hours",
+      "minimum": 1
+    },
+    {
+      "key": "fips_140_level",
+      "rfc3647_section": "6",
+      "rfc3647_subsection": "6.2.1",
+      "summary": "FIPS 140 validation the CA states, as {standard, level}. An array when more than one pair is stated. A bare 'FIPS 140-3' without a level is not a value.",
+      "type": "fips_level"
+    },
+    {
+      "key": "key_ceremony_quorum_m_of_n",
+      "rfc3647_section": "6",
+      "rfc3647_subsection": "6.2.2",
+      "summary": "Key-ceremony or private-key multi-person control stated in Section 6. Same quorum shape as trusted_role_quorum. Not copied from Section 5 when Section 6 is silent.",
+      "type": "quorum"
+    },
+    {
+      "key": "allowed_algorithms",
+      "rfc3647_section": "6",
+      "rfc3647_subsection": "6.1.5",
+      "summary": "Signature and key algorithms the CA states it uses across all tiers when CA and subscriber rules do not diverge.",
+      "type": "array",
+      "min_items": 1,
+      "items_type": "string",
+      "item_min_length": 1
+    },
+    {
+      "key": "ca_allowed_algorithms",
+      "rfc3647_section": "6",
+      "rfc3647_subsection": "6.1.5",
+      "summary": "Signature and public-key algorithms permitted specifically for Root and Subordinate Certification Authority keys (for example, requiring ECDSA-P384, RSA-4096, ML-DSA-87, or RFC 10073 composite ML-DSA while excluding ECDSA-P256 and RSA-2048 on CA tiers).",
+      "type": "array",
+      "min_items": 1,
+      "items_type": "string",
+      "item_min_length": 1
+    },
+    {
+      "key": "subscriber_allowed_algorithms",
+      "rfc3647_section": "6",
+      "rfc3647_subsection": "6.1.5",
+      "summary": "Signature and key-establishment algorithms permitted specifically for subscriber (end-entity) certificates when subscriber algorithm rules differ from CA-tier rules.",
+      "type": "array",
+      "min_items": 1,
+      "items_type": "string",
+      "item_min_length": 1
+    },
+    {
+      "key": "algorithm_sunset_dates",
+      "rfc3647_section": "6",
+      "rfc3647_subsection": "6.1.5",
+      "summary": "Scheduled deprecation or disallowance cutoffs for specific cryptographic algorithms by scope (ca, subscriber, pma, or all), such as Root/Intermediate CA ECDSA-P256 distrust on 2027-03-15T00:00:00Z or NIST IR 8547 classical ECC/RSA deprecation cutoffs.",
+      "type": "array",
+      "min_items": 1,
+      "items_type": "algorithm_sunset"
+    },
+    {
+      "key": "pqc_algorithms",
+      "rfc3647_section": "6",
+      "rfc3647_subsection": "6.1.5",
+      "summary": "Post-quantum algorithms named by the CA. Omitted when none are named.",
+      "type": "array",
+      "min_items": 1,
+      "items_type": "string",
+      "item_min_length": 1
+    },
+    {
+      "key": "private_key_escrow_allowed",
+      "rfc3647_section": "6",
+      "rfc3647_subsection": "6.2.3",
+      "alternate_subsections": ["4.12"],
+      "summary": "Whether the CA states that it escrows private keys unconditionally. Emitted on Section 6 (6.2.3) or Section 4 (4.12) where stated. Omitted when CA-key and subscriber-key escrow differ; prefer ca_private_key_escrow_allowed and subscriber_private_key_escrow_allowed for scoped policies.",
+      "type": "boolean"
+    },
+    {
+      "key": "ca_private_key_escrow_allowed",
+      "rfc3647_section": "6",
+      "rfc3647_subsection": "6.2.3",
+      "summary": "Whether escrow of Certification Authority private signing keys is permitted.",
+      "type": "boolean"
+    },
+    {
+      "key": "subscriber_private_key_escrow_allowed",
+      "rfc3647_section": "6",
+      "rfc3647_subsection": "6.2.3",
+      "summary": "Whether escrow of subscriber private keys (typically encryption or S/MIME decryption keys) is permitted.",
+      "type": "boolean"
+    },
+    {
+      "key": "supported_key_types",
+      "rfc3647_section": "6",
+      "rfc3647_subsection": "6.1.5",
+      "summary": "Key families derived from allowed algorithms (RSA, ECDSA, EdDSA, ECDH, XDH, ML-DSA, ML-KEM, SLH-DSA, PQ-COMPOSITE). This is not a copy of the algorithm list.",
+      "type": "array",
+      "min_items": 1,
+      "items_type": "string",
+      "allowed_values": ["RSA", "ECDSA", "EdDSA", "ECDH", "XDH", "ML-DSA", "ML-KEM", "SLH-DSA", "PQ-COMPOSITE"]
+    },
+    {
+      "key": "csprng_serial_entropy_min_bits",
+      "rfc3647_section": "7",
+      "rfc3647_subsection": "7.1",
+      "summary": "Stated minimum CSPRNG entropy, in bits, for certificate serial numbers.",
+      "type": "integer",
+      "unit": "bits",
+      "minimum": 1
+    },
+    {
+      "key": "root_ca_max_validity_days",
+      "rfc3647_section": "7",
+      "rfc3647_subsection": "7.1",
+      "alternate_subsections": ["6.3.2", "5.6"],
+      "summary": "Stated maximum validity of a Root CA certificate, in days. Consolidated under Section 7 profile ceilings even when operational lifetimes appear in RFC 3647 Section 6.3.2.",
+      "type": "integer",
+      "unit": "days",
+      "minimum": 1
+    },
+    {
+      "key": "subordinate_ca_max_validity_days",
+      "rfc3647_section": "7",
+      "rfc3647_subsection": "7.1",
+      "alternate_subsections": ["6.3.2", "5.6"],
+      "summary": "Stated maximum validity of a subordinate or intermediate CA certificate, in days. Consolidated under Section 7 profile ceilings even when operational lifetimes appear in RFC 3647 Section 6.3.2.",
+      "type": "integer",
+      "unit": "days",
+      "minimum": 1
+    },
+    {
+      "key": "subscriber_max_validity_days",
+      "rfc3647_section": "7",
+      "rfc3647_subsection": "7.1",
+      "alternate_subsections": ["6.3.2", "5.6"],
+      "summary": "Stated maximum validity of a subscriber or leaf certificate, in days. Consolidated under Section 7 profile ceilings even when operational lifetimes appear in RFC 3647 Section 6.3.2.",
+      "type": "integer",
+      "unit": "days",
+      "minimum": 1
+    },
+    {
+      "key": "audit_schemes",
+      "rfc3647_section": "8",
+      "rfc3647_subsection": "8.4",
+      "summary": "Compliance audit schemes explicitly stated by the CA across WebTrust, ETSI/eIDAS, ISO/SOC, government, or internal PMA regimes. A bare bibliographic citation does not count.",
+      "type": "array",
+      "min_items": 1,
+      "items_type": "string",
+      "allowed_values": [
+        "WebTrust for CAs",
+        "WebTrust SSL Baseline",
+        "WebTrust Network Security",
+        "WebTrust SSL Baseline with Network Security",
+        "WebTrust Extended Validation SSL",
+        "WebTrust Code Signing Baseline",
+        "WebTrust S/MIME",
+        "WebTrust Mark Certificates",
+        "ETSI EN 319 411-1",
+        "ETSI EN 319 411-2",
+        "eIDAS Qualified Trust Service Provider",
+        "ISO/IEC 27001",
+        "SOC 2 Type II",
+        "FPKI Annual Compliance Audit",
+        "National Root Authority Compliance Audit",
+        "Internal PMA Compliance Audit"
+      ]
+    },
+    {
+      "key": "audit_frequency",
+      "rfc3647_section": "8",
+      "rfc3647_subsection": "8.1",
+      "summary": "Stated cadence of the compliance audit. Not inferred from the word WebTrust and not taken from the self-audit clause.",
+      "type": "string",
+      "allowed_values": ["annual", "semi-annual", "quarterly", "monthly", "weekly", "continuous"]
+    },
+    {
+      "key": "self_audit_sample_percent",
+      "rfc3647_section": "8",
+      "rfc3647_subsection": "8.1",
+      "profile_extension_subsection": "8.7",
+      "summary": "Stated internal self-audit sample size as a percent of issuance (RFC 3647 Section 8.1; CABF-BR Section 8.7).",
+      "type": "integer",
+      "unit": "percent",
+      "minimum": 0,
+      "maximum": 100
+    },
+    {
+      "key": "audit_deficiency_remediation_sla_days",
+      "rfc3647_section": "8",
+      "rfc3647_subsection": "8.5",
+      "summary": "Maximum period, in days, stated to commence remediation or submit a corrective action plan following an audit deficiency.",
+      "type": "integer",
+      "unit": "days",
+      "minimum": 1
+    },
+    {
+      "key": "professional_liability_insurance_maintained",
+      "rfc3647_section": "9",
+      "rfc3647_subsection": "9.2.1",
+      "alternate_subsections": ["9.2"],
+      "summary": "Whether the CA or TSP states that it maintains commercial general or professional errors-and-omissions liability insurance (RFC 3647 Section 9.2.1).",
+      "type": "boolean"
+    },
+    {
+      "key": "privacy_policy_uri",
+      "rfc3647_section": "9",
+      "rfc3647_subsection": "9.4.1",
+      "alternate_subsections": ["9.4"],
+      "summary": "URI of the governing privacy and subscriber personal-data protection policy (RFC 3647 Section 9.4.1).",
+      "type": "string",
+      "format": "uri"
+    },
+    {
+      "key": "policy_amendment_notice_days",
+      "rfc3647_section": "9",
+      "rfc3647_subsection": "9.12.2",
+      "alternate_subsections": ["9.12"],
+      "summary": "Advance notice window, in days, provided prior to material CP/CPS amendments taking effect (RFC 3647 Section 9.12.2).",
+      "type": "integer",
+      "unit": "days",
+      "minimum": 0
+    },
+    {
+      "key": "governing_law_jurisdiction",
+      "rfc3647_section": "9",
+      "rfc3647_subsection": "9.14",
+      "summary": "ISO 3166-1 alpha-2 country (or ISO 3166-2 country-subdivision, e.g. US-DE) code identifying the governing law jurisdiction.",
+      "type": "string",
+      "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$"
+    }
+  ]
+}
