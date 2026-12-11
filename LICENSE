@@ -39,11 +39,12 @@ Applies to:
       schemas/jcp-jcps.schema.json
       schemas/jcp-jcps-index.schema.json
       schemas/controls-registry.json
-  - Validation test suite, documentation, and CI workflow:
+  - Validation test suite, source verifier scripts, documentation, and CI:
       tests/validate_jcs_and_signatures.py
+      scripts/fetch_sources.py
+      scripts/fetch_sources.ps1
       .github/workflows/validate.yml
       README.md
-      SUBMISSION_CHECKLIST.md
   - Synthetic / demonstration PKI Studio and Example PMA test vectors:
       examples/06-pkistudio-pma-signed-demo-v1.0.jcps.json
       examples/06-pkistudio-pma-root-ca.pem

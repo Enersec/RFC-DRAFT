@@ -1,8 +1,8 @@
 # IETF Internet-Draft: Machine-Readable Certificate Policy and Certification Practice Statement (JCP/JCPS)
 
-[![Validation Status](https://img.shields.io/badge/RFC%203647%20JSON-Valid-emerald.svg)]()
-[![Intended Status](https://img.shields.io/badge/IETF-Informational-blue.svg)]()
-[![Media Type](https://img.shields.io/badge/Media%20Type-application%2Fpkix--cpcps%2Bjson-indigo.svg)]()
+[![CI Validation](https://github.com/Enersec/RFC-DRAFT/actions/workflows/validate.yml/badge.svg)](https://github.com/Enersec/RFC-DRAFT/actions/workflows/validate.yml)
+[![IETF Datatracker](https://img.shields.io/badge/IETF%20Datatracker-draft--plevy--lamps--rfc3647--json--00-blue.svg)](https://datatracker.ietf.org/doc/draft-plevy-lamps-rfc3647-json/)
+[![Media Type](https://img.shields.io/badge/Media%20Type-application%2Fpkix--cpcps%2Bjson-indigo.svg)](https://www.ietf.org/archive/id/draft-plevy-lamps-rfc3647-json-00.html)
 
 This repository contains the standalone IETF Internet-Draft submission package, normative CDDL grammar, JSON Schemas, and reference test vectors for **RFC 3647 JSON (JCP/JCPS)**.
 
@@ -10,9 +10,9 @@ This repository contains the standalone IETF Internet-Draft submission package, 
 
 ## Specification Overview
 
-* **Document Name:** `draft-plevy-lamps-rfc3647-json-00`
+* **Document Name:** `draft-plevy-lamps-rfc3647-json-00` ([IETF Datatracker](https://datatracker.ietf.org/doc/draft-plevy-lamps-rfc3647-json/) | [HTML](https://www.ietf.org/archive/id/draft-plevy-lamps-rfc3647-json-00.html) | [TXT](https://www.ietf.org/archive/id/draft-plevy-lamps-rfc3647-json-00.txt))
 * **Title:** JSON Representation for the Internet X.509 Public Key Infrastructure Certificate Policy and Certification Practices Framework (JCP/JCPS)
-* **Target Working Group:** IETF LAMPS (`spasm@ietf.org`)
+* **Target Working Group:** IETF LAMPS (`spasm@ietf.org` — [Discussion Thread](https://mailarchive.ietf.org/arch/msg/spasm/0sfRD0kP9kwPWHyCGO4xKQYmQk4/))
 * **Intended Status:** Informational (Companion to RFC 3647)
 * **Media Types:** `application/pkix-cpcps+json`, `application/pkix-cpcps+jws` (limited use), `application/pkix-cpcps-index+json`, `application/pkix-cpcps-index+jws` (limited use)
 * **Well-Known URIs:** `/.well-known/pkix-cpcps.json`, `/.well-known/pkix-cpcps-index.json` (`https` only)
@@ -27,7 +27,6 @@ This repository contains the standalone IETF Internet-Draft submission package, 
 ```
 ├── draft-plevy-lamps-rfc3647-json-00.md     # Authoritative kramdown-rfc Internet-Draft source
 ├── LICENSE                                  # IETF BCP 78 / TLP 5.0 + Revised BSD (Code Components) + 3rd-party notices
-├── SUBMISSION_CHECKLIST.md                  # Datatracker & LAMPS WG submission checklist & walkthrough
 ├── schemas/
 │   ├── jcp-jcps.schema.json                 # JSON Schema (Draft 2020-12, informative)
 │   ├── jcp-jcps.cddl                        # Concise Data Definition Language (CDDL, RFC 8610, normative)
